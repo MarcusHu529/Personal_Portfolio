@@ -4,91 +4,461 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Weihang Hu</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Project Hall of Fame by Weihang Hu: Android apps, VS Code AI extensions, Eli Lilly design optimization, 3D Unity FPS games, and TensorFlow neural networks.">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="projects" data-nav-theme="dark">
 
-    <nav>
-        <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <div class="logo-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                    </svg>
-                </div>
-                <span>Weihang.Dev</span>
+    <!-- FIXED 3-ZONE ADAPTIVE HEADER -->
+    <header class="site-nav" id="site-header">
+        <a href="index.html" class="brand-wordmark" id="nav-wordmark" aria-label="Weihang Hu Home">
+            <span class="brand-wordmark__first">Weihang</span>
+            <span class="brand-wordmark__last">Hu</span>
+        </a>
+
+        <a href="index.html" class="brand-monogram" id="nav-monogram" aria-label="WH Monogram">
+            <svg viewBox="0 0 40 30" width="36" height="27" fill="none" aria-hidden="true">
+                <path d="M3 5L8 25L14 11L20 25L25 5M29 5V25M37 5V25M29 15H37" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+            </svg>
+        </a>
+
+        <div class="nav-actions">
+            <a href="contact.html" class="btn-lime btn-nav-cta" id="nav-contact-cta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+                    <path d="m22 8-10 6L2 8"/>
+                </svg>
+                <span class="roll-wrap"><span class="roll-label" data-text="CONTACT">CONTACT</span></span>
             </a>
 
-            <input type="checkbox" id="nav-toggle" class="nav-toggle">
-            <label for="nav-toggle" class="nav-toggle-label">
-                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </label>
-
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="portfolio.html" class="active" style="color: var(--accent-yellow);">Projects</a>
-                <a href="contact.html" class="btn-nav">Contact</a>
-            </div>
+            <button type="button" class="nav-ham" id="nav-ham-btn" aria-expanded="false" aria-controls="nav-overlay" aria-label="Open navigation menu">
+                <span class="nav-ham__line"></span>
+                <span class="nav-ham__line"></span>
+            </button>
         </div>
-    </nav>
+    </header>
 
-    <main style="padding-top: 3rem;">
-        <div class="container">
-            <h1 class="section-title">Projects</h1>
-
-            <div class="grid-3">
-
-                <div class="card card-center">
-                    <div class="card-icon"><img src="SpartanDineIn.png" alt="SpartanDineIn" class="profile-img"></div>
-                    <h3>MSU Dine-In App</h3>
-                    <p>Developed an Android app for MSU Dining Halls featuring real-time occupancy crowdsourcing, a favorites system, and remote database integration.</p>
-                </div>
-
-                <div class="card card-center">
-                    <div class="card-icon"><img src="AiToolResearch.png" alt="AiToolResearch" class="profile-img"></div>
-                    <h3>AI Tool Research</h3>
-                    <p>Conducting research on modern AI tools with a focus on UI/UX patterns. Creating comprehensive visual documentation and reports.</p>
-                </div>
-
-                <div class="card card-center">
-                    <div class="card-icon"><img src="VscodeAiExtension.png" alt="VscodeAiExtension" class="profile-img"></div>
-                    <h3>VS Code AI Assistant</h3>
-                    <p>Designed an AI-powered chatbot extension for real-time code feedback using a modular architecture and Object Oriented Programming.</p>
-                </div>
-
-                <div class="card card-center">
-                    <div class="card-icon"><img src="GamePrototypeDesign.png" alt="GamePrototypeDesign" class="profile-img"></div>
-                    <h3>Game Prototype Design</h3>
-                    <p>Collaborated in a team to implement core mechanics and object transitions (intact/destroyed states) for a game prototype.</p>
-                </div>
-
-                <div class="card card-center">
-                    <div class="card-icon"><img src="3DFPSGame.png" alt="3DFPSGame" class="profile-img"></div>
-                    <h3>3D FPS Game</h3>
-                    <p>Constructed a 3D first-person shooter using Unity. Programmed player movement, AI behaviors, and collision detection systems.</p>
-                </div>
-
-                <div class="card card-center">
-                    <div class="card-icon"><img src="DesignOptimization.png" alt="DesignOptimization" class="profile-img"></div>
-                    <h3>Design Optimization</h3>
-                    <p>Partnered with Eli Lilly to develop a software solution for budgeting and design optimization across their product line.</p>
-                </div>
-
-                <div class="card card-center">
-                    <div class="card-icon"><img src="FetalStatePredictor.png" alt="FetalStatePredictor" class="profile-img"></div>
-                    <h3>Fetal State Predictor</h3>
-                    <p>Developed a web app to predict fetal health status using Neural Networks. Used TensorFlow/Keras for analysis.</p>
-                </div>
-
-            </div>
+    <!-- FULL-SCREEN MENU OVERLAY -->
+    <div class="nav-overlay" id="nav-overlay" aria-hidden="true" role="dialog" aria-label="Site navigation">
+        <div class="contour-bg contour-bg--dark" aria-hidden="true">
+            <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+                <path d="M-80 180 C 220 90, 440 340, 740 210 C 1020 90, 1250 280, 1520 140"/>
+                <path d="M-60 440 C 190 560, 520 280, 810 470 C 1070 640, 1280 390, 1540 520"/>
+                <path d="M120 -60 C 260 210, 40 480, 290 720 C 480 890, 790 790, 960 960"/>
+            </svg>
         </div>
+
+        <div class="nav-overlay-inner">
+            <div class="nav-gallery-grid" aria-hidden="true">
+                <div class="nav-gallery-card" data-card="home" data-label="HOME">
+                    <img src="images/hero-emblem.png" alt="">
+                </div>
+                <div class="nav-gallery-card" data-card="about" data-label="ABOUT">
+                    <img src="profile_pic.png" alt="">
+                </div>
+                <div class="nav-gallery-card is-active" data-card="projects" data-label="PROJECTS">
+                    <img src="images/editorial-gamedev.png" alt="">
+                </div>
+                <div class="nav-gallery-card" data-card="contact" data-label="CONTACT">
+                    <img src="images/editorial-systems.png" alt="">
+                </div>
+            </div>
+
+            <nav class="nav-overlay-right" aria-label="Main menu">
+                <ul class="nav-overlay-links">
+                    <li><a href="index.html" class="nav-overlay-link" data-preview="home">HOME</a></li>
+                    <li><a href="about.html" class="nav-overlay-link" data-preview="about">ABOUT</a></li>
+                    <li>
+                        <a href="portfolio.html" class="nav-overlay-link is-current" data-preview="projects" aria-current="page">
+                            PROJECTS
+                            <svg class="nav-chicane-line" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M4 13 C 42 13, 52 5, 78 5 C 104 5, 112 19, 146 19 C 178 19, 188 7, 218 7 C 236 7, 246 13, 256 13" fill="none" stroke="#d2ff00" stroke-width="4.2" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li><a href="contact.html" class="nav-overlay-link" data-preview="contact">CONTACT</a></li>
+                </ul>
+
+                <div class="nav-overlay-crest">
+                    <svg width="58" height="28" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 26C12 24 8 17 10 8M15 22C11 19 9 14 11 9M17 17C14 15 13 11 15 8"/>
+                        <path d="M44 26C52 24 56 17 54 8M49 22C53 19 55 14 53 9M47 17C50 15 51 11 49 8"/>
+                        <rect x="24" y="9" width="16" height="14" rx="5"/>
+                        <path d="M27 15h10"/>
+                    </svg>
+                    <span class="type-eyebrow">MSU COMPUTER SCIENCE</span>
+                </div>
+
+                <a href="contact.html" class="nav-overlay-inquiries">INTERNSHIP &amp; PROJECT INQUIRIES</a>
+
+                <div class="nav-overlay-socials">
+                    <a href="https://github.com/MarcusHu529" target="_blank" rel="noopener noreferrer">GITHUB</a>
+                    <a href="portfolio.html">PROJECTS</a>
+                    <a href="about.html">ABOUT</a>
+                    <a href="contact.html">CONTACT</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main-content">
+
+        <!-- 1. OBSIDIAN ARCHIVE HERO + FILTER BAR -->
+        <section class="section-themed archive-hero" data-nav-theme="dark">
+            <div class="contour-bg contour-bg--dark" aria-hidden="true">
+                <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice">
+                    <path d="M-80 220 C 260 90, 540 380, 880 220 C 1180 70, 1340 310, 1520 170"/>
+                </svg>
+            </div>
+
+            <div class="container section-inner">
+                <div class="archive-hero-top">
+                    <div>
+                        <p class="type-eyebrow text-lime" style="margin-bottom: 0.75rem;">ARCHIVE · 07 BUILDS</p>
+                        <h1 class="hall-title type-impact-sans">
+                            PROJECTS
+                            <span class="type-impact-serif">Hall of Fame</span>
+                        </h1>
+                    </div>
+
+                    <p class="type-body text-muted" style="max-width: 400px;">
+                        Engineering across Android mobile apps, enterprise design optimization, Unity 3D games, and TensorFlow neural networks.
+                    </p>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
+                    <button type="button" class="filter-btn" id="filter-all" data-filter="all" aria-pressed="true">ALL (7)</button>
+                    <button type="button" class="filter-btn" id="filter-software" data-filter="software" aria-pressed="false">SOFTWARE</button>
+                    <button type="button" class="filter-btn" id="filter-games" data-filter="games" aria-pressed="false">GAME DEV</button>
+                    <button type="button" class="filter-btn" id="filter-ai" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. STAGGERED CHAMFERED ARCHIVE GRID -->
+        <section class="section-themed hall-section" style="padding-top: 2rem;" data-nav-theme="dark">
+            <div class="container section-inner">
+                <div class="hall-grid" id="archive-grid">
+                    <!-- 1: MSU Dine-In App -->
+                    <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="spartan-dine-in" data-category="software">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="SpartanDineIn.png" alt="MSU Dine-In App" class="hall-card__img">
+                        </div>
+                        <p class="hall-card__summary">
+                            Developed an Android app for MSU Dining Halls featuring real-time occupancy crowdsourcing, a favorites system, and remote database integration.
+                        </p>
+                        <div class="hall-card__chips">
+                            <span class="hall-card__chip">Android</span>
+                            <span class="hall-card__chip">Remote DB</span>
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Mobile · Android</span>
+                            <p class="hall-card__reveal-desc">Real-time dining hall occupancy crowdsourcing, saved favorites, and remote database backend.</p>
+                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">MSU Dine-In App</span>
+                            <span class="hall-card__tag">Android</span>
+                        </div>
+                    </button>
+
+                    <!-- 2: AI Tool Research -->
+                    <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="ai-tool-research" data-category="ai">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="AiToolResearch.png" alt="AI Tool Research" class="hall-card__img">
+                        </div>
+                        <p class="hall-card__summary">
+                            Conducting research on modern AI tools with a focus on UI/UX patterns. Creating comprehensive visual documentation and reports.
+                        </p>
+                        <div class="hall-card__chips">
+                            <span class="hall-card__chip">AI UX</span>
+                            <span class="hall-card__chip">Research</span>
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Research · UI/UX</span>
+                            <p class="hall-card__reveal-desc">Evaluating modern AI tools, interaction flows, and comprehensive visual documentation.</p>
+                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">AI Tool Research</span>
+                            <span class="hall-card__tag">AI / UX</span>
+                        </div>
+                    </button>
+
+                    <!-- 3: VS Code AI Assistant -->
+                    <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="vscode-ai-assistant" data-category="ai software">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="VscodeAiExtension.png" alt="VS Code AI Assistant" class="hall-card__img">
+                        </div>
+                        <p class="hall-card__summary">
+                            Designed an AI-powered chatbot extension for real-time code feedback using a modular architecture and Object Oriented Programming.
+                        </p>
+                        <div class="hall-card__chips">
+                            <span class="hall-card__chip">VS Code</span>
+                            <span class="hall-card__chip">OOP / AI</span>
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Tooling · OOP</span>
+                            <p class="hall-card__reveal-desc">Modular Object-Oriented chatbot extension delivering live code feedback in the IDE.</p>
+                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">VS Code AI</span>
+                            <span class="hall-card__tag">Extension</span>
+                        </div>
+                    </button>
+
+                    <!-- 4: Game Prototype Design -->
+                    <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="game-prototype-design" data-category="games">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="GamePrototypeDesign.png" alt="Game Prototype Design" class="hall-card__img">
+                        </div>
+                        <p class="hall-card__summary">
+                            Collaborated in a team to implement core mechanics and object transitions (intact/destroyed states) for a game prototype.
+                        </p>
+                        <div class="hall-card__chips">
+                            <span class="hall-card__chip">Unity</span>
+                            <span class="hall-card__chip">Mechanics</span>
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Game Dev · Team</span>
+                            <p class="hall-card__reveal-desc">Core gameplay state transitions between intact and destroyed objects in a team build.</p>
+                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">Game Prototype</span>
+                            <span class="hall-card__tag">Unity</span>
+                        </div>
+                    </button>
+
+                    <!-- 5: 3D FPS Game -->
+                    <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="fps-game-3d" data-category="games">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="3DFPSGame.png" alt="3D FPS Game" class="hall-card__img">
+                        </div>
+                        <p class="hall-card__summary">
+                            Constructed a 3D first-person shooter using Unity. Programmed player movement, AI behaviors, and collision detection systems.
+                        </p>
+                        <div class="hall-card__chips">
+                            <span class="hall-card__chip">Unity 3D</span>
+                            <span class="hall-card__chip">C# / AI</span>
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">3D Engine · C#</span>
+                            <p class="hall-card__reveal-desc">First-person player controller, autonomous enemy AI behaviors, and collision systems.</p>
+                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">3D FPS Game</span>
+                            <span class="hall-card__tag">Unity 3D</span>
+                        </div>
+                    </button>
+
+                    <!-- 6: Design Optimization -->
+                    <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="design-optimization" data-category="software">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="DesignOptimization.png" alt="Design Optimization" class="hall-card__img">
+                        </div>
+                        <p class="hall-card__summary">
+                            Partnered with Eli Lilly to develop a software solution for budgeting and design optimization across their product line.
+                        </p>
+                        <div class="hall-card__chips">
+                            <span class="hall-card__chip">Eli Lilly</span>
+                            <span class="hall-card__chip">Optimization</span>
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Partner · Eli Lilly</span>
+                            <p class="hall-card__reveal-desc">Enterprise budgeting and design optimization software built in partnership with Eli Lilly.</p>
+                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">Design Optimization</span>
+                            <span class="hall-card__tag">Eli Lilly</span>
+                        </div>
+                    </button>
+
+                    <!-- 7: Fetal State Predictor -->
+                    <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="fetal-state-predictor" data-category="ai software">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="FetalStatePredictor.png" alt="Fetal State Predictor" class="hall-card__img">
+                        </div>
+                        <p class="hall-card__summary">
+                            Developed a web app to predict fetal health status using Neural Networks. Used TensorFlow/Keras for analysis.
+                        </p>
+                        <div class="hall-card__chips">
+                            <span class="hall-card__chip">TensorFlow</span>
+                            <span class="hall-card__chip">Keras</span>
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">ML · TensorFlow</span>
+                            <p class="hall-card__reveal-desc">Predictive neural network web application analyzing fetal health indicators with Keras.</p>
+                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">Fetal Predictor</span>
+                            <span class="hall-card__tag">Keras</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. VISOR ARCH TRANSITION + COLLABORATION CALLOUT -->
+        <div class="visor-arch-wrap" aria-hidden="true">
+            <div class="visor-arch"></div>
+        </div>
+
+        <section class="archive-cta-band" data-nav-theme="light">
+            <div class="container">
+                <p class="type-eyebrow text-muted-dark" style="margin-bottom: 0.75rem;">INTERESTED IN COLLABORATING?</p>
+                <h2 class="type-impact-sans" style="font-size: clamp(2.4rem, 4.8vw, 4.2rem); margin-bottom: 1.5rem;">
+                    LET'S BUILD <span class="type-impact-serif">Something</span> NEXT.
+                </h2>
+                <a href="contact.html" class="btn-lime btn-lime--lg" id="archive-contact-btn">
+                    <span class="roll-wrap"><span class="roll-label" data-text="START A CONVERSATION">START A CONVERSATION</span></span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M7 7h10v10"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2025 Weihang Hu. All rights reserved.</p>
+    <!-- NOTCHED HELMET-DOME FOOTER -->
+    <footer class="footer-stage" data-nav-theme="light">
+        <div class="footer-card-shell">
+            <svg class="footer-dome-cap" viewBox="0 0 1440 66" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0,66 V 52 Q 0,28 24,28 H 540 C 595,28 615,2 720,2 C 825,2 845,28 900,28 H 1416 Q 1440,28 1440,52 V 66 Z" fill="#282c20"/>
+            </svg>
+
+            <div class="footer-card">
+                <div class="contour-bg contour-bg--dark" aria-hidden="true">
+                    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+                        <path d="M-80 180 C 260 60, 520 340, 840 190 C 1140 50, 1340 270, 1520 150"/>
+                        <path d="M-40 580 C 280 460, 560 720, 920 550 C 1180 430, 1350 640, 1520 500"/>
+                    </svg>
+                </div>
+
+                <div class="footer-top">
+                    <svg class="footer-signature" viewBox="0 0 210 64" fill="none" aria-hidden="true">
+                        <path d="M12 42 C 18 18, 22 52, 30 48 C 38 44, 42 18, 48 16 C 54 14, 48 48, 56 46 C 64 44, 72 30, 82 32 C 88 33, 82 44, 90 42 C 98 40, 108 26, 118 28 C 124 29, 118 44, 128 42 C 142 39, 150 22, 162 24 C 170 26, 162 48, 174 44 C 184 40, 192 32, 200 34 M28 36 L186 24" stroke="#d2ff00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 class="footer-headline type-impact-sans">
+                        ALWAYS <span class="type-impact-serif">BUILDING</span><br>
+                        WHAT'S <span class="type-impact-serif">NEXT.</span>
+                    </h2>
+                </div>
+
+                <div class="footer-middle">
+                    <div class="footer-col">
+                        <span class="footer-col__label">PAGES</span>
+                        <a href="index.html" class="footer-col__link">HOME</a>
+                        <a href="about.html" class="footer-col__link">ABOUT</a>
+                        <a href="portfolio.html" class="footer-col__link">PROJECTS</a>
+                        <a href="contact.html" class="footer-col__link footer-col__link--accent">CONTACT</a>
+                    </div>
+
+                    <div class="footer-emblem-wrap">
+                        <img src="images/footer-emblem.png" alt="Symmetrical obsidian and lime sculptural racing helmet" class="footer-emblem-img">
+                    </div>
+
+                    <div class="footer-col">
+                        <span class="footer-col__label">CONNECT</span>
+                        <a href="https://github.com/MarcusHu529" target="_blank" rel="noopener noreferrer" class="footer-col__link">GITHUB</a>
+                        <a href="portfolio.html" class="footer-col__link">ARCHIVE</a>
+                        <a href="about.html" class="footer-col__link">EXPERTISE</a>
+                        <a href="contact.html" class="footer-col__link">INQUIRIES</a>
+                    </div>
+                </div>
+
+                <div class="footer-marquee-band" aria-hidden="true">
+                    <div class="marquee-track">
+                        <div class="marquee-group">
+                            <span class="marquee-item">PYTHON</span>
+                            <span class="marquee-item">C++</span>
+                            <span class="marquee-item">UNITY 3D</span>
+                            <span class="marquee-item">TENSORFLOW</span>
+                            <span class="marquee-item">KERAS</span>
+                            <span class="marquee-item">ELI LILLY PARTNER</span>
+                            <span class="marquee-item">MSU SPARTANS</span>
+                        </div>
+                        <div class="marquee-group">
+                            <span class="marquee-item">PYTHON</span>
+                            <span class="marquee-item">C++</span>
+                            <span class="marquee-item">UNITY 3D</span>
+                            <span class="marquee-item">TENSORFLOW</span>
+                            <span class="marquee-item">KERAS</span>
+                            <span class="marquee-item">ELI LILLY PARTNER</span>
+                            <span class="marquee-item">MSU SPARTANS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-cta-row">
+                    <a href="contact.html" class="btn-lime btn-lime--lg" id="footer-contact-btn">
+                        <span class="roll-wrap"><span class="roll-label" data-text="GET IN TOUCH">GET IN TOUCH</span></span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M7 7h10v10"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="footer-bottom">
+                    <span>&copy; 2026 WEIHANG HU. ALL RIGHTS RESERVED</span>
+                    <div class="footer-bottom__links">
+                        <span>WEIHANG.DEV</span>
+                        <span>MICHIGAN STATE UNIVERSITY</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </footer>
 
+    <!-- PROJECT DETAIL MODAL -->
+    <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" aria-hidden="true">
+        <div class="project-modal__dialog">
+            <button type="button" class="project-modal__close" id="project-modal-close" aria-label="Close project details">&times;</button>
+            <div class="project-modal__header">
+                <img src="SpartanDineIn.png" alt="" class="project-modal__thumb" id="modal-project-img">
+                <div>
+                    <p class="project-modal__cat" id="modal-project-cat">CATEGORY</p>
+                    <h3 class="project-modal__title type-impact-sans" id="modal-project-title">PROJECT TITLE</h3>
+                </div>
+            </div>
+            <p class="project-modal__desc type-body" id="modal-project-desc"></p>
+            <div class="project-modal__tags" id="modal-project-tags"></div>
+            <a href="contact.html" class="btn-lime" id="modal-inquire-btn">
+                <span class="roll-wrap"><span class="roll-label" data-text="DISCUSS THIS PROJECT">DISCUSS THIS PROJECT</span></span>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

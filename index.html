@@ -3,58 +3,757 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | Weihang Hu</title>
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Weihang Hu — Software, Games &amp; AI Portfolio</title>
+    <meta name="description" content="Personal portfolio of Weihang Hu, Computer Science student at Michigan State University building AI tools, 3D games, and software systems.">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home" data-nav-theme="light">
 
-    <nav>
-        <div class="container nav-container">
+    <!-- FIXED 3-ZONE ADAPTIVE HEADER -->
+    <header class="site-nav" id="site-header">
+        <a href="index.html" class="brand-wordmark" id="nav-wordmark" aria-label="Weihang Hu Home">
+            <span class="brand-wordmark__first">Weihang</span>
+            <span class="brand-wordmark__last">Hu</span>
+        </a>
 
-            <a href="index.html" class="logo">
-                <div class="logo-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                    </svg>
-                </div>
-                <span>Weihang.Dev</span>
+        <a href="index.html" class="brand-monogram" id="nav-monogram" aria-label="WH Monogram">
+            <svg viewBox="0 0 40 30" width="36" height="27" fill="none" aria-hidden="true">
+                <path d="M3 5L8 25L14 11L20 25L25 5M29 5V25M37 5V25M29 15H37" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+            </svg>
+        </a>
+
+        <div class="nav-actions">
+            <a href="contact.html" class="btn-lime btn-nav-cta" id="nav-contact-cta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+                    <path d="m22 8-10 6L2 8"/>
+                </svg>
+                <span class="roll-wrap"><span class="roll-label" data-text="CONTACT">CONTACT</span></span>
             </a>
 
-            <input type="checkbox" id="nav-toggle" class="nav-toggle">
-            <label for="nav-toggle" class="nav-toggle-label">
-                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </label>
-
-            <div class="nav-links">
-                <a href="index.html" class="active">Home</a>
-                <a href="about.html">About</a>
-                <a href="portfolio.html">Projects</a>
-                <a href="contact.html" class="btn-nav">Contact</a>
-            </div>
+            <button type="button" class="nav-ham" id="nav-ham-btn" aria-expanded="false" aria-controls="nav-overlay" aria-label="Open navigation menu">
+                <span class="nav-ham__line"></span>
+                <span class="nav-ham__line"></span>
+            </button>
         </div>
-    </nav>
+    </header>
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <h1>Solve problems with Code & Creativity.</h1>
-                <p>
-                    I'm Weihang Hu, a Computer Science student at Michigan State University. 
-                    I build AI tools, immersive games, and efficient software solutions.
-                </p>
-                <div class="hero-buttons">
-                    <a href="portfolio.html" class="btn btn-primary">View My Projects</a>
-                    <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
+    <!-- FULL-SCREEN MENU OVERLAY -->
+    <div class="nav-overlay" id="nav-overlay" aria-hidden="true" role="dialog" aria-label="Site navigation">
+        <div class="contour-bg contour-bg--dark" aria-hidden="true">
+            <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+                <path d="M-80 180 C 220 90, 440 340, 740 210 C 1020 90, 1250 280, 1520 140"/>
+                <path d="M-60 440 C 190 560, 520 280, 810 470 C 1070 640, 1280 390, 1540 520"/>
+                <path d="M120 -60 C 260 210, 40 480, 290 720 C 480 890, 790 790, 960 960"/>
+                <path d="M880 -40 C 760 220, 1120 390, 960 660 C 830 870, 1180 880, 1340 950"/>
+            </svg>
+        </div>
+
+        <div class="nav-overlay-inner">
+            <div class="nav-gallery-grid" aria-hidden="true">
+                <div class="nav-gallery-card is-active" data-card="home" data-label="HOME">
+                    <img src="images/hero-emblem.png" alt="">
+                </div>
+                <div class="nav-gallery-card" data-card="about" data-label="ABOUT">
+                    <img src="profile_pic.png" alt="">
+                </div>
+                <div class="nav-gallery-card" data-card="projects" data-label="PROJECTS">
+                    <img src="images/editorial-gamedev.png" alt="">
+                </div>
+                <div class="nav-gallery-card" data-card="contact" data-label="CONTACT">
+                    <img src="images/editorial-systems.png" alt="">
+                </div>
+            </div>
+
+            <nav class="nav-overlay-right" aria-label="Main menu">
+                <ul class="nav-overlay-links">
+                    <li>
+                        <a href="index.html" class="nav-overlay-link is-current" data-preview="home" aria-current="page">
+                            HOME
+                            <svg class="nav-chicane-line" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M4 13 C 42 13, 52 5, 78 5 C 104 5, 112 19, 146 19 C 178 19, 188 7, 218 7 C 236 7, 246 13, 256 13" fill="none" stroke="#d2ff00" stroke-width="4.2" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li><a href="about.html" class="nav-overlay-link" data-preview="about">ABOUT</a></li>
+                    <li><a href="portfolio.html" class="nav-overlay-link" data-preview="projects">PROJECTS</a></li>
+                    <li><a href="contact.html" class="nav-overlay-link" data-preview="contact">CONTACT</a></li>
+                </ul>
+
+                <div class="nav-overlay-crest">
+                    <svg width="58" height="28" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 26C12 24 8 17 10 8M15 22C11 19 9 14 11 9M17 17C14 15 13 11 15 8"/>
+                        <path d="M44 26C52 24 56 17 54 8M49 22C53 19 55 14 53 9M47 17C50 15 51 11 49 8"/>
+                        <rect x="24" y="9" width="16" height="14" rx="5"/>
+                        <path d="M27 15h10"/>
+                    </svg>
+                    <span class="type-eyebrow">MSU COMPUTER SCIENCE</span>
+                </div>
+
+                <a href="contact.html" class="nav-overlay-inquiries">INTERNSHIP &amp; PROJECT INQUIRIES</a>
+
+                <div class="nav-overlay-socials">
+                    <a href="https://github.com/MarcusHu529" target="_blank" rel="noopener noreferrer">GITHUB</a>
+                    <a href="portfolio.html">PROJECTS</a>
+                    <a href="about.html">ABOUT</a>
+                    <a href="contact.html">CONTACT</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main-content">
+
+        <!-- 1. HERO STAGE (WARM BONE #f4f4ed) -->
+        <section class="section-themed hero-stage" data-nav-theme="light">
+            <div class="contour-bg contour-bg--light" aria-hidden="true">
+                <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+                    <path d="M-120 140 C 180 40, 420 290, 740 160 C 1040 40, 1280 230, 1560 90"/>
+                    <path d="M-90 480 C 210 610, 470 310, 780 510 C 1090 700, 1290 430, 1550 560"/>
+                    <path d="M360 -80 C 220 190, 560 320, 410 590 C 290 810, 620 860, 780 960"/>
+                    <path d="M1060 -60 C 920 180, 1240 360, 1080 620 C 960 820, 1220 880, 1390 950"/>
+                    <ellipse cx="640" cy="430" rx="220" ry="150" fill="none" transform="rotate(-14 640 430)"/>
+                </svg>
+            </div>
+
+            <div class="container section-inner">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <div class="hero-kicker">
+                            <span class="hero-kicker__dot" aria-hidden="true"></span>
+                            <span class="type-eyebrow">WEIHANG.DEV · MSU COMPUTER SCIENCE</span>
+                        </div>
+
+                        <h1 class="hero-title type-impact-sans">
+                            SOLVE PROBLEMS<br>
+                            WITH <span class="type-impact-serif">Code</span><br>
+                            &amp; CREATIVITY.
+                        </h1>
+
+                        <p class="hero-subtitle type-body">
+                            I'm Weihang Hu, a Computer Science student at Michigan State University.
+                            I build AI tools, immersive games, and efficient software solutions.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="portfolio.html" class="btn-lime btn-lime--lg" id="hero-projects-btn">
+                                <span class="roll-wrap"><span class="roll-label" data-text="VIEW MY PROJECTS">VIEW MY PROJECTS</span></span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7M7 7h10v10"/>
+                                </svg>
+                            </a>
+
+                            <a href="contact.html" class="btn-outline" id="hero-contact-btn">
+                                <span class="roll-wrap"><span class="roll-label" data-text="GET IN TOUCH">GET IN TOUCH</span></span>
+                            </a>
+                        </div>
+
+                        <!-- CHAMFERED NOTCHED STATUS CARD -->
+                        <div class="hero-status-slot">
+                            <div class="status-card" aria-label="Availability status: Seeking internship">
+                                <svg class="status-card__frame" viewBox="0 0 146 218" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M 76,1 H 136 A 9,9 0 0 1 145,10 V 208 A 9,9 0 0 1 136,217 H 10 A 9,9 0 0 1 1,208 V 24 H 56 L 76,1 Z" fill="none" stroke="#535450" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                                </svg>
+                                <span class="status-card__eyebrow">CURRENT STATUS</span>
+                                <svg class="status-card__icon" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M10 26 L22 10 L36 22 L54 8"/>
+                                    <circle cx="10" cy="26" r="3" fill="#d2ff00"/>
+                                    <circle cx="22" cy="10" r="3"/>
+                                    <circle cx="36" cy="22" r="3"/>
+                                    <circle cx="54" cy="8" r="3" fill="#d2ff00"/>
+                                </svg>
+                                <strong class="status-card__title">SEEKING INTERNSHIP</strong>
+                                <div class="status-card__rule" aria-hidden="true"></div>
+                                <svg class="status-card__crest" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 26C12 24 8 17 10 8M15 22C11 19 9 14 11 9"/>
+                                    <path d="M44 26C52 24 56 17 54 8M49 22C53 19 55 14 53 9"/>
+                                    <rect x="25" y="9" width="14" height="13" rx="4"/>
+                                    <path d="M28 15h8"/>
+                                </svg>
+                                <span class="status-card__sub">MSU CS<br>WEIHANG.DEV</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="hero-emblem-wrap" id="hero-emblem-wrap">
+                            <img src="images/hero-emblem.png" alt="Matte obsidian sculptural emblem with electric lime topographic contours" class="hero-emblem-img">
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <!-- 2. MANIFESTO SECTION (DARK OLIVE #282c20) -->
+        <section class="section-themed manifesto-section" data-nav-theme="dark">
+            <div class="contour-bg contour-bg--dark" aria-hidden="true">
+                <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+                    <path d="M-100 220 C 200 100, 480 410, 790 250 C 1090 95, 1310 340, 1560 190"/>
+                    <path d="M-60 660 C 260 540, 560 790, 910 610 C 1180 480, 1340 720, 1540 590"/>
+                    <ellipse cx="720" cy="450" rx="340" ry="180" fill="none" transform="rotate(8 720 450)"/>
+                </svg>
+            </div>
+
+            <div class="container section-inner">
+                <div class="manifesto-crest reveal-up">
+                    <svg width="64" height="32" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 26C12 24 8 17 10 8M15 22C11 19 9 14 11 9M17 17C14 15 13 11 15 8"/>
+                        <path d="M44 26C52 24 56 17 54 8M49 22C53 19 55 14 53 9M47 17C50 15 51 11 49 8"/>
+                        <rect x="24" y="9" width="16" height="14" rx="5"/>
+                        <path d="M27 15h10"/>
+                    </svg>
+                    <span class="type-eyebrow">MSU COMPUTER SCIENCE · WEIHANG.DEV</span>
+                </div>
+
+                <h2 class="manifesto-statement type-impact-sans">
+                    <span class="wipe-reveal wipe-reveal--dark"><span class="wipe-reveal__text"><span class="type-impact-serif">Engineering</span> SYSTEMS,</span></span><br>
+                    <span class="wipe-reveal wipe-reveal--dark"><span class="wipe-reveal__text">TRAINING <span class="type-impact-serif">neural</span> MODELS,</span></span><br>
+                    <span class="wipe-reveal wipe-reveal--dark"><span class="wipe-reveal__text">CRAFTING <span class="type-impact-serif">3d</span> WORLDS</span></span><br>
+                    <span class="wipe-reveal wipe-reveal--dark"><span class="wipe-reveal__text">THAT <span class="type-impact-serif">perform.</span></span></span>
+                </h2>
+
+                <p class="manifesto-sub type-body reveal-up">
+                    Motivated and detail-oriented Computer Science student uniting Python, C++, Unity C#, and TensorFlow neural networks into reliable, high-craft software.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. EDITORIAL STORY STRIP (LIGHT #f4f4ed) -->
+        <section class="section-themed story-section" data-nav-theme="light">
+            <div class="contour-bg contour-bg--light" aria-hidden="true">
+                <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+                    <path d="M-80 280 C 260 120, 490 480, 840 310 C 1150 160, 1340 420, 1540 270"/>
+                    <path d="M180 -60 C 310 210, 60 510, 320 790 C 510 980, 840 820, 1020 960"/>
+                    <ellipse cx="1080" cy="640" rx="260" ry="170" fill="none" transform="rotate(-12 1080 640)"/>
+                </svg>
+            </div>
+
+            <div class="container section-inner">
+                <div class="story-frames">
+                    <figure class="story-frame reveal-up">
+                        <figcaption class="story-frame__caption">EAST LANSING, MSU</figcaption>
+                        <div class="story-frame__img-box story-frame__img-box--portrait">
+                            <img src="profile_pic.png" alt="Weihang Hu portrait">
+                        </div>
+                    </figure>
+
+                    <figure class="story-frame story-frame--offset reveal-up">
+                        <figcaption class="story-frame__caption">SOFTWARE &amp; SYSTEMS</figcaption>
+                        <div class="story-frame__img-box story-frame__img-box--duotone">
+                            <img src="images/editorial-systems.png" alt="Brushed dark aluminum monoliths with lime optical refraction">
+                        </div>
+                    </figure>
+
+                    <figure class="story-frame reveal-up">
+                        <figcaption class="story-frame__caption">UNITY 3D WORLDS</figcaption>
+                        <div class="story-frame__img-box">
+                            <img src="3DFPSGame.png" alt="3D FPS Game Unity scene">
+                        </div>
+                    </figure>
+
+                    <figure class="story-frame story-frame--offset reveal-up">
+                        <figcaption class="story-frame__caption">AI &amp; NEURAL NETS</figcaption>
+                        <div class="story-frame__img-box story-frame__img-box--duotone">
+                            <img src="images/editorial-gamedev.png" alt="Obsidian geometric polyhedron in translucent lattice">
+                        </div>
+                    </figure>
+                </div>
+
+                <div class="story-quote-block reveal-up">
+                    <blockquote class="type-quote">
+                        “With a strong foundation in Software Engineering, Game Development, and AI, I thrive on turning complex problems into clean, playable, and measurable software.”
+                    </blockquote>
+                    <svg class="signature-svg" viewBox="0 0 210 64" fill="none" aria-label="Weihang signature">
+                        <path d="M12 42 C 18 18, 22 52, 30 48 C 38 44, 42 18, 48 16 C 54 14, 48 48, 56 46 C 64 44, 72 30, 82 32 C 88 33, 82 44, 90 42 C 98 40, 108 26, 118 28 C 124 29, 118 44, 128 42 C 142 39, 150 22, 162 24 C 170 26, 162 48, 174 44 C 184 40, 192 32, 200 34 M28 36 L186 24" stroke="#282c20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DUAL-DISCIPLINE SPLIT + CINEMATIC VISION BANNER -->
+        <section class="section-themed split-section" data-nav-theme="light">
+            <div class="contour-bg contour-bg--light" aria-hidden="true">
+                <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice">
+                    <path d="M-80 180 C 280 70, 520 340, 860 190 C 1180 50, 1340 280, 1520 150"/>
+                    <path d="M-40 520 C 260 410, 540 620, 890 470 C 1160 350, 1350 560, 1520 430"/>
+                </svg>
+            </div>
+
+            <div class="container section-inner">
+                <div class="split-canvas">
+                    <div class="split-edge-media reveal-up">
+                        <img src="images/editorial-systems.png" alt="Hardware monolith studio still-life">
+                    </div>
+
+                    <div class="split-center-pillars">
+                        <div class="split-pillar split-pillar--left reveal-up">
+                            <div class="split-pillar__heading-wrap">
+                                <svg class="split-pillar__brush" viewBox="0 0 260 130" fill="none" aria-hidden="true">
+                                    <path d="M44 94 C 74 42, 126 18, 148 34 C 168 48, 122 96, 154 98 C 186 100, 218 44, 242 26" stroke="#d2ff00" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+                                </svg>
+                                <h2 class="split-pillar__heading type-impact-sans">
+                                    <span class="type-impact-serif">CORE</span>
+                                    SYSTEMS
+                                </h2>
+                            </div>
+                            <p class="split-pillar__desc">
+                                Robust Python, C++, Git, and SQL architectures plus enterprise optimization engineering.
+                            </p>
+                            <a href="about.html" class="btn-lime btn-lime--icon" aria-label="Explore Software Engineering background">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M17 7L7 17M17 17H7V7"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="split-pillar split-pillar--right reveal-up">
+                            <div class="split-pillar__heading-wrap">
+                                <h2 class="split-pillar__heading type-impact-sans">
+                                    <span class="type-impact-serif">GAMES</span>
+                                    &amp; AI LAB
+                                </h2>
+                            </div>
+                            <p class="split-pillar__desc">
+                                Unity 3D mechanics, physics, TensorFlow neural networks, and AI developer tooling.
+                            </p>
+                            <a href="portfolio.html" class="btn-lime btn-lime--icon" aria-label="Explore Games and AI projects">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7M7 7h10v10"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="split-edge-media reveal-up">
+                        <img src="images/editorial-gamedev.png" alt="Obsidian polyhedron and lattice still-life">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="banner-vision" data-nav-theme="dark">
+            <img src="images/editorial-vision.png" alt="Minimalist dark studio architecture with acid-lime light accent" class="banner-vision__img">
+            <div class="banner-vision__scrim" aria-hidden="true"></div>
+            <div class="container banner-vision__content">
+                <div>
+                    <p class="type-eyebrow text-lime" style="margin-bottom: 0.65rem;">FROM PROTOTYPE TO PRODUCTION</p>
+                    <h2 class="type-impact-sans" style="font-size: clamp(2.1rem, 4vw, 3.5rem);">
+                        BUILT FOR SPEED <span class="type-impact-serif text-lime-olive">&amp; precision.</span>
+                    </h2>
+                </div>
+                <a href="about.html" class="btn-outline btn-outline--on-dark">
+                    <span class="roll-wrap"><span class="roll-label" data-text="ABOUT WEIHANG">ABOUT WEIHANG</span></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. PROJECTS HALL OF FAME (OBSIDIAN #111112 + CHAMFERED STAGGERED GRID) -->
+        <section class="section-themed hall-section" data-nav-theme="dark" id="projects-hall">
+            <div class="contour-bg contour-bg--dark" aria-hidden="true">
+                <svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice">
+                    <path d="M-80 260 C 260 120, 560 440, 880 270 C 1180 120, 1340 380, 1520 220"/>
+                    <path d="M-60 760 C 310 620, 620 890, 960 710 C 1220 570, 1380 810, 1540 670"/>
+                </svg>
+            </div>
+
+            <div class="container section-inner">
+                <div class="hall-header">
+                    <h2 class="hall-title type-impact-sans reveal-up">
+                        PROJECTS
+                        <span class="type-impact-serif">Hall of Fame</span>
+                    </h2>
+                    <p class="hall-intro type-body reveal-up">
+                        Seven flagship builds spanning Android mobile systems, AI extensions, Eli Lilly optimization, 3D Unity worlds, and neural networks. Select any card to inspect.
+                    </p>
+                </div>
+
+                <div class="hall-grid">
+                    <!-- 1: MSU Dine-In App -->
+                    <button type="button" class="hall-card reveal-up" data-project="spartan-dine-in">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="SpartanDineIn.png" alt="MSU Dine-In App" class="hall-card__img">
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Mobile · Android</span>
+                            <p class="hall-card__reveal-desc">Android app for MSU Dining Halls featuring real-time occupancy crowdsourcing, favorites, and remote database sync.</p>
+                            <span class="hall-card__reveal-cta">INSPECT BUILD &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">MSU Dine-In App</span>
+                            <span class="hall-card__tag">Android</span>
+                        </div>
+                    </button>
+
+                    <!-- 2: AI Tool Research -->
+                    <button type="button" class="hall-card reveal-up" data-project="ai-tool-research">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="AiToolResearch.png" alt="AI Tool Research" class="hall-card__img">
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Research · UI/UX</span>
+                            <p class="hall-card__reveal-desc">Conducting research on modern AI tools with a focus on UI/UX patterns, visual documentation, and technical reports.</p>
+                            <span class="hall-card__reveal-cta">INSPECT BUILD &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">AI Tool Research</span>
+                            <span class="hall-card__tag">AI / UX</span>
+                        </div>
+                    </button>
+
+                    <!-- 3: VS Code AI Assistant -->
+                    <button type="button" class="hall-card reveal-up" data-project="vscode-ai-assistant">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="VscodeAiExtension.png" alt="VS Code AI Assistant" class="hall-card__img">
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Tooling · OOP</span>
+                            <p class="hall-card__reveal-desc">AI-powered chatbot extension for real-time code feedback built on a modular OOP architecture.</p>
+                            <span class="hall-card__reveal-cta">INSPECT BUILD &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">VS Code AI</span>
+                            <span class="hall-card__tag">Extension</span>
+                        </div>
+                    </button>
+
+                    <!-- 4: Game Prototype Design -->
+                    <button type="button" class="hall-card reveal-up" data-project="game-prototype-design">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="GamePrototypeDesign.png" alt="Game Prototype Design" class="hall-card__img">
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Game Dev · Team</span>
+                            <p class="hall-card__reveal-desc">Collaborated in a team to implement core mechanics and intact/destroyed object state transitions.</p>
+                            <span class="hall-card__reveal-cta">INSPECT BUILD &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">Game Prototype</span>
+                            <span class="hall-card__tag">Unity</span>
+                        </div>
+                    </button>
+
+                    <!-- 5: 3D FPS Game -->
+                    <button type="button" class="hall-card reveal-up" data-project="fps-game-3d">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="3DFPSGame.png" alt="3D FPS Game" class="hall-card__img">
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">3D Engine · C#</span>
+                            <p class="hall-card__reveal-desc">3D first-person shooter in Unity with custom player movement, AI behaviors, and collision detection systems.</p>
+                            <span class="hall-card__reveal-cta">INSPECT BUILD &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">3D FPS Game</span>
+                            <span class="hall-card__tag">Unity 3D</span>
+                        </div>
+                    </button>
+
+                    <!-- 6: Design Optimization -->
+                    <button type="button" class="hall-card reveal-up" data-project="design-optimization">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="DesignOptimization.png" alt="Design Optimization" class="hall-card__img">
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">Partner · Eli Lilly</span>
+                            <p class="hall-card__reveal-desc">Partnered with Eli Lilly to develop a software solution for budgeting and design optimization across their product line.</p>
+                            <span class="hall-card__reveal-cta">INSPECT BUILD &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">Design Optimization</span>
+                            <span class="hall-card__tag">Eli Lilly</span>
+                        </div>
+                    </button>
+
+                    <!-- 7: Fetal State Predictor -->
+                    <button type="button" class="hall-card reveal-up" data-project="fetal-state-predictor">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="hall-card__spotlight">
+                            <img src="FetalStatePredictor.png" alt="Fetal State Predictor" class="hall-card__img">
+                        </div>
+                        <div class="hall-card__reveal" aria-hidden="true">
+                            <span class="hall-card__reveal-cat">ML · TensorFlow</span>
+                            <p class="hall-card__reveal-desc">Web app predicting fetal health status using Neural Networks trained with TensorFlow and Keras.</p>
+                            <span class="hall-card__reveal-cta">INSPECT BUILD &#8599;</span>
+                        </div>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">Fetal Predictor</span>
+                            <span class="hall-card__tag">Keras</span>
+                        </div>
+                    </button>
+
+                    <!-- 8: Full Archive Link Card -->
+                    <a href="portfolio.html" class="hall-card hall-card--archive reveal-up" aria-label="View full projects archive">
+                        <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(210, 255, 0, 0.4)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <span class="hall-card__archive-glyph" aria-hidden="true">&#8599;</span>
+                        <span class="type-impact-sans" style="font-size: 1.5rem; text-align: center;">EXPLORE ALL<br>BUILDS</span>
+                        <div class="hall-card__notch">
+                            <span class="hall-card__title">Full Archive</span>
+                            <span class="hall-card__tag">07</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="hall-callout reveal-up">
+                    <p class="hall-callout__text">
+                        Filter projects by discipline and inspect technical details across the full archive.
+                    </p>
+                    <a href="portfolio.html" class="btn-lime btn-lime--lg" id="hall-archive-btn">
+                        <span class="roll-wrap"><span class="roll-label" data-text="OPEN PROJECT ARCHIVE">OPEN PROJECT ARCHIVE</span></span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M7 7h10v10"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. VISOR ARCH TRANSITION + SKILLS & STACK MARQUEE -->
+        <div class="visor-arch-wrap" aria-hidden="true">
+            <div class="visor-arch"></div>
+        </div>
+
+        <section class="section-themed skills-section" data-nav-theme="light">
+            <div class="contour-bg contour-bg--light" aria-hidden="true">
+                <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+                    <path d="M-80 240 C 260 110, 560 400, 890 230 C 1180 80, 1340 340, 1520 190"/>
+                    <path d="M-40 620 C 280 510, 580 710, 920 560 C 1180 440, 1340 650, 1520 520"/>
+                </svg>
+            </div>
+
+            <div class="container section-inner">
+                <div class="skills-hero-row">
+                    <svg class="brush-backdrop" viewBox="0 0 700 220" fill="none" aria-hidden="true">
+                        <path d="M35 162 C 88 86, 152 38, 178 48 C 202 58, 146 136, 184 148 C 224 160, 294 64, 330 74 C 366 84, 308 148, 348 156 C 388 164, 464 56, 514 68 C 562 80, 496 154, 548 158 C 594 162, 636 102, 668 62" stroke="#d2ff00" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+                    </svg>
+
+                    <h2 class="skills-heading type-impact-sans reveal-up">
+                        SKILLS
+                        <span class="type-impact-serif">&amp; STACK</span>
+                    </h2>
+
+                    <p class="skills-intro type-body reveal-up">
+                        Core languages, game engines, neural network frameworks, and industry collaboration tools powering every project.
+                    </p>
+                </div>
+
+                <!-- Continuous Tech & Milestone Marquee -->
+                <div class="marquee-band" aria-label="Technical stack and partner milestones">
+                    <div class="marquee-track">
+                        <div class="marquee-group">
+                            <span class="marquee-item">PYTHON</span>
+                            <span class="marquee-item">C++</span>
+                            <span class="marquee-item">C#</span>
+                            <span class="marquee-item">UNITY 3D</span>
+                            <span class="marquee-item">TENSORFLOW</span>
+                            <span class="marquee-item">KERAS</span>
+                            <span class="marquee-item">SQL</span>
+                            <span class="marquee-item">GIT</span>
+                            <span class="marquee-item">ANDROID</span>
+                            <span class="marquee-item">HTML / CSS / JS</span>
+                            <span class="marquee-item">ELI LILLY</span>
+                            <span class="marquee-item">MICHIGAN STATE</span>
+                        </div>
+                        <div class="marquee-group" aria-hidden="true">
+                            <span class="marquee-item">PYTHON</span>
+                            <span class="marquee-item">C++</span>
+                            <span class="marquee-item">C#</span>
+                            <span class="marquee-item">UNITY 3D</span>
+                            <span class="marquee-item">TENSORFLOW</span>
+                            <span class="marquee-item">KERAS</span>
+                            <span class="marquee-item">SQL</span>
+                            <span class="marquee-item">GIT</span>
+                            <span class="marquee-item">ANDROID</span>
+                            <span class="marquee-item">HTML / CSS / JS</span>
+                            <span class="marquee-item">ELI LILLY</span>
+                            <span class="marquee-item">MICHIGAN STATE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Technical Expertise Pillars -->
+                <div class="pillars-grid">
+                    <article class="pillar-card reveal-up">
+                        <span class="pillar-card__num">01 / DISCIPLINE</span>
+                        <h3 class="pillar-card__title type-impact-sans">Software Engineering</h3>
+                        <p class="pillar-card__desc">
+                            Experienced in building robust applications using Python and C++. Proficient in Git for version control and SQL for database management.
+                        </p>
+                        <div class="pillar-tags">
+                            <span class="tag-chip">Python</span>
+                            <span class="tag-chip">C++</span>
+                            <span class="tag-chip">Git</span>
+                            <span class="tag-chip">SQL</span>
+                        </div>
+                    </article>
+
+                    <article class="pillar-card reveal-up">
+                        <span class="pillar-card__num">02 / DISCIPLINE</span>
+                        <h3 class="pillar-card__title type-impact-sans">Game Development</h3>
+                        <p class="pillar-card__desc">
+                            Creating immersive 3D experiences using Unity and C#. Skilled in implementing core game mechanics, AI behaviors, and physics.
+                        </p>
+                        <div class="pillar-tags">
+                            <span class="tag-chip">Unity</span>
+                            <span class="tag-chip">C#</span>
+                            <span class="tag-chip">Physics</span>
+                            <span class="tag-chip">Game AI</span>
+                        </div>
+                    </article>
+
+                    <article class="pillar-card reveal-up">
+                        <span class="pillar-card__num">03 / DISCIPLINE</span>
+                        <h3 class="pillar-card__title type-impact-sans">Web &amp; AI</h3>
+                        <p class="pillar-card__desc">
+                            Developing full-stack web apps (HTML/CSS/JS) and integrating Neural Networks using TensorFlow and Keras for predictive analysis.
+                        </p>
+                        <div class="pillar-tags">
+                            <span class="tag-chip">TensorFlow</span>
+                            <span class="tag-chip">Keras</span>
+                            <span class="tag-chip">HTML/CSS/JS</span>
+                            <span class="tag-chip">Neural Nets</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2025 Weihang Hu. All rights reserved.</p>
+    <!-- 7. NOTCHED HELMET-DOME FOOTER WITH RADIAL LIME AURA -->
+    <footer class="footer-stage" data-nav-theme="light">
+        <div class="footer-card-shell">
+            <svg class="footer-dome-cap" viewBox="0 0 1440 66" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0,66 V 52 Q 0,28 24,28 H 540 C 595,28 615,2 720,2 C 825,2 845,28 900,28 H 1416 Q 1440,28 1440,52 V 66 Z" fill="#282c20"/>
+            </svg>
+
+            <div class="footer-card">
+                <div class="contour-bg contour-bg--dark" aria-hidden="true">
+                    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+                        <path d="M-80 180 C 260 60, 520 340, 840 190 C 1140 50, 1340 270, 1520 150"/>
+                        <path d="M-40 580 C 280 460, 560 720, 920 550 C 1180 430, 1350 640, 1520 500"/>
+                    </svg>
+                </div>
+
+                <div class="footer-top">
+                    <svg class="footer-signature" viewBox="0 0 210 64" fill="none" aria-hidden="true">
+                        <path d="M12 42 C 18 18, 22 52, 30 48 C 38 44, 42 18, 48 16 C 54 14, 48 48, 56 46 C 64 44, 72 30, 82 32 C 88 33, 82 44, 90 42 C 98 40, 108 26, 118 28 C 124 29, 118 44, 128 42 C 142 39, 150 22, 162 24 C 170 26, 162 48, 174 44 C 184 40, 192 32, 200 34 M28 36 L186 24" stroke="#d2ff00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 class="footer-headline type-impact-sans">
+                        ALWAYS <span class="type-impact-serif">BUILDING</span><br>
+                        WHAT'S <span class="type-impact-serif">NEXT.</span>
+                    </h2>
+                </div>
+
+                <div class="footer-middle">
+                    <div class="footer-col">
+                        <span class="footer-col__label">PAGES</span>
+                        <a href="index.html" class="footer-col__link">HOME</a>
+                        <a href="about.html" class="footer-col__link">ABOUT</a>
+                        <a href="portfolio.html" class="footer-col__link">PROJECTS</a>
+                        <a href="contact.html" class="footer-col__link footer-col__link--accent">CONTACT</a>
+                    </div>
+
+                    <div class="footer-emblem-wrap">
+                        <img src="images/footer-emblem.png" alt="Symmetrical obsidian and lime sculptural racing helmet" class="footer-emblem-img">
+                    </div>
+
+                    <div class="footer-col">
+                        <span class="footer-col__label">CONNECT</span>
+                        <a href="https://github.com/MarcusHu529" target="_blank" rel="noopener noreferrer" class="footer-col__link">GITHUB</a>
+                        <a href="portfolio.html" class="footer-col__link">ARCHIVE</a>
+                        <a href="about.html" class="footer-col__link">EXPERTISE</a>
+                        <a href="contact.html" class="footer-col__link">INQUIRIES</a>
+                    </div>
+                </div>
+
+                <div class="footer-marquee-band" aria-hidden="true">
+                    <div class="marquee-track">
+                        <div class="marquee-group">
+                            <span class="marquee-item">PYTHON</span>
+                            <span class="marquee-item">C++</span>
+                            <span class="marquee-item">UNITY 3D</span>
+                            <span class="marquee-item">TENSORFLOW</span>
+                            <span class="marquee-item">KERAS</span>
+                            <span class="marquee-item">ELI LILLY PARTNER</span>
+                            <span class="marquee-item">MSU SPARTANS</span>
+                        </div>
+                        <div class="marquee-group">
+                            <span class="marquee-item">PYTHON</span>
+                            <span class="marquee-item">C++</span>
+                            <span class="marquee-item">UNITY 3D</span>
+                            <span class="marquee-item">TENSORFLOW</span>
+                            <span class="marquee-item">KERAS</span>
+                            <span class="marquee-item">ELI LILLY PARTNER</span>
+                            <span class="marquee-item">MSU SPARTANS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-cta-row">
+                    <a href="contact.html" class="btn-lime btn-lime--lg" id="footer-contact-btn">
+                        <span class="roll-wrap"><span class="roll-label" data-text="GET IN TOUCH">GET IN TOUCH</span></span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M7 7h10v10"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="footer-bottom">
+                    <span>&copy; 2026 WEIHANG HU. ALL RIGHTS RESERVED</span>
+                    <div class="footer-bottom__links">
+                        <span>WEIHANG.DEV</span>
+                        <span>MICHIGAN STATE UNIVERSITY</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </footer>
 
+    <!-- PROJECT DETAIL MODAL -->
+    <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" aria-hidden="true">
+        <div class="project-modal__dialog">
+            <button type="button" class="project-modal__close" id="project-modal-close" aria-label="Close project details">&times;</button>
+            <div class="project-modal__header">
+                <img src="SpartanDineIn.png" alt="" class="project-modal__thumb" id="modal-project-img">
+                <div>
+                    <p class="project-modal__cat" id="modal-project-cat">CATEGORY</p>
+                    <h3 class="project-modal__title type-impact-sans" id="modal-project-title">PROJECT TITLE</h3>
+                </div>
+            </div>
+            <p class="project-modal__desc type-body" id="modal-project-desc"></p>
+            <div class="project-modal__tags" id="modal-project-tags"></div>
+            <a href="contact.html" class="btn-lime" id="modal-inquire-btn">
+                <span class="roll-wrap"><span class="roll-label" data-text="DISCUSS THIS PROJECT">DISCUSS THIS PROJECT</span></span>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
