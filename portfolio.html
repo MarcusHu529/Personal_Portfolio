@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Weihang Hu</title>
-    <meta name="description" content="Project Hall of Fame by Weihang Hu: Android apps, VS Code AI extensions, Eli Lilly design optimization, 3D Unity FPS games, and TensorFlow neural networks.">
+    <meta name="description" content="Systems Build Index by Weihang Hu: Android apps, VS Code AI extensions, Eli Lilly design optimization, 3D Unity FPS games, and TensorFlow neural networks.">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="projects" data-nav-theme="dark">
@@ -27,6 +27,12 @@
         </a>
 
         <div class="nav-actions">
+            <button type="button" class="btn-cmd" id="nav-cmd-btn" aria-label="Open interactive terminal shell" title="Open interactive shell (Ctrl+K or ~)">
+                <span class="btn-cmd__glyph" aria-hidden="true">&gt;_</span>
+                <span>SHELL</span>
+                <kbd class="btn-cmd__kbd">⌘K</kbd>
+            </button>
+
             <a href="contact.html" class="btn-lime btn-nav-cta" id="nav-contact-cta">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
@@ -46,24 +52,26 @@
     <div class="nav-overlay" id="nav-overlay" aria-hidden="true" role="dialog" aria-label="Site navigation">
         <div class="contour-bg contour-bg--dark" aria-hidden="true">
             <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-                <path d="M-80 180 C 220 90, 440 340, 740 210 C 1020 90, 1250 280, 1520 140"/>
-                <path d="M-60 440 C 190 560, 520 280, 810 470 C 1070 640, 1280 390, 1540 520"/>
-                <path d="M120 -60 C 260 210, 40 480, 290 720 C 480 890, 790 790, 960 960"/>
+                <polyline points="-40,180 260,180 340,260 680,260 760,180 1120,180 1200,260 1500,260"/>
+                <polyline points="-40,540 180,540 260,460 560,460 640,540 980,540 1060,460 1500,460"/>
+                <polyline points="220,-40 220,210 300,290 300,660 220,740 220,940"/>
+                <circle class="trace-node" cx="340" cy="260" r="5"/>
+                <circle class="trace-node--accent" cx="760" cy="180" r="4"/>
             </svg>
         </div>
 
         <div class="nav-overlay-inner">
             <div class="nav-gallery-grid" aria-hidden="true">
-                <div class="nav-gallery-card" data-card="home" data-label="HOME">
+                <div class="nav-gallery-card" data-card="home" data-label="0x00 // HOME">
                     <img src="images/hero-emblem.png" alt="">
                 </div>
-                <div class="nav-gallery-card" data-card="about" data-label="ABOUT">
+                <div class="nav-gallery-card" data-card="about" data-label="0x01 // ABOUT">
                     <img src="profile_pic.png" alt="">
                 </div>
-                <div class="nav-gallery-card is-active" data-card="projects" data-label="PROJECTS">
+                <div class="nav-gallery-card is-active" data-card="projects" data-label="0x02 // PROJECTS">
                     <img src="images/editorial-gamedev.png" alt="">
                 </div>
-                <div class="nav-gallery-card" data-card="contact" data-label="CONTACT">
+                <div class="nav-gallery-card" data-card="contact" data-label="0x03 // CONTACT">
                     <img src="images/editorial-systems.png" alt="">
                 </div>
             </div>
@@ -75,8 +83,10 @@
                     <li>
                         <a href="portfolio.html" class="nav-overlay-link is-current" data-preview="projects" aria-current="page">
                             PROJECTS
-                            <svg class="nav-chicane-line" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true">
-                                <path d="M4 13 C 42 13, 52 5, 78 5 C 104 5, 112 19, 146 19 C 178 19, 188 7, 218 7 C 236 7, 246 13, 256 13" fill="none" stroke="#d2ff00" stroke-width="4.2" stroke-linecap="round"/>
+                            <svg class="nav-signal-line" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true">
+                                <polyline points="6,14 48,14 58,5 86,5 96,19 144,19 154,6 196,6 206,14 254,14" fill="none" stroke="#d2ff00" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+                                <circle cx="6" cy="14" r="3" fill="#d2ff00"/>
+                                <circle cx="254" cy="14" r="3" fill="#d2ff00"/>
                             </svg>
                         </a>
                     </li>
@@ -84,13 +94,17 @@
                 </ul>
 
                 <div class="nav-overlay-crest">
-                    <svg width="58" height="28" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 26C12 24 8 17 10 8M15 22C11 19 9 14 11 9M17 17C14 15 13 11 15 8"/>
-                        <path d="M44 26C52 24 56 17 54 8M49 22C53 19 55 14 53 9M47 17C50 15 51 11 49 8"/>
-                        <rect x="24" y="9" width="16" height="14" rx="5"/>
-                        <path d="M27 15h10"/>
+                    <svg width="64" height="32" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        <path d="M6 10h10M10 16h6M6 22h10"/>
+                        <circle cx="5" cy="10" r="1.4" fill="currentColor"/>
+                        <circle cx="5" cy="22" r="1.4" fill="currentColor"/>
+                        <path d="M48 10h10M48 16h6M48 22h10"/>
+                        <circle cx="59" cy="10" r="1.4" fill="currentColor"/>
+                        <circle cx="59" cy="22" r="1.4" fill="currentColor"/>
+                        <polygon points="22,4 42,4 48,10 48,22 42,28 22,28 16,22 16,10"/>
+                        <path d="M27 12l-4 4 4 4M37 12l4 4-4 4M33.5 11l-3 10" stroke="#d2ff00" stroke-width="1.6"/>
                     </svg>
-                    <span class="type-eyebrow">MSU COMPUTER SCIENCE</span>
+                    <span class="type-eyebrow">SYS.ENG // MSU COMPUTER SCIENCE</span>
                 </div>
 
                 <a href="contact.html" class="nav-overlay-inquiries">INTERNSHIP &amp; PROJECT INQUIRIES</a>
@@ -111,17 +125,19 @@
         <section class="section-themed archive-hero" data-nav-theme="dark">
             <div class="contour-bg contour-bg--dark" aria-hidden="true">
                 <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice">
-                    <path d="M-80 220 C 260 90, 540 380, 880 220 C 1180 70, 1340 310, 1520 170"/>
+                    <polyline points="-40,220 260,220 340,300 760,300 840,220 1180,220 1260,300 1500,300"/>
+                    <circle class="trace-node--accent" cx="340" cy="300" r="4"/>
+                    <circle class="trace-node" cx="840" cy="220" r="5"/>
                 </svg>
             </div>
 
             <div class="container section-inner">
                 <div class="archive-hero-top">
                     <div>
-                        <p class="type-eyebrow text-lime" style="margin-bottom: 0.75rem;">ARCHIVE · 07 BUILDS</p>
+                        <p class="type-eyebrow text-lime" data-scramble style="margin-bottom: 0.75rem;">ARCHIVE // 07 VERIFIED BUILDS</p>
                         <h1 class="hall-title type-impact-sans">
-                            PROJECTS
-                            <span class="type-impact-serif">Hall of Fame</span>
+                            SYSTEMS
+                            <span class="type-impact-serif">Build Index</span>
                         </h1>
                     </div>
 
@@ -143,8 +159,9 @@
         <section class="section-themed hall-section" style="padding-top: 2rem;" data-nav-theme="dark">
             <div class="container section-inner">
                 <div class="hall-grid" id="archive-grid">
-                    <!-- 1: MSU Dine-In App -->
+                    <!-- 0x01: MSU Dine-In App -->
                     <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="spartan-dine-in" data-category="software">
+                        <span class="hall-card__hex" aria-hidden="true">0x01</span>
                         <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
                             <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
                         </svg>
@@ -161,7 +178,7 @@
                         <div class="hall-card__reveal" aria-hidden="true">
                             <span class="hall-card__reveal-cat">Mobile · Android</span>
                             <p class="hall-card__reveal-desc">Real-time dining hall occupancy crowdsourcing, saved favorites, and remote database backend.</p>
-                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                            <span class="hall-card__reveal-cta">OPEN DOSSIER &#8599;</span>
                         </div>
                         <div class="hall-card__notch">
                             <span class="hall-card__title">MSU Dine-In App</span>
@@ -169,8 +186,9 @@
                         </div>
                     </button>
 
-                    <!-- 2: AI Tool Research -->
+                    <!-- 0x02: AI Tool Research -->
                     <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="ai-tool-research" data-category="ai">
+                        <span class="hall-card__hex" aria-hidden="true">0x02</span>
                         <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
                             <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
                         </svg>
@@ -187,7 +205,7 @@
                         <div class="hall-card__reveal" aria-hidden="true">
                             <span class="hall-card__reveal-cat">Research · UI/UX</span>
                             <p class="hall-card__reveal-desc">Evaluating modern AI tools, interaction flows, and comprehensive visual documentation.</p>
-                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                            <span class="hall-card__reveal-cta">OPEN DOSSIER &#8599;</span>
                         </div>
                         <div class="hall-card__notch">
                             <span class="hall-card__title">AI Tool Research</span>
@@ -195,8 +213,9 @@
                         </div>
                     </button>
 
-                    <!-- 3: VS Code AI Assistant -->
+                    <!-- 0x03: VS Code AI Assistant -->
                     <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="vscode-ai-assistant" data-category="ai software">
+                        <span class="hall-card__hex" aria-hidden="true">0x03</span>
                         <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
                             <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
                         </svg>
@@ -213,7 +232,7 @@
                         <div class="hall-card__reveal" aria-hidden="true">
                             <span class="hall-card__reveal-cat">Tooling · OOP</span>
                             <p class="hall-card__reveal-desc">Modular Object-Oriented chatbot extension delivering live code feedback in the IDE.</p>
-                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                            <span class="hall-card__reveal-cta">OPEN DOSSIER &#8599;</span>
                         </div>
                         <div class="hall-card__notch">
                             <span class="hall-card__title">VS Code AI</span>
@@ -221,8 +240,9 @@
                         </div>
                     </button>
 
-                    <!-- 4: Game Prototype Design -->
+                    <!-- 0x04: Game Prototype Design -->
                     <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="game-prototype-design" data-category="games">
+                        <span class="hall-card__hex" aria-hidden="true">0x04</span>
                         <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
                             <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
                         </svg>
@@ -239,7 +259,7 @@
                         <div class="hall-card__reveal" aria-hidden="true">
                             <span class="hall-card__reveal-cat">Game Dev · Team</span>
                             <p class="hall-card__reveal-desc">Core gameplay state transitions between intact and destroyed objects in a team build.</p>
-                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                            <span class="hall-card__reveal-cta">OPEN DOSSIER &#8599;</span>
                         </div>
                         <div class="hall-card__notch">
                             <span class="hall-card__title">Game Prototype</span>
@@ -247,8 +267,9 @@
                         </div>
                     </button>
 
-                    <!-- 5: 3D FPS Game -->
+                    <!-- 0x05: 3D FPS Game -->
                     <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="fps-game-3d" data-category="games">
+                        <span class="hall-card__hex" aria-hidden="true">0x05</span>
                         <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
                             <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
                         </svg>
@@ -265,7 +286,7 @@
                         <div class="hall-card__reveal" aria-hidden="true">
                             <span class="hall-card__reveal-cat">3D Engine · C#</span>
                             <p class="hall-card__reveal-desc">First-person player controller, autonomous enemy AI behaviors, and collision systems.</p>
-                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                            <span class="hall-card__reveal-cta">OPEN DOSSIER &#8599;</span>
                         </div>
                         <div class="hall-card__notch">
                             <span class="hall-card__title">3D FPS Game</span>
@@ -273,8 +294,9 @@
                         </div>
                     </button>
 
-                    <!-- 6: Design Optimization -->
+                    <!-- 0x06: Design Optimization -->
                     <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="design-optimization" data-category="software">
+                        <span class="hall-card__hex" aria-hidden="true">0x06</span>
                         <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
                             <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
                         </svg>
@@ -291,7 +313,7 @@
                         <div class="hall-card__reveal" aria-hidden="true">
                             <span class="hall-card__reveal-cat">Partner · Eli Lilly</span>
                             <p class="hall-card__reveal-desc">Enterprise budgeting and design optimization software built in partnership with Eli Lilly.</p>
-                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                            <span class="hall-card__reveal-cta">OPEN DOSSIER &#8599;</span>
                         </div>
                         <div class="hall-card__notch">
                             <span class="hall-card__title">Design Optimization</span>
@@ -299,8 +321,9 @@
                         </div>
                     </button>
 
-                    <!-- 7: Fetal State Predictor -->
+                    <!-- 0x07: Fetal State Predictor -->
                     <button type="button" class="hall-card hall-card--detailed reveal-up" data-project="fetal-state-predictor" data-category="ai software">
+                        <span class="hall-card__hex" aria-hidden="true">0x07</span>
                         <svg class="hall-card__frame" viewBox="0 0 340 350" preserveAspectRatio="none" aria-hidden="true">
                             <path d="M 16,1 H 324 A 15,15 0 0 1 339,16 V 300 A 15,15 0 0 1 324,315 H 126 L 94,348 H 16 A 15,15 0 0 1 1,333 V 16 A 15,15 0 0 1 16,1 Z" fill="none" stroke="rgba(221, 225, 210, 0.22)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
                         </svg>
@@ -317,7 +340,7 @@
                         <div class="hall-card__reveal" aria-hidden="true">
                             <span class="hall-card__reveal-cat">ML · TensorFlow</span>
                             <p class="hall-card__reveal-desc">Predictive neural network web application analyzing fetal health indicators with Keras.</p>
-                            <span class="hall-card__reveal-cta">OPEN DETAILS &#8599;</span>
+                            <span class="hall-card__reveal-cta">OPEN DOSSIER &#8599;</span>
                         </div>
                         <div class="hall-card__notch">
                             <span class="hall-card__title">Fetal Predictor</span>
@@ -328,14 +351,16 @@
             </div>
         </section>
 
-        <!-- 3. VISOR ARCH TRANSITION + COLLABORATION CALLOUT -->
-        <div class="visor-arch-wrap" aria-hidden="true">
-            <div class="visor-arch"></div>
+        <!-- 3. CHAMFERED BULKHEAD TRANSITION + COLLABORATION CALLOUT -->
+        <div class="bulkhead-divider" aria-hidden="true">
+            <div class="bulkhead-divider__bar">
+                <span class="bulkhead-divider__label">// COLLABORATION_LINK</span>
+            </div>
         </div>
 
         <section class="archive-cta-band" data-nav-theme="light">
             <div class="container">
-                <p class="type-eyebrow text-muted-dark" style="margin-bottom: 0.75rem;">INTERESTED IN COLLABORATING?</p>
+                <p class="type-eyebrow text-muted-dark" data-scramble style="margin-bottom: 0.75rem;">INTERESTED IN COLLABORATING?</p>
                 <h2 class="type-impact-sans" style="font-size: clamp(2.4rem, 4.8vw, 4.2rem); margin-bottom: 1.5rem;">
                     LET'S BUILD <span class="type-impact-serif">Something</span> NEXT.
                 </h2>
@@ -350,18 +375,21 @@
 
     </main>
 
-    <!-- NOTCHED HELMET-DOME FOOTER -->
+    <!-- CHAMFERED HARDWARE CHASSIS FOOTER -->
     <footer class="footer-stage" data-nav-theme="light">
         <div class="footer-card-shell">
             <svg class="footer-dome-cap" viewBox="0 0 1440 66" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M 0,66 V 52 Q 0,28 24,28 H 540 C 595,28 615,2 720,2 C 825,2 845,28 900,28 H 1416 Q 1440,28 1440,52 V 66 Z" fill="#282c20"/>
+                <path d="M 0,66 V 42 L 24,22 H 526 L 560,2 H 880 L 914,22 H 1416 L 1440,42 V 66 Z" fill="#282c20"/>
+                <line x1="650" y1="11" x2="790" y2="11" stroke="#d2ff00" stroke-width="2" opacity="0.72"/>
             </svg>
 
             <div class="footer-card">
                 <div class="contour-bg contour-bg--dark" aria-hidden="true">
                     <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-                        <path d="M-80 180 C 260 60, 520 340, 840 190 C 1140 50, 1340 270, 1520 150"/>
-                        <path d="M-40 580 C 280 460, 560 720, 920 550 C 1180 430, 1350 640, 1520 500"/>
+                        <polyline points="-40,180 280,180 360,260 760,260 840,180 1180,180 1260,260 1500,260"/>
+                        <polyline points="-40,580 240,580 320,500 720,500 800,580 1160,580 1240,500 1500,500"/>
+                        <circle class="trace-node--accent" cx="360" cy="260" r="4"/>
+                        <circle class="trace-node" cx="800" cy="580" r="5"/>
                     </svg>
                 </div>
 
@@ -385,7 +413,7 @@
                     </div>
 
                     <div class="footer-emblem-wrap">
-                        <img src="images/footer-emblem.png" alt="Symmetrical obsidian and lime sculptural racing helmet" class="footer-emblem-img">
+                        <img src="images/footer-emblem.png" alt="Symmetrical matte-obsidian and electric-lime sculptural cryptographic hardware core" class="footer-emblem-img">
                     </div>
 
                     <div class="footer-col">
@@ -430,10 +458,11 @@
                 </div>
 
                 <div class="footer-bottom">
-                    <span>&copy; 2026 WEIHANG HU. ALL RIGHTS RESERVED</span>
+                    <span>&copy; 2026 WEIHANG HU · 42.7370°N 84.4839°W</span>
                     <div class="footer-bottom__links">
+                        <button type="button" class="footer-sys-btn" data-open-cmd>&gt;_ OPEN SHELL</button>
+                        <button type="button" class="footer-sys-btn" data-toggle-overclock aria-pressed="false">OVERCLOCK: OFF</button>
                         <span>WEIHANG.DEV</span>
-                        <span>MICHIGAN STATE UNIVERSITY</span>
                     </div>
                 </div>
             </div>
@@ -444,6 +473,11 @@
     <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" aria-hidden="true">
         <div class="project-modal__dialog">
             <button type="button" class="project-modal__close" id="project-modal-close" aria-label="Close project details">&times;</button>
+            <div class="project-modal__telemetry">
+                <span>BUILD // <strong id="modal-project-hex">0x01</strong></span>
+                <span>STATUS // <strong id="modal-project-status">VERIFIED</strong></span>
+                <span>DOMAIN // <strong id="modal-project-domain">SYSTEMS</strong></span>
+            </div>
             <div class="project-modal__header">
                 <img src="SpartanDineIn.png" alt="" class="project-modal__thumb" id="modal-project-img">
                 <div>

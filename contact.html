@@ -8,7 +8,7 @@
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="contact" data-nav-theme="light">
@@ -27,6 +27,12 @@
         </a>
 
         <div class="nav-actions">
+            <button type="button" class="btn-cmd" id="nav-cmd-btn" aria-label="Open interactive terminal shell" title="Open interactive shell (Ctrl+K or ~)">
+                <span class="btn-cmd__glyph" aria-hidden="true">&gt;_</span>
+                <span>SHELL</span>
+                <kbd class="btn-cmd__kbd">⌘K</kbd>
+            </button>
+
             <a href="contact.html" class="btn-lime btn-nav-cta" id="nav-contact-cta">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
@@ -46,24 +52,26 @@
     <div class="nav-overlay" id="nav-overlay" aria-hidden="true" role="dialog" aria-label="Site navigation">
         <div class="contour-bg contour-bg--dark" aria-hidden="true">
             <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-                <path d="M-80 180 C 220 90, 440 340, 740 210 C 1020 90, 1250 280, 1520 140"/>
-                <path d="M-60 440 C 190 560, 520 280, 810 470 C 1070 640, 1280 390, 1540 520"/>
-                <path d="M120 -60 C 260 210, 40 480, 290 720 C 480 890, 790 790, 960 960"/>
+                <polyline points="-40,180 260,180 340,260 680,260 760,180 1120,180 1200,260 1500,260"/>
+                <polyline points="-40,540 180,540 260,460 560,460 640,540 980,540 1060,460 1500,460"/>
+                <polyline points="220,-40 220,210 300,290 300,660 220,740 220,940"/>
+                <circle class="trace-node" cx="340" cy="260" r="5"/>
+                <circle class="trace-node--accent" cx="760" cy="180" r="4"/>
             </svg>
         </div>
 
         <div class="nav-overlay-inner">
             <div class="nav-gallery-grid" aria-hidden="true">
-                <div class="nav-gallery-card" data-card="home" data-label="HOME">
+                <div class="nav-gallery-card" data-card="home" data-label="0x00 // HOME">
                     <img src="images/hero-emblem.png" alt="">
                 </div>
-                <div class="nav-gallery-card" data-card="about" data-label="ABOUT">
+                <div class="nav-gallery-card" data-card="about" data-label="0x01 // ABOUT">
                     <img src="profile_pic.png" alt="">
                 </div>
-                <div class="nav-gallery-card" data-card="projects" data-label="PROJECTS">
+                <div class="nav-gallery-card" data-card="projects" data-label="0x02 // PROJECTS">
                     <img src="images/editorial-gamedev.png" alt="">
                 </div>
-                <div class="nav-gallery-card is-active" data-card="contact" data-label="CONTACT">
+                <div class="nav-gallery-card is-active" data-card="contact" data-label="0x03 // CONTACT">
                     <img src="images/editorial-systems.png" alt="">
                 </div>
             </div>
@@ -76,21 +84,27 @@
                     <li>
                         <a href="contact.html" class="nav-overlay-link is-current" data-preview="contact" aria-current="page">
                             CONTACT
-                            <svg class="nav-chicane-line" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true">
-                                <path d="M4 13 C 42 13, 52 5, 78 5 C 104 5, 112 19, 146 19 C 178 19, 188 7, 218 7 C 236 7, 246 13, 256 13" fill="none" stroke="#d2ff00" stroke-width="4.2" stroke-linecap="round"/>
+                            <svg class="nav-signal-line" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true">
+                                <polyline points="6,14 48,14 58,5 86,5 96,19 144,19 154,6 196,6 206,14 254,14" fill="none" stroke="#d2ff00" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+                                <circle cx="6" cy="14" r="3" fill="#d2ff00"/>
+                                <circle cx="254" cy="14" r="3" fill="#d2ff00"/>
                             </svg>
                         </a>
                     </li>
                 </ul>
 
                 <div class="nav-overlay-crest">
-                    <svg width="58" height="28" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 26C12 24 8 17 10 8M15 22C11 19 9 14 11 9M17 17C14 15 13 11 15 8"/>
-                        <path d="M44 26C52 24 56 17 54 8M49 22C53 19 55 14 53 9M47 17C50 15 51 11 49 8"/>
-                        <rect x="24" y="9" width="16" height="14" rx="5"/>
-                        <path d="M27 15h10"/>
+                    <svg width="64" height="32" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        <path d="M6 10h10M10 16h6M6 22h10"/>
+                        <circle cx="5" cy="10" r="1.4" fill="currentColor"/>
+                        <circle cx="5" cy="22" r="1.4" fill="currentColor"/>
+                        <path d="M48 10h10M48 16h6M48 22h10"/>
+                        <circle cx="59" cy="10" r="1.4" fill="currentColor"/>
+                        <circle cx="59" cy="22" r="1.4" fill="currentColor"/>
+                        <polygon points="22,4 42,4 48,10 48,22 42,28 22,28 16,22 16,10"/>
+                        <path d="M27 12l-4 4 4 4M37 12l4 4-4 4M33.5 11l-3 10" stroke="#d2ff00" stroke-width="1.6"/>
                     </svg>
-                    <span class="type-eyebrow">MSU COMPUTER SCIENCE</span>
+                    <span class="type-eyebrow">SYS.ENG // MSU COMPUTER SCIENCE</span>
                 </div>
 
                 <a href="contact.html" class="nav-overlay-inquiries">INTERNSHIP &amp; PROJECT INQUIRIES</a>
@@ -110,8 +124,10 @@
         <section class="section-themed contact-section" data-nav-theme="light">
             <div class="contour-bg contour-bg--light" aria-hidden="true">
                 <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-                    <path d="M-100 210 C 210 80, 490 360, 810 210 C 1100 60, 1310 290, 1540 160"/>
-                    <path d="M-60 660 C 260 520, 560 760, 910 600 C 1180 470, 1350 690, 1540 560"/>
+                    <polyline points="-40,210 260,210 340,290 740,290 820,210 1180,210 1260,290 1500,290"/>
+                    <polyline points="-40,660 220,660 300,580 700,580 780,660 1140,660 1220,580 1500,580"/>
+                    <circle class="trace-node--accent" cx="340" cy="290" r="4"/>
+                    <circle class="trace-node" cx="780" cy="660" r="5"/>
                 </svg>
             </div>
 
@@ -120,7 +136,7 @@
                     <div class="contact-meta">
                         <div class="hero-kicker">
                             <span class="hero-kicker__dot" aria-hidden="true"></span>
-                            <span class="type-eyebrow">DIRECT INQUIRIES · INTERNSHIPS</span>
+                            <span class="type-eyebrow" data-scramble>UPLINK // DIRECT INQUIRIES · INTERNSHIPS</span>
                         </div>
 
                         <h1 class="hero-title type-impact-sans" style="margin-bottom: 0.75rem;">
@@ -134,18 +150,17 @@
 
                         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin-top: 0.5rem;">
                             <div class="status-card" aria-label="Availability status: Seeking internship">
-                                <svg class="status-card__frame" viewBox="0 0 146 218" preserveAspectRatio="none" aria-hidden="true">
-                                    <path d="M 76,1 H 136 A 9,9 0 0 1 145,10 V 208 A 9,9 0 0 1 136,217 H 10 A 9,9 0 0 1 1,208 V 24 H 56 L 76,1 Z" fill="none" stroke="#535450" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                                <svg class="status-card__frame" viewBox="0 0 158 224" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M 80,1 H 148 A 9,9 0 0 1 157,10 V 214 A 9,9 0 0 1 148,223 H 10 A 9,9 0 0 1 1,214 V 24 H 60 L 80,1 Z" fill="none" stroke="#535450" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
                                 </svg>
                                 <span class="status-card__eyebrow">AVAILABILITY</span>
-                                <svg class="status-card__icon" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M10 26 L22 10 L36 22 L54 8"/>
-                                    <circle cx="10" cy="26" r="3" fill="#d2ff00"/>
-                                    <circle cx="22" cy="10" r="3"/>
-                                    <circle cx="36" cy="22" r="3"/>
-                                    <circle cx="54" cy="8" r="3" fill="#d2ff00"/>
+                                <svg class="status-card__icon" viewBox="0 0 72 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                                    <path d="M4 22 H16 L22 10 L30 28 L38 14 L44 22 H68" opacity="0.26"/>
+                                    <path class="signal-pulse-path" d="M4 22 H16 L22 10 L30 28 L38 14 L44 22 H68" stroke="currentColor" stroke-width="1.9"/>
+                                    <circle cx="22" cy="10" r="2.6" fill="#d2ff00" stroke="currentColor" stroke-width="1.2"/>
+                                    <circle cx="38" cy="14" r="2.6" fill="#d2ff00" stroke="currentColor" stroke-width="1.2"/>
                                 </svg>
-                                <strong class="status-card__title">SEEKING INTERNSHIP</strong>
+                                <strong class="status-card__title">SEEKING INTERN<span class="cursor-blink" aria-hidden="true"></span></strong>
                                 <div class="status-card__rule" aria-hidden="true"></div>
                                 <span class="status-card__sub">EAST LANSING, MI<br>MICHIGAN STATE</span>
                             </div>
@@ -165,29 +180,37 @@
                     </div>
 
                     <div class="contact-form-card reveal-up">
-                        <p class="type-eyebrow text-lime" style="margin-bottom: 0.65rem;">SEND A MESSAGE</p>
+                        <div class="contact-channel-bar" aria-live="polite">
+                            <span class="contact-channel-bar__status">
+                                <span class="contact-channel-bar__dot" aria-hidden="true"></span>
+                                CHANNEL // TLS_1.3 · READY
+                            </span>
+                            <span id="contact-payload-bytes">PAYLOAD: 000 B</span>
+                        </div>
+
+                        <p class="type-eyebrow text-lime" style="margin-bottom: 0.65rem;">TRANSMIT MESSAGE</p>
                         <h2 class="type-impact-sans" style="font-size: clamp(1.85rem, 3vw, 2.5rem); margin-bottom: 1.5rem;">
-                            DISPATCH <span class="type-impact-serif text-lime-olive">Note</span>
+                            DISPATCH <span class="type-impact-serif text-lime-olive">Packet</span>
                         </h2>
 
                         <form name="contact" method="POST" data-netlify="true" id="contact-form">
                             <div class="form-field">
-                                <label for="name" class="form-label">Name</label>
+                                <label for="name" class="form-label">01 // Sender Name</label>
                                 <input type="text" id="name" name="name" class="form-control" placeholder="Your name" required>
                             </div>
 
                             <div class="form-field">
-                                <label for="email" class="form-label">Email</label>
+                                <label for="email" class="form-label">02 // Return Address</label>
                                 <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required>
                             </div>
 
                             <div class="form-field">
-                                <label for="message" class="form-label">Message</label>
+                                <label for="message" class="form-label">03 // Message Payload</label>
                                 <textarea id="message" name="message" rows="5" class="form-control" placeholder="Tell me about the role or project..." required></textarea>
                             </div>
 
                             <button type="submit" class="btn-lime btn-lime--block" id="contact-submit-btn">
-                                <span class="roll-wrap"><span class="roll-label" data-text="SEND MESSAGE">SEND MESSAGE</span></span>
+                                <span class="roll-wrap"><span class="roll-label" data-text="TRANSMIT MESSAGE">TRANSMIT MESSAGE</span></span>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M7 17L17 7M7 7h10v10"/>
                                 </svg>
@@ -200,18 +223,21 @@
 
     </main>
 
-    <!-- NOTCHED HELMET-DOME FOOTER -->
+    <!-- CHAMFERED HARDWARE CHASSIS FOOTER -->
     <footer class="footer-stage" data-nav-theme="light">
         <div class="footer-card-shell">
             <svg class="footer-dome-cap" viewBox="0 0 1440 66" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M 0,66 V 52 Q 0,28 24,28 H 540 C 595,28 615,2 720,2 C 825,2 845,28 900,28 H 1416 Q 1440,28 1440,52 V 66 Z" fill="#282c20"/>
+                <path d="M 0,66 V 42 L 24,22 H 526 L 560,2 H 880 L 914,22 H 1416 L 1440,42 V 66 Z" fill="#282c20"/>
+                <line x1="650" y1="11" x2="790" y2="11" stroke="#d2ff00" stroke-width="2" opacity="0.72"/>
             </svg>
 
             <div class="footer-card">
                 <div class="contour-bg contour-bg--dark" aria-hidden="true">
                     <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-                        <path d="M-80 180 C 260 60, 520 340, 840 190 C 1140 50, 1340 270, 1520 150"/>
-                        <path d="M-40 580 C 280 460, 560 720, 920 550 C 1180 430, 1350 640, 1520 500"/>
+                        <polyline points="-40,180 280,180 360,260 760,260 840,180 1180,180 1260,260 1500,260"/>
+                        <polyline points="-40,580 240,580 320,500 720,500 800,580 1160,580 1240,500 1500,500"/>
+                        <circle class="trace-node--accent" cx="360" cy="260" r="4"/>
+                        <circle class="trace-node" cx="800" cy="580" r="5"/>
                     </svg>
                 </div>
 
@@ -235,7 +261,7 @@
                     </div>
 
                     <div class="footer-emblem-wrap">
-                        <img src="images/footer-emblem.png" alt="Symmetrical obsidian and lime sculptural racing helmet" class="footer-emblem-img">
+                        <img src="images/footer-emblem.png" alt="Symmetrical matte-obsidian and electric-lime sculptural cryptographic hardware core" class="footer-emblem-img">
                     </div>
 
                     <div class="footer-col">
@@ -280,10 +306,11 @@
                 </div>
 
                 <div class="footer-bottom">
-                    <span>&copy; 2026 WEIHANG HU. ALL RIGHTS RESERVED</span>
+                    <span>&copy; 2026 WEIHANG HU · 42.7370°N 84.4839°W</span>
                     <div class="footer-bottom__links">
+                        <button type="button" class="footer-sys-btn" data-open-cmd>&gt;_ OPEN SHELL</button>
+                        <button type="button" class="footer-sys-btn" data-toggle-overclock aria-pressed="false">OVERCLOCK: OFF</button>
                         <span>WEIHANG.DEV</span>
-                        <span>MICHIGAN STATE UNIVERSITY</span>
                     </div>
                 </div>
             </div>
