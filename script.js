@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WEIHANG (MARCUS) HU — PORTFOLIO & COMMAND PALETTE RUNTIME
+   WEIHANG HU — PORTFOLIO & COMMAND PALETTE RUNTIME
    ========================================================================== */
 
 (function () {

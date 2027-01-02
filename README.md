@@ -1,4 +1,4 @@
-# Personal Portfolio — Weihang (Marcus) Hu
+# Personal Portfolio — Weihang Hu
 
 Code-native engineering portfolio built with a clean Dark/Light IDE buffer layout.
 
@@ -6,7 +6,7 @@ Code-native engineering portfolio built with a clean Dark/Light IDE buffer layou
 
 - `index.html` (`index.ts`) — Engineer overview, configuration spec block, featured builds, and stack domain index.
 - `portfolio.html` (`projects.json`) — Filterable 11-project master-detail registry with split architecture/code inspector and grid view.
-- `about.html` (`profile.md`) — Academic & industry timeline (TU Dresden M.Sc. CS, Eli Lilly capstone, MSU B.S. CS), technical capability matrix, and verification-first workflow.
+- `about.html` (`profile.md`) — Academic timeline (TU Dresden M.Sc. CS, MSU B.S. CS), technical capability matrix, and verification-first workflow.
 - `contact.html` (`contact.sh`) — Direct endpoints and accessible inquiry form.
 
 ## Design System
