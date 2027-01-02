@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>projects.json — Build Registry | Weihang Hu</title>
-    <meta name="description" content="Filterable build registry and technical architecture inspector covering 11 software, ML, optimization, data visualization, mobile, and 3D engineering projects.">
+    <title>projects.json — Projects | Weihang Hu</title>
+    <meta name="description" content="11 software, machine learning, optimization, data visualization, and 3D projects by Weihang Hu.">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,9 +60,9 @@
 
     <nav class="ide-mobile-nav" id="ide-mobile-nav" aria-label="Mobile navigation">
         <a href="index.html" class="ide-mobile-link"><span>index.ts</span><span>Overview</span></a>
-        <a href="portfolio.html" class="ide-mobile-link is-active" aria-current="page"><span>projects.json</span><span>11 Builds</span></a>
-        <a href="about.html" class="ide-mobile-link"><span>profile.md</span><span>Specs &amp; CV</span></a>
-        <a href="contact.html" class="ide-mobile-link"><span>contact.sh</span><span>Endpoints</span></a>
+        <a href="portfolio.html" class="ide-mobile-link is-active" aria-current="page"><span>projects.json</span><span>11 Projects</span></a>
+        <a href="about.html" class="ide-mobile-link"><span>profile.md</span><span>About</span></a>
+        <a href="contact.html" class="ide-mobile-link"><span>contact.sh</span><span>Contact</span></a>
     </nav>
 
     <main id="main-content" class="ide-main">
@@ -70,20 +70,14 @@
 
             <div class="page-header">
                 <div>
-                    <div class="page-path">
-                        <span>weihang-hu</span><span>/</span><span class="page-path__branch">projects.json</span>
-                    </div>
-                    <h1 class="page-title">Build Registry &amp; Architecture Inspector</h1>
-                    <p class="page-lead">
-                        Select any project row to inspect its system architecture, implementation details, code snippet, and repository or live deployment.
-                    </p>
+                    <h1 class="page-title">Projects</h1>
+                    <p class="page-sub">Select a row to inspect architecture, snippet, and repository.</p>
                 </div>
                 <div class="mono" id="projects-count" aria-live="polite" style="font-size:0.8rem;color:var(--accent);font-weight:600;">
-                    11 / 11 BUILDS
+                    11 / 11
                 </div>
             </div>
 
-            <!-- FILTER & VIEW TOOLBAR -->
             <div class="toolbar-bar">
                 <div class="filter-group" role="group" aria-label="Filter projects by domain">
                     <button type="button" class="filter-pill" data-proj-filter="all" aria-pressed="true">ALL (11)</button>
@@ -96,8 +90,8 @@
                 <div class="toolbar-right">
                     <div class="search-box">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                        <label for="projects-search" class="sr-only">Filter builds by keyword or stack</label>
-                        <input type="search" id="projects-search" class="search-input" placeholder="Filter stack, keyword...">
+                        <label for="projects-search" class="sr-only">Filter projects</label>
+                        <input type="search" id="projects-search" class="search-input" placeholder="Search...">
                     </div>
 
                     <div class="filter-group" role="group" aria-label="Switch layout view">
@@ -107,40 +101,33 @@
                 </div>
             </div>
 
-            <!-- MASTER-DETAIL WORKSPACE -->
             <div class="registry-split" id="registry-split">
-                <!-- Left: Build Table -->
                 <div class="ide-pane" id="projects-table-pane">
                     <div class="ide-pane__bar">
-                        <span class="ide-pane__title">builds[] — Index</span>
-                        <span class="ide-pane__meta">Click or press Enter to inspect</span>
+                        <span class="ide-pane__title">projects[]</span>
+                        <span class="ide-pane__meta">index</span>
                     </div>
-                    <div class="data-table-wrap">
-                        <table class="data-table" aria-label="Engineering builds table">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Build / Stack</th>
-                                    <th>Domain</th>
-                                    <th>Year</th>
-                                    <th>Source</th>
-                                </tr>
-                            </thead>
-                            <tbody id="projects-tbody"></tbody>
-                        </table>
-                    </div>
+                    <table class="data-table" aria-label="Projects table">
+                        <thead>
+                            <tr>
+                                <th style="width:48px;">#</th>
+                                <th>Project</th>
+                                <th style="width:128px;">Domain</th>
+                                <th style="width:64px;">Year</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-tbody"></tbody>
+                    </table>
                 </div>
 
-                <!-- Right: Sticky Architecture Inspector -->
-                <aside class="ide-pane inspector-pane" id="project-inspector-pane" aria-label="Selected build specification">
+                <aside class="ide-pane inspector-pane" id="project-inspector-pane" aria-label="Project details">
                     <div class="ide-pane__bar">
-                        <span class="ide-pane__title">inspector :: specification</span>
-                        <span class="ide-pane__meta">read-only</span>
+                        <span class="ide-pane__title">spec</span>
+                        <span class="ide-pane__meta">inspector</span>
                     </div>
                     <div class="ide-pane__body" id="project-inspector-body" aria-live="polite"></div>
                 </aside>
 
-                <!-- Optional Grid View -->
                 <div class="featured-grid" id="projects-grid-view" hidden></div>
             </div>
 
@@ -151,13 +138,13 @@
         <div class="status-group">
             <span class="status-mode">NORMAL</span>
             <span>git:main</span>
-            <span>buf:projects.json</span>
+            <span>projects.json</span>
         </div>
         <div class="status-group">
-            <a href="https://github.com/MarcusHu529?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub Repositories &#8599;</a>
+            <a href="https://github.com/MarcusHu529?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub Repos &#8599;</a>
             <span>&middot;</span>
-            <a href="about.html">profile.md</a>
-            <a href="contact.html">contact.sh</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
         </div>
     </footer>
 

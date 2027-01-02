@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weihang Hu — Software, ML &amp; Systems Engineering</title>
-    <meta name="description" content="Engineering portfolio of Weihang Hu — M.Sc. Computer Science at TU Dresden, B.S. CS at Michigan State University. Machine learning, optimization, developer tooling, and software systems.">
+    <title>Weihang Hu — Software &amp; ML Engineer</title>
+    <meta name="description" content="Portfolio of Weihang Hu — M.Sc. Computer Science at TU Dresden, B.S. CS at Michigan State University.">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,6 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- PERSISTENT IDE BUFFER TOPBAR (4 BUFFERS) -->
     <header class="ide-topbar">
         <a href="index.html" class="ide-brand" aria-label="Weihang Hu Home">
             <span class="ide-brand__prompt">~/</span>
@@ -61,121 +60,69 @@
 
     <nav class="ide-mobile-nav" id="ide-mobile-nav" aria-label="Mobile navigation">
         <a href="index.html" class="ide-mobile-link is-active" aria-current="page"><span>index.ts</span><span>Overview</span></a>
-        <a href="portfolio.html" class="ide-mobile-link"><span>projects.json</span><span>11 Builds</span></a>
-        <a href="about.html" class="ide-mobile-link"><span>profile.md</span><span>Specs &amp; CV</span></a>
-        <a href="contact.html" class="ide-mobile-link"><span>contact.sh</span><span>Endpoints</span></a>
+        <a href="portfolio.html" class="ide-mobile-link"><span>projects.json</span><span>11 Projects</span></a>
+        <a href="about.html" class="ide-mobile-link"><span>profile.md</span><span>About</span></a>
+        <a href="contact.html" class="ide-mobile-link"><span>contact.sh</span><span>Contact</span></a>
     </nav>
 
     <main id="main-content" class="ide-main">
         <div class="ide-container">
 
-            <!-- 1. ENGINEER OVERVIEW & EXECUTABLE SPEC -->
+            <!-- 1. CONCISE OVERVIEW + ZERO-SCROLLBAR SPEC -->
             <section class="overview-grid" aria-labelledby="hero-heading">
-                <div class="overview-intro">
-                    <div>
-                        <p class="overview-kicker">M.Sc. Computer Science @ TU Dresden · B.S. CS @ Michigan State</p>
-                        <h1 id="hero-heading" class="overview-name">Weihang Hu</h1>
-                        <p class="overview-role">Machine Learning · Optimization Systems · Developer Tooling · Full-Stack &amp; 3D</p>
-                        <p class="overview-bio">
-                            Software and Machine Learning engineer building verifiable AI models, constraint-driven optimization software, offline-first web applications, and interactive 3D/data systems.
-                        </p>
-                    </div>
+                <div>
+                    <p class="overview-kicker">M.Sc. CS @ TU Dresden · B.S. CS @ Michigan State</p>
+                    <h1 id="hero-heading" class="overview-name">Weihang Hu</h1>
+                    <p class="overview-bio">
+                        Building constrained generative ML models, optimization software, developer tools, and full-stack applications.
+                    </p>
 
                     <div class="btn-row">
-                        <a href="portfolio.html" class="btn btn--primary">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-                            <span>Open Build Registry (11)</span>
-                        </a>
-                        <a href="about.html" class="btn btn--ghost">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                            <span>Engineering Profile</span>
-                        </a>
-                        <a href="https://github.com/MarcusHu529" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
-                            <span>GitHub @MarcusHu529 &#8599;</span>
-                        </a>
+                        <a href="portfolio.html" class="btn btn--primary">Projects (11) &rarr;</a>
+                        <a href="https://github.com/MarcusHu529" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">GitHub @MarcusHu529 &#8599;</a>
                     </div>
                 </div>
 
-                <!-- Authentic Engineer Spec Window -->
-                <div class="code-window" aria-label="Engineer configuration module">
+                <div class="code-window" aria-label="Engineer configuration">
                     <div class="code-window__bar">
-                        <span>src/engineer.config.ts</span>
-                        <span>UTF-8 · TypeScript</span>
+                        <span>engineer.config.ts</span>
+                        <span>TS</span>
                     </div>
-                    <div class="code-pre" role="region" aria-label="Source code summary" tabindex="0">
-                        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="tok-kw">export const</span> engineer = {</span></div>
+                    <div class="code-pre">
+                        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="tok-kw">export default</span> {</span></div>
                         <div class="code-line"><span class="ln">2</span><span class="lc">  name: <span class="tok-str">"Weihang Hu"</span>,</span></div>
-                        <div class="code-line"><span class="ln">3</span><span class="lc">  location: <span class="tok-str">"Dresden, Germany"</span>,</span></div>
-                        <div class="code-line"><span class="ln">4</span><span class="lc">  education: [</span></div>
-                        <div class="code-line"><span class="ln">5</span><span class="lc">    { deg: <span class="tok-str">"M.Sc. CS"</span>, inst: <span class="tok-str">"TU Dresden"</span>, term: <span class="tok-str">"2026–Present"</span> },</span></div>
-                        <div class="code-line"><span class="ln">6</span><span class="lc">    { deg: <span class="tok-str">"B.S. CS"</span>,  inst: <span class="tok-str">"Michigan State Univ."</span>, term: <span class="tok-str">"2022–2026"</span> }</span></div>
-                        <div class="code-line"><span class="ln">7</span><span class="lc">  ],</span></div>
-                        <div class="code-line"><span class="ln">8</span><span class="lc">  languages: [<span class="tok-str">"Python"</span>, <span class="tok-str">"C++17"</span>, <span class="tok-str">"TypeScript"</span>, <span class="tok-str">"C#"</span>, <span class="tok-str">"SQL"</span>],</span></div>
-                        <div class="code-line"><span class="ln">9</span><span class="lc">  flagshipBuilds: [</span></div>
-                        <div class="code-line"><span class="ln">10</span><span class="lc">    <span class="tok-str">"lego-moc-model"</span>,      <span class="tok-cm">// Qwen3-0.6B + LP physics DPO</span></span></div>
-                        <div class="code-line"><span class="ln">11</span><span class="lc">    <span class="tok-str">"eli-lilly-optimizer"</span>, <span class="tok-cm">// enterprise budget optimization</span></span></div>
-                        <div class="code-line"><span class="ln">12</span><span class="lc">    <span class="tok-str">"deutschflow-pwa"</span>,     <span class="tok-cm">// offline SRS &amp; audio engine</span></span></div>
-                        <div class="code-line"><span class="ln">13</span><span class="lc">    <span class="tok-str">"multivariate-d3"</span>      <span class="tok-cm">// interactive visual analytics</span></span></div>
-                        <div class="code-line"><span class="ln">14</span><span class="lc">  ],</span></div>
-                        <div class="code-line"><span class="ln">15</span><span class="lc">  gates: [<span class="tok-str">"RFC-first"</span>, <span class="tok-str">"ruff"</span>, <span class="tok-str">"pytest"</span>, <span class="tok-str">"isolated-PR-review"</span>]</span></div>
-                        <div class="code-line"><span class="ln">16</span><span class="lc">} <span class="tok-kw">as const</span>;</span></div>
+                        <div class="code-line"><span class="ln">3</span><span class="lc">  base: <span class="tok-str">"Dresden, DE"</span>,</span></div>
+                        <div class="code-line"><span class="ln">4</span><span class="lc">  grad: <span class="tok-str">"M.Sc. CS, TU Dresden"</span>,</span></div>
+                        <div class="code-line"><span class="ln">5</span><span class="lc">  bachelor: <span class="tok-str">"B.S. CS, MSU"</span>,</span></div>
+                        <div class="code-line"><span class="ln">6</span><span class="lc">  stack: [<span class="tok-str">"Python"</span>, <span class="tok-str">"C++17"</span>, <span class="tok-str">"TS"</span>, <span class="tok-str">"C#"</span>],</span></div>
+                        <div class="code-line"><span class="ln">7</span><span class="lc">  focus: [<span class="tok-str">"ML"</span>, <span class="tok-str">"Optimization"</span>, <span class="tok-str">"Systems"</span>],</span></div>
+                        <div class="code-line"><span class="ln">8</span><span class="lc">  openTo: <span class="tok-str">"Werkstudent / Internship"</span></span></div>
+                        <div class="code-line"><span class="ln">9</span><span class="lc">};</span></div>
                     </div>
                 </div>
             </section>
 
-            <!-- 2. ENGINEERING METRICS STRIP -->
-            <section class="kpi-strip" aria-label="Engineering metrics">
-                <div class="kpi-cell">
-                    <div class="kpi-label">Shipped &amp; Active Builds</div>
-                    <div class="kpi-value">11</div>
-                    <div class="kpi-sub">ML, Optimization, Web/Mobile &amp; 3D</div>
-                </div>
-                <div class="kpi-cell">
-                    <div class="kpi-label">Core Languages</div>
-                    <div class="kpi-value">5</div>
-                    <div class="kpi-sub">Python · C++17 · TypeScript · C# · SQL</div>
-                </div>
-                <div class="kpi-cell">
-                    <div class="kpi-label">Automated Test Gates</div>
-                    <div class="kpi-value">pytest + node</div>
-                    <div class="kpi-sub">RFC specs, linting &amp; isolated PR reviews</div>
-                </div>
-                <div class="kpi-cell">
-                    <div class="kpi-label">Industry Capstone</div>
-                    <div class="kpi-value">Eli Lilly</div>
-                    <div class="kpi-sub">Product-line design &amp; budget optimization</div>
-                </div>
-            </section>
-
-            <!-- 3. FEATURED CONCRETE PROJECTS -->
-            <section class="section-block" aria-labelledby="featured-builds-heading">
+            <!-- 2. SELECTED PROJECTS (CLEAN, LOW TEXT DENSITY) -->
+            <section class="section-block" aria-labelledby="selected-heading">
                 <div class="section-heading-row">
-                    <h2 id="featured-builds-heading" class="section-heading">Featured Engineering Projects</h2>
-                    <a href="portfolio.html" class="mono" style="font-size:0.8rem;color:var(--accent);">Inspect all 11 projects in projects.json &rarr;</a>
+                    <h2 id="selected-heading" class="section-heading">Selected Projects</h2>
+                    <a href="portfolio.html" class="mono" style="font-size:0.78rem;color:var(--accent);">All 11 projects &rarr;</a>
                 </div>
 
                 <div class="featured-grid">
-                    <!-- 1. lego-moc-model -->
                     <article class="proj-card">
                         <div>
                             <div class="proj-card__top">
-                                <span class="proj-card__id">PRJ-01 · 2026</span>
-                                <span class="tag tag--opt">Constrained ML · LP</span>
+                                <span class="tag tag--opt">ML · LP</span>
+                                <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">2026</span>
                             </div>
                             <h3 class="proj-card__title">lego-moc-model</h3>
                             <p class="proj-card__desc">
-                                Autoregressive <code>Qwen3-0.6B</code> LoRA generator for 16&times;16 micro-architecture LEGO builds with token-level legal coordinate masking, <code>O(1)</code> voxel/stud checks, and <code>SciPy HiGHS LP</code> static equilibrium DPO.
+                                Autoregressive Qwen3-0.6B LoRA model generating buildable 16&times;16 LEGO structures with LP physics verification.
                             </p>
                         </div>
-                        <pre class="proj-card__spec"><code># &lt;part&gt; &lt;color&gt; &lt;rot&gt; &lt;y&gt; &lt;x&gt; &lt;z&gt;
-b2x4      red   r0  0 2 3
-door1x4x6 brown r0  0 6 2</code></pre>
                         <div class="proj-card__footer">
-                            <div class="tag-list">
-                                <span class="tag">PyTorch</span>
-                                <span class="tag">SciPy LP</span>
-                                <span class="tag">LDraw</span>
-                            </div>
+                            <span class="proj-card__stack">PyTorch · SciPy LP</span>
                             <div class="btn-row">
                                 <a href="https://github.com/MarcusHu529/lego-moc-model" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Repo &#8599;</a>
                                 <a href="portfolio.html?project=lego-moc-model" class="btn btn--primary btn--sm">Spec</a>
@@ -183,52 +130,36 @@ door1x4x6 brown r0  0 6 2</code></pre>
                         </div>
                     </article>
 
-                    <!-- 2. Eli Lilly Optimization -->
                     <article class="proj-card">
                         <div>
                             <div class="proj-card__top">
-                                <span class="proj-card__id">PRJ-02 · 2026</span>
-                                <span class="tag tag--opt">Enterprise · Optimization</span>
+                                <span class="tag tag--opt">Optimization</span>
+                                <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">2026</span>
                             </div>
-                            <h3 class="proj-card__title">Design Optimization (Eli Lilly)</h3>
+                            <h3 class="proj-card__title">Design Optimization</h3>
                             <p class="proj-card__desc">
-                                Partnered with Eli Lilly to architect software for product-line budgeting, constraint evaluation, and multi-parameter design optimization across commercial portfolios.
+                                Product-line budgeting and multi-parameter design optimization software built with Eli Lilly.
                             </p>
                         </div>
-                        <pre class="proj-card__spec"><code>min  sum_i c_i * x_i
-s.t. A * x &lt;= budget_vector</code></pre>
                         <div class="proj-card__footer">
-                            <div class="tag-list">
-                                <span class="tag">Eli Lilly</span>
-                                <span class="tag">Optimization</span>
-                                <span class="tag">SQL</span>
-                            </div>
-                            <div class="btn-row">
-                                <a href="portfolio.html?project=design-optimization" class="btn btn--primary btn--sm">Spec</a>
-                            </div>
+                            <span class="proj-card__stack">Python · SQL</span>
+                            <a href="portfolio.html?project=design-optimization" class="btn btn--primary btn--sm">Spec</a>
                         </div>
                     </article>
 
-                    <!-- 3. DeutschFlow PWA -->
                     <article class="proj-card">
                         <div>
                             <div class="proj-card__top">
-                                <span class="proj-card__id">PRJ-03 · 2026</span>
-                                <span class="tag tag--sys">Offline PWA · 51 Tests</span>
+                                <span class="tag tag--sys">Offline PWA</span>
+                                <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">2026</span>
                             </div>
                             <h3 class="proj-card__title">DeutschFlow PWA</h3>
                             <p class="proj-card__desc">
-                                Zero-backend offline PWA with a 3-pass SRS engine, timed speed drills, Web Audio synthesis, local <code>MediaRecorder</code> speech shadowing, Schema 1.0 JSON validation, and 51 unit tests.
+                                Zero-backend offline PWA with a 3-pass SRS engine, Web Audio synthesis, and 51 automated tests.
                             </p>
                         </div>
-                        <pre class="proj-card__spec"><code>$ node --test tests/engine.test.mjs  # 43 pass
-$ python3 tests/markdown_to_json.test.py</code></pre>
                         <div class="proj-card__footer">
-                            <div class="tag-list">
-                                <span class="tag">PWA</span>
-                                <span class="tag">Web Audio</span>
-                                <span class="tag">Node Test</span>
-                            </div>
+                            <span class="proj-card__stack">JS · PWA · Python</span>
                             <div class="btn-row">
                                 <a href="https://github.com/MarcusHu529/DeutschFlow-A1" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Repo &#8599;</a>
                                 <a href="portfolio.html?project=deutschflow" class="btn btn--primary btn--sm">Spec</a>
@@ -236,26 +167,19 @@ $ python3 tests/markdown_to_json.test.py</code></pre>
                         </div>
                     </article>
 
-                    <!-- 4. tiny-shakespeare -->
                     <article class="proj-card">
                         <div>
                             <div class="proj-card__top">
-                                <span class="proj-card__id">PRJ-04 · 2026</span>
-                                <span class="tag tag--nrl">Transformers · PyTorch</span>
+                                <span class="tag tag--nrl">Transformers</span>
+                                <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">2026</span>
                             </div>
                             <h3 class="proj-card__title">tiny-shakespeare</h3>
                             <p class="proj-card__desc">
-                                Pre-LayerNorm GPT-2 autoregressive language model implemented and trained in PyTorch with weight-tied embeddings and scaled causal multi-head self-attention.
+                                Pre-LayerNorm GPT-2 language model trained from scratch in PyTorch with causal self-attention.
                             </p>
                         </div>
-                        <pre class="proj-card__spec"><code>scores = (Q @ K.T) / math.sqrt(d_k)
-attn   = softmax(mask(scores)) @ V</code></pre>
                         <div class="proj-card__footer">
-                            <div class="tag-list">
-                                <span class="tag">Python</span>
-                                <span class="tag">PyTorch</span>
-                                <span class="tag">GPT-2</span>
-                            </div>
+                            <span class="proj-card__stack">Python · PyTorch</span>
                             <div class="btn-row">
                                 <a href="https://github.com/MarcusHu529/tiny-shakespeare" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Repo &#8599;</a>
                                 <a href="portfolio.html?project=tiny-shakespeare" class="btn btn--primary btn--sm">Spec</a>
@@ -263,26 +187,19 @@ attn   = softmax(mask(scores)) @ V</code></pre>
                         </div>
                     </article>
 
-                    <!-- 5. Multivariate Vehicle Explorer -->
                     <article class="proj-card">
                         <div>
                             <div class="proj-card__top">
-                                <span class="proj-card__id">PRJ-05 · 2026</span>
-                                <span class="tag tag--vis">D3.js · Visual Analytics</span>
+                                <span class="tag tag--vis">D3.js Vis</span>
+                                <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">2026</span>
                             </div>
-                            <h3 class="proj-card__title">Multivariate Vehicle Explorer</h3>
+                            <h3 class="proj-card__title">Multivariate Explorer</h3>
                             <p class="proj-card__desc">
-                                Interactive D3.js multivariate data exploration app encoding 4 simultaneous performance attributes with 6-attribute point drill-down inspection and SPLOM views.
+                                Interactive D3.js visual analytics encoding 4 simultaneous vehicle metrics with SPLOM views.
                             </p>
                         </div>
-                        <pre class="proj-card__spec"><code>svg.selectAll('circle.datum')
-   .attr('cx', xScale).attr('cy', yScale)</code></pre>
                         <div class="proj-card__footer">
-                            <div class="tag-list">
-                                <span class="tag">D3.js</span>
-                                <span class="tag">SVG</span>
-                                <span class="tag">JavaScript</span>
-                            </div>
+                            <span class="proj-card__stack">D3.js · SVG</span>
                             <div class="btn-row">
                                 <a href="https://menocsk27.github.io/datavis-a2/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live &#8599;</a>
                                 <a href="portfolio.html?project=multivariate-d3" class="btn btn--primary btn--sm">Spec</a>
@@ -290,26 +207,19 @@ attn   = softmax(mask(scores)) @ V</code></pre>
                         </div>
                     </article>
 
-                    <!-- 6. MSU Dine-In & Seatshare -->
                     <article class="proj-card">
                         <div>
                             <div class="proj-card__top">
-                                <span class="proj-card__id">PRJ-07 · 2025</span>
-                                <span class="tag tag--sys">Android · Firebase</span>
+                                <span class="tag tag--sys">Android</span>
+                                <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">2025</span>
                             </div>
-                            <h3 class="proj-card__title">MSU Dine-In &amp; Seatshare</h3>
+                            <h3 class="proj-card__title">MSU Dine-In App</h3>
                             <p class="proj-card__desc">
-                                Android application across 7 dining halls combining live JSoup menu scraping, GPS proximity ranking, SQLite local caching, occupancy crowdsourcing, and Firebase sync.
+                                Android dining app with live JSoup menu scraping, GPS proximity ranking, SQLite, and Firebase.
                             </p>
                         </div>
-                        <pre class="proj-card__spec"><code>halls = hallRepo.rankByDistance(gpsLoc);
-MenuUpdateService.enqueueLiveSync(ctx);</code></pre>
                         <div class="proj-card__footer">
-                            <div class="tag-list">
-                                <span class="tag">Android</span>
-                                <span class="tag">Firebase</span>
-                                <span class="tag">SQLite</span>
-                            </div>
+                            <span class="proj-card__stack">Java · Firebase</span>
                             <div class="btn-row">
                                 <a href="https://github.com/MarcusHu529/MarcusHu529-Seatshare" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Repo &#8599;</a>
                                 <a href="portfolio.html?project=spartan-dine-in" class="btn btn--primary btn--sm">Spec</a>
@@ -319,73 +229,14 @@ MenuUpdateService.enqueueLiveSync(ctx);</code></pre>
                 </div>
             </section>
 
-            <!-- 4. PRODUCTION DOMAIN & ARTIFACT INDEX -->
-            <section class="section-block" aria-labelledby="domain-matrix-heading">
-                <div class="ide-pane">
-                    <div class="ide-pane__bar">
-                        <span class="ide-pane__title" id="domain-matrix-heading">domains.index :: Engineering Systems by Layer</span>
-                        <span class="ide-pane__meta">11 concrete builds</span>
-                    </div>
-                    <div class="data-table-wrap">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Layer</th>
-                                    <th>Core Stack</th>
-                                    <th>Shipped Projects</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="mono"><span class="tag tag--opt">ML &amp; OPTIMIZATION</span></td>
-                                    <td class="mono" style="font-size:0.79rem;color:var(--fg-secondary);">PyTorch · LoRA/DPO · SciPy HiGHS LP · TensorFlow</td>
-                                    <td class="mono" style="font-size:0.8rem;">
-                                        <a href="portfolio.html?project=lego-moc-model" style="color:var(--accent);">lego-moc-model</a> &middot;
-                                        <a href="portfolio.html?project=tiny-shakespeare" style="color:var(--fg-primary);">tiny-shakespeare</a> &middot;
-                                        <a href="portfolio.html?project=fetal-state-predictor" style="color:var(--fg-primary);">Fetal State Predictor</a> &middot;
-                                        <a href="portfolio.html?project=ai-tool-research" style="color:var(--fg-primary);">AI UX Research</a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="mono"><span class="tag tag--sys">SYSTEMS &amp; APPS</span></td>
-                                    <td class="mono" style="font-size:0.79rem;color:var(--fg-secondary);">Python · TypeScript · Java/Android · SQL · PWA</td>
-                                    <td class="mono" style="font-size:0.8rem;">
-                                        <a href="portfolio.html?project=design-optimization" style="color:var(--accent);">Eli Lilly Optimization</a> &middot;
-                                        <a href="portfolio.html?project=deutschflow" style="color:var(--fg-primary);">DeutschFlow PWA</a> &middot;
-                                        <a href="portfolio.html?project=vscode-ai-assistant" style="color:var(--fg-primary);">VS Code AI Assistant</a> &middot;
-                                        <a href="portfolio.html?project=spartan-dine-in" style="color:var(--fg-primary);">MSU Dine-In</a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="mono"><span class="tag tag--vis">DATA VISUALIZATION</span></td>
-                                    <td class="mono" style="font-size:0.79rem;color:var(--fg-secondary);">D3.js · Interactive SVG · SPLOM Projections</td>
-                                    <td class="mono" style="font-size:0.8rem;">
-                                        <a href="portfolio.html?project=multivariate-d3" style="color:var(--dom-vis);">Multivariate Vehicle Explorer</a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="mono"><span class="tag tag--src">3D &amp; SIMULATION</span></td>
-                                    <td class="mono" style="font-size:0.79rem;color:var(--fg-secondary);">Unity 3D · C# · Raycast Physics · FSM AI</td>
-                                    <td class="mono" style="font-size:0.8rem;">
-                                        <a href="portfolio.html?project=fps-game-3d" style="color:var(--fg-primary);">3D FPS Engine Module</a> &middot;
-                                        <a href="portfolio.html?project=game-prototype-design" style="color:var(--fg-primary);">Destructible State Prototype</a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
         </div>
     </main>
 
-    <!-- IDE STATUSLINE FOOTER -->
     <footer class="ide-statusbar">
         <div class="status-group">
             <span class="status-mode">NORMAL</span>
             <span>git:main</span>
-            <span>buf:index.ts</span>
+            <span>index.ts</span>
         </div>
         <div class="status-group">
             <span>Dresden, DE</span>

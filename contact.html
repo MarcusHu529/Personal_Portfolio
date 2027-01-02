@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>contact.sh — Endpoints &amp; Inquiries | Weihang Hu</title>
-    <meta name="description" content="Direct endpoints and inquiry form for Weihang Hu — Working Student, Internship, and Software / ML Engineering Collaboration.">
+    <title>contact.sh — Contact | Weihang Hu</title>
+    <meta name="description" content="Contact Weihang Hu for Working Student, Internship, or Software / ML Engineering roles.">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,9 +60,9 @@
 
     <nav class="ide-mobile-nav" id="ide-mobile-nav" aria-label="Mobile navigation">
         <a href="index.html" class="ide-mobile-link"><span>index.ts</span><span>Overview</span></a>
-        <a href="portfolio.html" class="ide-mobile-link"><span>projects.json</span><span>11 Builds</span></a>
-        <a href="about.html" class="ide-mobile-link"><span>profile.md</span><span>Specs &amp; CV</span></a>
-        <a href="contact.html" class="ide-mobile-link is-active" aria-current="page"><span>contact.sh</span><span>Endpoints</span></a>
+        <a href="portfolio.html" class="ide-mobile-link"><span>projects.json</span><span>11 Projects</span></a>
+        <a href="about.html" class="ide-mobile-link"><span>profile.md</span><span>About</span></a>
+        <a href="contact.html" class="ide-mobile-link is-active" aria-current="page"><span>contact.sh</span><span>Contact</span></a>
     </nav>
 
     <main id="main-content" class="ide-main">
@@ -70,60 +70,43 @@
 
             <div class="page-header">
                 <div>
-                    <div class="page-path">
-                        <span>weihang-hu</span><span>/</span><span class="page-path__branch">contact.sh</span>
-                    </div>
-                    <h1 class="page-title">Direct Endpoints &amp; Inquiry Dispatch</h1>
-                    <p class="page-lead">
-                        Open to Working Student (Werkstudent), Software / ML Engineering Internships, and technical collaborations in Dresden, across Germany/EU, or remote.
-                    </p>
+                    <h1 class="page-title">Contact</h1>
+                    <p class="page-sub">Open to Werkstudent and Software / ML Engineering internships.</p>
                 </div>
             </div>
 
             <div class="contact-layout">
-                <!-- Left: Endpoints Table -->
                 <div class="ide-pane">
                     <div class="ide-pane__bar">
                         <span class="ide-pane__title">endpoints.toml</span>
-                        <span class="ide-pane__meta">verified</span>
+                        <span class="ide-pane__meta">links</span>
                     </div>
-                    <div class="data-table-wrap">
-                        <table class="data-table">
-                            <tbody>
-                                <tr>
-                                    <td class="mono" style="color:var(--fg-muted);width:140px;">Status</td>
-                                    <td><span class="tag tag--opt">OPEN :: Werkstudent / Internship</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="mono" style="color:var(--fg-muted);">Base</td>
-                                    <td class="mono">Dresden, Germany (CET / UTC+1)</td>
-                                </tr>
-                                <tr>
-                                    <td class="mono" style="color:var(--fg-muted);">Education</td>
-                                    <td>M.Sc. CS @ TU Dresden &middot; B.S. CS @ Michigan State</td>
-                                </tr>
-                                <tr>
-                                    <td class="mono" style="color:var(--fg-muted);">GitHub</td>
-                                    <td class="mono"><a href="https://github.com/MarcusHu529" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">github.com/MarcusHu529 &#8599;</a></td>
-                                </tr>
-                                <tr>
-                                    <td class="mono" style="color:var(--fg-muted);">Build Index</td>
-                                    <td class="mono"><a href="portfolio.html" style="color:var(--dom-nrl);">11 Projects in projects.json &rarr;</a></td>
-                                </tr>
-                                <tr>
-                                    <td class="mono" style="color:var(--fg-muted);">Focus Areas</td>
-                                    <td>Machine Learning, Combinatorial Optimization, Developer Tooling, Full-Stack &amp; Distributed Systems</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <table class="kv-table">
+                        <tbody>
+                            <tr>
+                                <td>Status</td>
+                                <td><span class="tag tag--opt">Open · Werkstudent / Intern</span></td>
+                            </tr>
+                            <tr>
+                                <td>Location</td>
+                                <td class="mono">Dresden, DE (CET)</td>
+                            </tr>
+                            <tr>
+                                <td>GitHub</td>
+                                <td class="mono"><a href="https://github.com/MarcusHu529" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">github.com/MarcusHu529 &#8599;</a></td>
+                            </tr>
+                            <tr>
+                                <td>Projects</td>
+                                <td class="mono"><a href="portfolio.html" style="color:var(--dom-nrl);">projects.json (11) &rarr;</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
-                <!-- Right: Accessible Form -->
                 <div class="ide-pane">
                     <div class="ide-pane__bar">
                         <span class="ide-pane__title">POST /contact</span>
-                        <span class="ide-pane__meta">form-urlencoded</span>
+                        <span class="ide-pane__meta">message</span>
                     </div>
                     <div class="ide-pane__body">
                         <form name="contact" method="POST" data-netlify="true" id="contact-form" class="form-stack" novalidate>
@@ -131,28 +114,24 @@
 
                             <div class="form-group">
                                 <label for="name" class="form-label">name <span class="form-label__req" aria-hidden="true">*</span></label>
-                                <input type="text" id="name" name="name" class="form-input" autocomplete="name" placeholder="Your name or team" required aria-describedby="name-error">
+                                <input type="text" id="name" name="name" class="form-input" autocomplete="name" placeholder="Your name" required aria-describedby="name-error">
                                 <div id="name-error" class="form-error" role="alert"></div>
                             </div>
 
                             <div class="form-group">
-                                <label for="email" class="form-label">reply_to <span class="form-label__req" aria-hidden="true">*</span></label>
-                                <input type="email" id="email" name="email" class="form-input" autocomplete="email" placeholder="name@organization.com" required aria-describedby="email-error">
+                                <label for="email" class="form-label">email <span class="form-label__req" aria-hidden="true">*</span></label>
+                                <input type="email" id="email" name="email" class="form-input" autocomplete="email" placeholder="you@company.com" required aria-describedby="email-error">
                                 <div id="email-error" class="form-error" role="alert"></div>
                             </div>
 
                             <div class="form-group">
-                                <label for="message" class="form-label">payload <span class="form-label__req" aria-hidden="true">*</span></label>
-                                <span class="form-hint" id="message-hint">Include role scope, project repository, or collaboration topic.</span>
-                                <textarea id="message" name="message" rows="5" class="form-input" placeholder="Hello Weihang, reaching out regarding..." required aria-describedby="message-hint message-error"></textarea>
+                                <label for="message" class="form-label">message <span class="form-label__req" aria-hidden="true">*</span></label>
+                                <textarea id="message" name="message" rows="4" class="form-input" placeholder="Hello Weihang..." required aria-describedby="message-error"></textarea>
                                 <div id="message-error" class="form-error" role="alert"></div>
                             </div>
 
                             <div>
-                                <button type="submit" class="btn btn--primary">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                                    <span>Send Message</span>
-                                </button>
+                                <button type="submit" class="btn btn--primary">Send Message</button>
                             </div>
                         </form>
                     </div>
@@ -166,12 +145,12 @@
         <div class="status-group">
             <span class="status-mode">NORMAL</span>
             <span>git:main</span>
-            <span>buf:contact.sh</span>
+            <span>contact.sh</span>
         </div>
         <div class="status-group">
-            <a href="index.html">index.ts</a>
-            <a href="portfolio.html">projects.json</a>
-            <a href="about.html">profile.md</a>
+            <a href="index.html">Overview</a>
+            <a href="portfolio.html">Projects</a>
+            <a href="about.html">About</a>
         </div>
     </footer>
 

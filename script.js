@@ -1,301 +1,256 @@
 /* ==========================================================================
-   WEIHANG HU — PORTFOLIO & COMMAND PALETTE RUNTIME
+   WEIHANG HU — CONCISE PORTFOLIO & COMMAND PALETTE RUNTIME
    ========================================================================== */
 
 (function () {
     'use strict';
 
-    /* ----------------------------------------------------------------------
-       1. CONCRETE ENGINEERING PROJECT REGISTRY (11 Builds)
-       ---------------------------------------------------------------------- */
+    /* 11 Concrete Projects — concise copy, zero images, short wrapping snippets */
     const PROJECTS = [
         {
             id: 'lego-moc-model',
-            code: 'PRJ-01',
+            code: '01',
             title: 'lego-moc-model',
             domain: 'ai',
-            domainLabel: 'ML · Constrained Decoding · LP',
+            domainLabel: 'ML · LP',
             tagClass: 'tag--opt',
             year: '2026',
-            status: 'ACTIVE_DEV',
             repo: 'https://github.com/MarcusHu529/lego-moc-model',
             summary:
-                'Autoregressive Qwen3-0.6B LoRA model generating and completing 16x16 micro-architecture LEGO builds via a compact semantic DSL, stateful LogitsProcessor masks, O(1) voxel/stud validation, and SciPy HiGHS LP static equilibrium DPO.',
-            architecture: [
-                'Compact bottom-up raster DSL (<part> <color> <rot> <y> <x> <z>) keeping 200-brick builds under ~1.8k tokens.',
-                'Stateful token-level grammar trie + legal y/x/z coordinate masking during autoregressive decoding.',
-                'O(1)/brick online validator enforcing voxel non-intersection, stud/antistud bonding, cantilever bounds, and ground connectivity.',
-                'SciPy HiGHS Linear Programming static equilibrium check generating verifiable-physics preference pairs for offline DPO, exporting .ldr + BrickLink XML + CSV BOM.'
+                'Autoregressive Qwen3-0.6B LoRA model generating buildable 16x16 LEGO structures via constrained DSL decoding and LP physics verification.',
+            highlights: [
+                'Token-level grammar trie & legal coordinate masking.',
+                'O(1)/brick voxel collision, stud-bond & cantilever checks.',
+                'SciPy HiGHS LP static equilibrium DPO + .ldr / BOM export.'
             ],
             snippet:
-`# Compact Semantic Brick DSL (y -> x -> z raster order)
-b2x4      red       r0   0  2  3   # 2x4 brick @ baseplate y=0
-p2x4      white     r90  3  5  3   # 1 brick = 3 plate units
-door1x4x6 brown     r0   0  6  2   # atomic solid -> frame+leaf on .ldr export
-s2x2      dark_red  r180 9  2  3   # LP equilibrium + O(1) stud-bond verified`,
-            tags: ['Python', 'PyTorch', 'Qwen3-0.6B LoRA', 'SciPy HiGHS LP', 'Constrained Decoding', 'LDraw']
+`# <part> <color> <rot> <y> <x> <z>
+b2x4      red    r0   0 2 3
+p2x4      white  r90  3 5 3
+door1x4x6 brown  r0   0 6 2`,
+            tags: ['Python', 'PyTorch', 'Qwen3 LoRA', 'SciPy LP', 'LDraw']
         },
         {
             id: 'design-optimization',
-            code: 'PRJ-02',
+            code: '02',
             title: 'Design Optimization (Eli Lilly)',
             domain: 'systems',
-            domainLabel: 'Enterprise Software · Optimization',
+            domainLabel: 'Optimization',
             tagClass: 'tag--opt',
             year: '2026',
-            status: 'SHIPPED',
-            image: 'DesignOptimization.png',
             summary:
-                'Enterprise software built in partnership with Eli Lilly for product-line budgeting, constraint evaluation, and multi-parameter design optimization.',
-            architecture: [
-                'Modeled cross-product budget allocations and engineering trade-offs under hard resource constraints.',
-                'Delivered interactive scenario comparison workflows for Eli Lilly engineering stakeholders.',
-                'Built modular validation and optimization pipelines replacing manual spreadsheet iteration.'
+                'Product-line budgeting and multi-parameter design optimization software developed with Eli Lilly.',
+            highlights: [
+                'Constrained budget allocation across product portfolios.',
+                'Automated trade-off evaluation replacing manual spreadsheets.'
             ],
             snippet:
-`// Constrained Product-Line Budget Allocation
-minimize   cost(x) = sum_i c_i * x_i
-subject to sum_i A_{k,i} * x_i <= budget_k,  forall k in Constraints
-           x_i in FeasibleDesignSpace(i)`,
-            tags: ['Optimization', 'Software Architecture', 'Eli Lilly Partner', 'Python', 'SQL']
+`minimize   sum_i c_i * x_i
+subject to A * x <= budget
+           x in FeasibleSet`,
+            tags: ['Python', 'Optimization', 'SQL', 'Eli Lilly']
         },
         {
             id: 'deutschflow',
-            code: 'PRJ-03',
+            code: '03',
             title: 'DeutschFlow PWA',
             domain: 'systems',
-            domainLabel: 'Offline PWA · SRS & Audio Engine',
+            domainLabel: 'Offline PWA',
             tagClass: 'tag--sys',
             year: '2026',
-            status: 'LIVE',
             repo: 'https://github.com/MarcusHu529/DeutschFlow-A1',
             summary:
-                'Zero-backend offline Progressive Web App featuring a 3-pass spaced-repetition engine, timed article speed drills, Web Audio synthesis, local MediaRecorder speech shadowing, and 51 automated unit tests.',
-            architecture: [
-                'Service Worker offline asset cache paired with strict Schema 1.0 JSON import and backup validation.',
-                'Isolated state machines for 10-minute sessions, cross-deck mixing, and audio-first blind listening.',
-                '43 Node.js engine unit tests and 8 Python Markdown-to-JSON compiler tests guarding zero-regression releases.'
+                'Zero-backend offline PWA with a 3-pass SRS engine, timed drills, Web Audio synthesis, and local speech shadowing.',
+            highlights: [
+                'Service Worker offline cache + strict JSON schema validation.',
+                '51 automated Node.js and Python unit tests.'
             ],
             snippet:
-`// Automated Engine & Compiler Verification Suite (51 unit tests)
-$ node --test tests/engine.test.mjs
+`$ node --test tests/engine.test.mjs
 $ python3 tests/markdown_to_json.test.py -v`,
-            tags: ['JavaScript', 'PWA / Service Worker', 'Web Audio API', 'Python', 'Unit Testing']
+            tags: ['JavaScript', 'PWA', 'Web Audio', 'Python']
         },
         {
             id: 'tiny-shakespeare',
-            code: 'PRJ-04',
+            code: '04',
             title: 'tiny-shakespeare',
             domain: 'ai',
-            domainLabel: 'Deep Learning · Transformers',
+            domainLabel: 'Transformers',
             tagClass: 'tag--nrl',
             year: '2026',
-            status: 'VERIFIED',
             repo: 'https://github.com/MarcusHu529/tiny-shakespeare',
             summary:
-                'Pre-LayerNorm GPT-2 autoregressive language model implemented and trained in PyTorch to generate Shakespearean prose via causal multi-head self-attention.',
-            architecture: [
-                'Implemented Pre-LayerNorm residual blocks: x + MHA(LN(x)) and x + FFN(LN(x)) with 4x hidden expansion.',
-                'Applied weight tying between input token embeddings and output vocabulary projection logits.',
-                'Scaled causal dot-product attention (1/sqrt(d_k)) stabilizing gradient flow across deep stacks.'
+                'Pre-LayerNorm GPT-2 autoregressive language model trained from scratch in PyTorch.',
+            highlights: [
+                'Causal multi-head self-attention with 1/sqrt(d_k) scaling.',
+                'Weight-tied token embeddings and residual Pre-LN stack.'
             ],
             snippet:
-`scores = (Q @ K.transpose(-2, -1)) / math.sqrt(d_k)
-scores = scores.masked_fill(causal_mask == 0, float("-inf"))
-attn   = torch.softmax(scores, dim=-1) @ V`,
-            tags: ['Python', 'PyTorch', 'GPT-2', 'Causal Self-Attention', 'Autoregressive LM']
+`scores = (Q @ K.transpose(-2, -1)) / sqrt(d_k)
+attn   = softmax(causal_mask(scores)) @ V`,
+            tags: ['Python', 'PyTorch', 'GPT-2', 'Deep Learning']
         },
         {
             id: 'multivariate-d3',
-            code: 'PRJ-05',
+            code: '05',
             title: 'Multivariate Vehicle Explorer',
             domain: 'vision',
-            domainLabel: 'Visual Analytics · D3.js',
+            domainLabel: 'D3.js Vis',
             tagClass: 'tag--vis',
             year: '2026',
-            status: 'LIVE',
             repo: 'https://github.com/MarcusHu529/datavis-a2',
             live: 'https://menocsk27.github.io/datavis-a2/',
             summary:
-                'Interactive D3.js multivariate data visualization web app encoding 4 simultaneous vehicle attributes across planar and retinal channels with 6-attribute point drill-down and SPLOM projection views.',
-            architecture: [
-                'Mapped quantitative performance metrics to planar X/Y scales and area channels alongside equal-lightness categorical hues.',
-                'Sanitized anomalous raw CSV records and implemented interactive point selection with detailed 6-attribute inspection.',
-                'Designed pairwise Scatterplot Matrix (SPLOM) comparisons across n(n-1)/2 attribute combinations.'
+                'Interactive D3.js visual analytics app encoding 4 simultaneous vehicle metrics with 6-attribute drill-down and SPLOM views.',
+            highlights: [
+                'Planar X/Y, size, and equal-lightness categorical encoding.',
+                'Interactive point selection and pairwise SPLOM projections.'
             ],
             snippet:
-`// Multi-Channel SVG Attribute Binding (D3.js)
-svg.selectAll('circle.datum')
-   .attr('cx', d => xScale(d.horsepower))
-   .attr('cy', d => yScale(d.mpg))
-   .attr('r',  d => rScale(d.weight))
-   .attr('fill', d => colorScale(d.origin));`,
-            tags: ['D3.js', 'JavaScript', 'SVG', 'Multivariate Analytics', 'Interactive UI']
+`svg.selectAll('circle.datum')
+   .attr('cx', d => x(d.hp))
+   .attr('cy', d => y(d.mpg))
+   .attr('r',  d => r(d.weight));`,
+            tags: ['D3.js', 'JavaScript', 'SVG', 'Data Vis']
         },
         {
             id: 'vscode-ai-assistant',
-            code: 'PRJ-06',
+            code: '06',
             title: 'VS Code AI Assistant',
             domain: 'systems',
-            domainLabel: 'Developer Tooling · IDE Extension',
+            domainLabel: 'IDE Tooling',
             tagClass: 'tag--sys',
             year: '2025',
-            status: 'VERIFIED',
-            image: 'VscodeAiExtension.png',
             summary:
-                'Modular Object-Oriented VS Code extension delivering contextual in-editor code feedback and interactive diagnostics.',
-            architecture: [
-                'Decoupled editor buffer context extraction, LLM transport providers, and Webview UI panels via OOP interfaces.',
-                'Minimized extension host blocking through asynchronous response streaming.'
+                'Modular VS Code extension delivering contextual in-editor code feedback and diagnostics.',
+            highlights: [
+                'Decoupled buffer context, LLM transport, and Webview UI.',
+                'Non-blocking async streaming response pipeline.'
             ],
             snippet:
-`interface CodeFeedbackProvider {
-  analyzeSelection(ctx: EditorSelectionContext): Promise<DiagnosticPatch[]>;
+`interface FeedbackProvider {
+  analyze(ctx: SelectionCtx): Promise<Patch[]>;
 }`,
-            tags: ['TypeScript', 'VS Code API', 'OOP Architecture', 'Developer Tooling']
+            tags: ['TypeScript', 'VS Code API', 'OOP']
         },
         {
             id: 'spartan-dine-in',
-            code: 'PRJ-07',
+            code: '07',
             title: 'MSU Dine-In & Seatshare',
             domain: 'systems',
-            domainLabel: 'Mobile Systems · Android & Firebase',
+            domainLabel: 'Android',
             tagClass: 'tag--sys',
             year: '2025',
-            status: 'VERIFIED',
-            image: 'SpartanDineIn.png',
             repo: 'https://github.com/MarcusHu529/MarcusHu529-Seatshare',
             summary:
-                'Android client-server application for 7 campus dining halls featuring live JSoup menu scraping, GPS proximity ranking, SQLite caching, crowdsourced occupancy, and Firebase backend services.',
-            architecture: [
-                'Built background menu scraping (JSoup + OkHttp) with local SQLite caching via MenuDatabaseHelper.',
-                'Ranked closest dining halls dynamically using Android LocationManager GPS coordinates and Google Maps intents.',
-                'Centralized Firebase Analytics, Auth, and Firestore synchronization through FirebaseManager.'
+                'Android app for 7 campus dining halls with live menu scraping, GPS proximity sorting, SQLite cache, and Firebase sync.',
+            highlights: [
+                'JSoup + OkHttp background scraper with SQLite offline cache.',
+                'GPS proximity ranking and Firebase real-time telemetry.'
             ],
             snippet:
-`// Proximity-Sorted Hall Discovery + SQLite Cache Fallback
-List<DiningHall> halls = hallRepo.rankByDistance(userLocation);
-MenuUpdateService.enqueueLiveSync(context, selectedDate, mealWindow);`,
-            tags: ['Android', 'Java', 'Firebase', 'SQLite', 'JSoup / OkHttp']
+`List<DiningHall> halls = repo.rankByGps(loc);
+MenuUpdateService.enqueueSync(ctx, date);`,
+            tags: ['Android', 'Java', 'Firebase', 'SQLite']
         },
         {
             id: 'fetal-state-predictor',
-            code: 'PRJ-08',
+            code: '08',
             title: 'Fetal State Predictor',
             domain: 'ai',
-            domainLabel: 'Applied ML · TensorFlow',
+            domainLabel: 'TensorFlow',
             tagClass: 'tag--nrl',
             year: '2024',
-            status: 'TRAINED',
-            image: 'FetalStatePredictor.png',
             repo: 'https://github.com/MarcusHu529/Fetal-State-Predictor',
             summary:
-                'Supervised neural classification web application predicting fetal health states from cardiotocography features using TensorFlow and Keras.',
-            architecture: [
-                'Preprocessed multi-feature clinical cardiotocogram signals with standardized feature scaling.',
-                'Trained a multi-class Keras dense neural network exposed via a web inference interface.'
+                'Neural classification web app predicting fetal health states from cardiotocogram signals with TensorFlow/Keras.',
+            highlights: [
+                'Standardized clinical signal preprocessing pipeline.',
+                'Multi-class Keras inference served via web UI.'
             ],
             snippet:
 `model = keras.Sequential([
-    layers.Dense(64, activation="relu", input_shape=(n_features,)),
-    layers.Dense(32, activation="relu"),
-    layers.Dense(3, activation="softmax")
+  Dense(64, activation="relu"),
+  Dense(3,  activation="softmax")
 ])`,
-            tags: ['Python', 'TensorFlow', 'Keras', 'Neural Networks', 'Web App']
+            tags: ['Python', 'TensorFlow', 'Keras']
         },
         {
             id: 'fps-game-3d',
-            code: 'PRJ-09',
+            code: '09',
             title: '3D FPS Engine Module',
             domain: 'games',
-            domainLabel: '3D Simulation · Unity C#',
+            domainLabel: 'Unity 3D',
             tagClass: 'tag--src',
             year: '2025',
-            status: 'PLAYABLE',
-            image: '3DFPSGame.png',
             summary:
-                'First-person 3D gameplay architecture in Unity featuring custom kinematic movement, raycast/collider hit registration, and autonomous enemy state machines.',
-            architecture: [
-                'Programmed deterministic fixed-timestep player kinematics and raycast ballistic collision checks.',
-                'Built finite-state enemy AI (patrol, line-of-sight acquisition, pursuit, attack).'
+                'Unity 3D first-person gameplay module with kinematic movement, raycast ballistics, and FSM enemy AI.',
+            highlights: [
+                'Fixed-timestep player controller and raycast hit detection.',
+                'Autonomous patrol / pursuit / attack enemy state machines.'
             ],
             snippet:
-`if (Physics.Raycast(muzzleOrigin, aimDir, out RaycastHit hit, maxRange, hitMask)) {
-    hit.collider.GetComponent<IDamageable>()?.ApplyImpulse(damage, hit.point);
-}`,
-            tags: ['Unity 3D', 'C#', 'Finite State Machines', '3D Physics']
+`if (Physics.Raycast(origin, dir, out var hit, range))
+  hit.collider.GetComponent<IDamageable>()?.Hit(dmg);`,
+            tags: ['Unity 3D', 'C#', 'Physics', 'FSM AI']
         },
         {
             id: 'game-prototype-design',
-            code: 'PRJ-10',
+            code: '10',
             title: 'Destructible State Prototype',
             domain: 'games',
-            domainLabel: 'Game Systems · Unity C#',
+            domainLabel: 'Unity C#',
             tagClass: 'tag--src',
             year: '2025',
-            status: 'PLAYABLE',
-            image: 'GamePrototypeDesign.png',
             summary:
-                'Team-engineered Unity gameplay prototype focusing on modular core mechanics and deterministic intact-to-fractured object state transitions.',
-            architecture: [
-                'Encapsulated intact/damaged/destroyed mesh, collider, and rigidbody swap lifecycles.',
-                'Coordinated multi-developer prefab and scene integration workflows in Git.'
+                'Team-built Unity prototype implementing deterministic intact-to-fractured object state transitions.',
+            highlights: [
+                'Modular mesh, collider, and rigidbody fracture swaps.',
+                'Multi-developer prefab workflow in Git.'
             ],
             snippet:
-`public void TransitionToFractured(Vector3 impactForce) {
-    intactMesh.SetActive(false);
-    fracturedRoot.SetActive(true);
-    foreach (var rb in shardBodies) rb.AddForce(impactForce, ForceMode.Impulse);
-}`,
-            tags: ['Unity', 'C#', 'State Transitions', 'Git Team Workflow']
+`intactMesh.SetActive(false);
+fracturedRoot.SetActive(true);`,
+            tags: ['Unity', 'C#', 'State Machines']
         },
         {
             id: 'ai-tool-research',
-            code: 'PRJ-11',
+            code: '11',
             title: 'AI Developer UX Research',
             domain: 'ai',
-            domainLabel: 'AI Systems · UX Evaluation',
+            domainLabel: 'AI UX',
             tagClass: 'tag--nrl',
             year: '2025',
-            status: 'PUBLISHED',
-            image: 'AiToolResearch.png',
             summary:
-                'Systematic investigation of modern AI developer tools evaluating human-in-the-loop interaction patterns, feedback latency, and structured visual documentation.',
-            architecture: [
-                'Benchmarked prompt-to-patch workflows and error-recovery affordances across AI coding interfaces.',
-                'Synthesized actionable UI/UX architecture guidelines and technical comparison reports.'
+                'Benchmark evaluation of human-in-the-loop interaction patterns and latency feedback across AI coding tools.',
+            highlights: [
+                'Evaluated context visibility, diff granularity, and error recovery.',
+                'Produced structured interaction design benchmarks.'
             ],
             snippet:
-`// Evaluation Dimensions
-metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recovery_cost"]`,
-            tags: ['AI Systems', 'Developer UX', 'Benchmarking', 'Technical Documentation']
+`axes = ["context", "diff_scope", "latency", "recovery"]`,
+            tags: ['AI Tooling', 'UX Research', 'Benchmarks']
         }
     ];
 
     window.PORTFOLIO_PROJECTS = PROJECTS;
 
-    /* ----------------------------------------------------------------------
-       2. THEME CONTROLLER (DARK DEFAULT + PERSISTENT LIGHT TOGGLE)
-       ---------------------------------------------------------------------- */
+    /* THEME */
     function initTheme() {
         let saved = 'dark';
         try {
             saved = localStorage.getItem('wh_ide_theme') || 'dark';
-        } catch (_) {
-            saved = 'dark';
-        }
+        } catch (_) {}
         applyTheme(saved);
 
         document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
             btn.addEventListener('click', () => {
-                const current = document.documentElement.getAttribute('data-theme') || 'dark';
-                const next = current === 'dark' ? 'light' : 'dark';
+                const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+                const next = cur === 'dark' ? 'light' : 'dark';
                 applyTheme(next);
                 try {
                     localStorage.setItem('wh_ide_theme', next);
-                } catch (_) {
-                    /* ignore */
-                }
+                } catch (_) {}
             });
         });
     }
@@ -306,15 +261,11 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
             const isLight = theme === 'light';
             btn.setAttribute('aria-pressed', String(isLight));
             const label = btn.querySelector('[data-theme-label]');
-            if (label) {
-                label.textContent = isLight ? 'LIGHT' : 'DARK';
-            }
+            if (label) label.textContent = isLight ? 'LIGHT' : 'DARK';
         });
     }
 
-    /* ----------------------------------------------------------------------
-       3. MOBILE BUFFER MENU
-       ---------------------------------------------------------------------- */
+    /* MOBILE NAV */
     function initMobileNav() {
         const btn = document.getElementById('ide-menu-btn');
         const nav = document.getElementById('ide-mobile-nav');
@@ -327,9 +278,7 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
         });
     }
 
-    /* ----------------------------------------------------------------------
-       4. PROJECTS MASTER-DETAIL REGISTRY (portfolio.html)
-       ---------------------------------------------------------------------- */
+    /* PROJECTS REGISTRY */
     function initProjectsRegistry() {
         const tbody = document.getElementById('projects-tbody');
         const gridContainer = document.getElementById('projects-grid-view');
@@ -348,7 +297,7 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
             selectedId = initialParam;
         }
 
-        function escapeHtml(str) {
+        function esc(str) {
             return String(str)
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
@@ -358,68 +307,56 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
 
         function getFiltered() {
             return PROJECTS.filter((p) => {
-                const matchDomain = activeFilter === 'all' || p.domain === activeFilter;
-                if (!matchDomain) return false;
+                if (activeFilter !== 'all' && p.domain !== activeFilter) return false;
                 if (!searchQuery) return true;
-                const hay = `${p.code} ${p.title} ${p.domainLabel} ${p.summary} ${p.tags.join(' ')}`.toLowerCase();
-                return hay.includes(searchQuery);
+                return `${p.title} ${p.domainLabel} ${p.summary} ${p.tags.join(' ')}`.toLowerCase().includes(searchQuery);
             });
         }
 
         function renderInspector(proj) {
             if (!proj) {
-                inspector.innerHTML = '<p class="mono" style="color:var(--fg-muted);">No matching build selected. Adjust filter or search query.</p>';
+                inspector.innerHTML = '<p class="mono" style="color:var(--fg-muted);">No matching project.</p>';
                 return;
             }
 
             const links = [];
             if (proj.repo) {
-                links.push(`<a href="${escapeHtml(proj.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">GitHub Repo &#8599;</a>`);
+                links.push(`<a href="${esc(proj.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">GitHub &#8599;</a>`);
             }
             if (proj.live) {
-                links.push(`<a href="${escapeHtml(proj.live)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Demo &#8599;</a>`);
+                links.push(`<a href="${esc(proj.live)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Demo &#8599;</a>`);
             }
-            links.push(`<a href="contact.html?subject=${encodeURIComponent(proj.title)}" class="btn btn--ghost btn--sm">Discuss Build</a>`);
-
-            const archItems = proj.architecture.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
-            const tagsHtml = proj.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
-            const imgHtml = proj.image
-                ? `<img src="${escapeHtml(proj.image)}" alt="${escapeHtml(proj.title)} preview" class="inspector-thumb" loading="lazy">`
-                : '';
+            links.push(`<a href="contact.html?subject=${encodeURIComponent(proj.title)}" class="btn btn--ghost btn--sm">Inquire</a>`);
 
             inspector.innerHTML = `
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                    <span class="tag ${escapeHtml(proj.tagClass)}">${escapeHtml(proj.code)} :: ${escapeHtml(proj.domainLabel)}</span>
-                    <span class="mono" style="font-size:0.74rem;color:var(--fg-muted);">${escapeHtml(proj.year)} · ${escapeHtml(proj.status)}</span>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span class="tag ${esc(proj.tagClass)}">${esc(proj.domainLabel)}</span>
+                    <span class="mono" style="font-size:0.74rem;color:var(--fg-muted);">${esc(proj.year)}</span>
                 </div>
-                <h2 class="mono" style="font-size:1.22rem;margin:10px 0 6px;">${escapeHtml(proj.title)}</h2>
-                <p style="font-size:0.92rem;color:var(--fg-secondary);">${escapeHtml(proj.summary)}</p>
-                ${imgHtml}
-                <div class="btn-row" style="margin-top:14px;">${links.join('')}</div>
+                <h2 class="mono" style="font-size:1.15rem;margin:10px 0 6px;">${esc(proj.title)}</h2>
+                <p style="font-size:0.89rem;color:var(--fg-secondary);">${esc(proj.summary)}</p>
+                <div class="btn-row" style="margin-top:12px;">${links.join('')}</div>
 
                 <div class="inspector-section">
-                    <div class="inspector-label">Architecture &amp; Implementation</div>
-                    <ul class="inspector-list">${archItems}</ul>
-                </div>
-
-                <div class="inspector-section">
-                    <div class="inspector-label">Code / Kernel Snippet</div>
-                    <pre class="inspector-code"><code>${escapeHtml(proj.snippet)}</code></pre>
+                    <div class="inspector-label">Highlights</div>
+                    <ul class="inspector-list">${proj.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
                 </div>
 
                 <div class="inspector-section">
-                    <div class="inspector-label">Tech Stack</div>
-                    <div class="tag-list">${tagsHtml}</div>
+                    <div class="inspector-label">Snippet</div>
+                    <pre class="inspector-code"><code>${esc(proj.snippet)}</code></pre>
+                </div>
+
+                <div class="inspector-section">
+                    <div class="inspector-label">Stack</div>
+                    <div class="tag-list">${proj.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
                 </div>
             `;
         }
 
         function render() {
             const list = getFiltered();
-            if (countEl) {
-                countEl.textContent = `${list.length} / ${PROJECTS.length} BUILDS`;
-            }
-
+            if (countEl) countEl.textContent = `${list.length} / ${PROJECTS.length}`;
             if (list.length && !list.some((p) => p.id === selectedId)) {
                 selectedId = list[0].id;
             }
@@ -431,21 +368,13 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
                 tr.tabIndex = 0;
                 tr.setAttribute('role', 'button');
                 tr.setAttribute('aria-pressed', String(p.id === selectedId));
-                tr.dataset.id = p.id;
                 tr.innerHTML = `
-                    <td class="mono" style="color:var(--accent);font-weight:600;white-space:nowrap;">${escapeHtml(p.code)}</td>
-                    <td>
-                        <div class="mono" style="font-weight:600;color:var(--fg-primary);">${escapeHtml(p.title)}</div>
-                        <div style="font-size:0.78rem;color:var(--fg-muted);">${escapeHtml(p.tags.slice(0, 3).join(' · '))}</div>
-                    </td>
-                    <td><span class="tag ${escapeHtml(p.tagClass)}">${escapeHtml(p.domainLabel.split('·')[0].trim())}</span></td>
-                    <td class="mono" style="font-size:0.75rem;color:var(--fg-muted);white-space:nowrap;">${escapeHtml(p.year)}</td>
-                    <td class="mono" style="font-size:0.74rem;color:var(--fg-secondary);white-space:nowrap;">${p.repo ? 'REPO &#8599;' : 'SPEC'}</td>
+                    <td class="mono" style="color:var(--accent);font-weight:600;">${esc(p.code)}</td>
+                    <td class="mono" style="font-weight:600;color:var(--fg-primary);">${esc(p.title)}</td>
+                    <td><span class="tag ${esc(p.tagClass)}">${esc(p.domainLabel)}</span></td>
+                    <td class="mono" style="font-size:0.75rem;color:var(--fg-muted);">${esc(p.year)}</td>
                 `;
-                tr.addEventListener('click', () => {
-                    selectedId = p.id;
-                    render();
-                });
+                tr.addEventListener('click', () => { selectedId = p.id; render(); });
                 tr.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
@@ -462,23 +391,22 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
                     const card = document.createElement('article');
                     card.className = 'proj-card';
                     const repoBtn = p.repo
-                        ? `<a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">GitHub &#8599;</a>`
+                        ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Repo &#8599;</a>`
                         : '';
                     card.innerHTML = `
                         <div>
                             <div class="proj-card__top">
-                                <span class="proj-card__id">${escapeHtml(p.code)} · ${escapeHtml(p.year)}</span>
-                                <span class="tag ${escapeHtml(p.tagClass)}">${escapeHtml(p.domainLabel)}</span>
+                                <span class="tag ${esc(p.tagClass)}">${esc(p.domainLabel)}</span>
+                                <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">${esc(p.year)}</span>
                             </div>
-                            <h3 class="proj-card__title">${escapeHtml(p.title)}</h3>
-                            <p class="proj-card__desc">${escapeHtml(p.summary)}</p>
+                            <h3 class="proj-card__title">${esc(p.title)}</h3>
+                            <p class="proj-card__desc">${esc(p.summary)}</p>
                         </div>
-                        <pre class="proj-card__spec"><code>${escapeHtml(p.snippet.split('\n').slice(0, 3).join('\n'))}</code></pre>
                         <div class="proj-card__footer">
-                            <div class="tag-list">${p.tags.slice(0, 3).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+                            <span class="proj-card__stack">${esc(p.tags.slice(0, 3).join(' · '))}</span>
                             <div class="btn-row">
                                 ${repoBtn}
-                                <button type="button" class="btn btn--primary btn--sm" data-inspect-switch="${escapeHtml(p.id)}">Inspect</button>
+                                <button type="button" class="btn btn--primary btn--sm" data-inspect-switch="${esc(p.id)}">Spec</button>
                             </div>
                         </div>
                     `;
@@ -494,8 +422,7 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
                 });
             }
 
-            const currentObj = list.find((p) => p.id === selectedId) || null;
-            renderInspector(currentObj);
+            renderInspector(list.find((p) => p.id === selectedId) || null);
         }
 
         function setViewMode(mode) {
@@ -504,17 +431,11 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
             document.querySelectorAll('[data-view-mode]').forEach((b) => {
                 b.setAttribute('aria-pressed', String(b.dataset.viewMode === mode));
             });
-            if (mode === 'grid') {
-                splitWrap.classList.add('is-grid-mode');
-                if (tablePane) tablePane.hidden = true;
-                if (inspectorPane) inspectorPane.hidden = true;
-                if (gridContainer) gridContainer.hidden = false;
-            } else {
-                splitWrap.classList.remove('is-grid-mode');
-                if (tablePane) tablePane.hidden = false;
-                if (inspectorPane) inspectorPane.hidden = false;
-                if (gridContainer) gridContainer.hidden = true;
-            }
+            const isGrid = mode === 'grid';
+            splitWrap.classList.toggle('is-grid-mode', isGrid);
+            if (tablePane) tablePane.hidden = isGrid;
+            if (inspectorPane) inspectorPane.hidden = isGrid;
+            if (gridContainer) gridContainer.hidden = !isGrid;
         }
 
         document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
@@ -527,13 +448,10 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
             });
         });
 
-        const searchEl = document.getElementById('projects-search');
-        if (searchEl) {
-            searchEl.addEventListener('input', () => {
-                searchQuery = searchEl.value.trim().toLowerCase();
-                render();
-            });
-        }
+        document.getElementById('projects-search')?.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            render();
+        });
 
         document.querySelectorAll('[data-view-mode]').forEach((btn) => {
             btn.addEventListener('click', () => setViewMode(btn.dataset.viewMode));
@@ -542,115 +460,92 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
         render();
     }
 
-    /* ----------------------------------------------------------------------
-       5. ACCESSIBLE CONTACT FORM VALIDATION (ui-ux-pro-max §8)
-       ---------------------------------------------------------------------- */
+    /* CONTACT FORM */
     function initContactForm() {
         const form = document.getElementById('contact-form');
         if (!form) return;
 
-        const params = new URLSearchParams(window.location.search);
-        const subj = params.get('subject');
+        const subj = new URLSearchParams(window.location.search).get('subject');
         const msgInput = document.getElementById('message');
         if (subj && msgInput && !msgInput.value) {
-            msgInput.value = `Regarding project: ${subj}\n\n`;
+            msgInput.value = `Re: ${subj}\n\n`;
         }
 
         const fields = [
-            {
-                id: 'name',
-                errId: 'name-error',
-                validate: (v) => (v.trim().length >= 2 ? '' : 'Enter your name (at least 2 characters).')
-            },
-            {
-                id: 'email',
-                errId: 'email-error',
-                validate: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter a valid email address (e.g. name@domain.com).')
-            },
-            {
-                id: 'message',
-                errId: 'message-error',
-                validate: (v) => (v.trim().length >= 10 ? '' : 'Enter a message of at least 10 characters.')
-            }
+            { id: 'name', errId: 'name-error', check: (v) => (v.trim().length >= 2 ? '' : 'Please enter your name.') },
+            { id: 'email', errId: 'email-error', check: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email.') },
+            { id: 'message', errId: 'message-error', check: (v) => (v.trim().length >= 10 ? '' : 'Message should be at least 10 characters.') }
         ];
 
-        function checkField(f, forceShow) {
-            const input = document.getElementById(f.id);
-            const errEl = document.getElementById(f.errId);
-            if (!input || !errEl) return true;
-            const msg = f.validate(input.value);
-            if (msg && (forceShow || input.dataset.touched === 'true')) {
-                input.setAttribute('aria-invalid', 'true');
-                errEl.textContent = msg;
+        function validateField(f, force) {
+            const el = document.getElementById(f.id);
+            const err = document.getElementById(f.errId);
+            if (!el || !err) return true;
+            const msg = f.check(el.value);
+            if (msg && (force || el.dataset.touched === 'true')) {
+                el.setAttribute('aria-invalid', 'true');
+                err.textContent = msg;
                 return false;
             }
             if (!msg) {
-                input.removeAttribute('aria-invalid');
-                errEl.textContent = '';
+                el.removeAttribute('aria-invalid');
+                err.textContent = '';
             }
             return !msg;
         }
 
         fields.forEach((f) => {
-            const input = document.getElementById(f.id);
-            if (!input) return;
-            input.addEventListener('blur', () => {
-                if (input.value.trim().length > 0) {
-                    input.dataset.touched = 'true';
-                    checkField(f, false);
+            const el = document.getElementById(f.id);
+            if (!el) return;
+            el.addEventListener('blur', () => {
+                if (el.value.trim()) {
+                    el.dataset.touched = 'true';
+                    validateField(f, false);
                 }
             });
-            input.addEventListener('input', () => {
-                if (input.getAttribute('aria-invalid') === 'true') {
-                    checkField(f, true);
-                }
+            el.addEventListener('input', () => {
+                if (el.getAttribute('aria-invalid') === 'true') validateField(f, true);
             });
         });
 
         form.addEventListener('submit', (e) => {
-            let firstInvalid = null;
+            let firstBad = null;
             fields.forEach((f) => {
-                const input = document.getElementById(f.id);
-                if (input) input.dataset.touched = 'true';
-                const ok = checkField(f, true);
-                if (!ok && !firstInvalid) firstInvalid = input;
+                const el = document.getElementById(f.id);
+                if (el) el.dataset.touched = 'true';
+                if (!validateField(f, true) && !firstBad) firstBad = el;
             });
-
-            if (firstInvalid) {
+            if (firstBad) {
                 e.preventDefault();
-                firstInvalid.focus();
+                firstBad.focus();
                 return;
             }
-
-            if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            if (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
                 e.preventDefault();
-                const status = document.getElementById('contact-status');
-                if (status) {
-                    status.hidden = false;
-                    status.textContent = 'Local preview validation passed. On production hosting, this payload submits via POST.';
+                const st = document.getElementById('contact-status');
+                if (st) {
+                    st.hidden = false;
+                    st.textContent = 'Validated locally. Submits via POST on production.';
                 }
             }
         });
     }
 
-    /* ----------------------------------------------------------------------
-       6. GLOBAL COMMAND PALETTE (Ctrl+K / Cmd+K)
-       ---------------------------------------------------------------------- */
+    /* COMMAND PALETTE */
     function initCommandPalette() {
         const backdrop = document.createElement('div');
         backdrop.className = 'cmd-backdrop';
-        backdrop.id = 'cmd-backdrop';
         backdrop.setAttribute('role', 'dialog');
         backdrop.setAttribute('aria-modal', 'true');
-        backdrop.setAttribute('aria-label', 'Quick jump command palette');
+        backdrop.setAttribute('aria-label', 'Command palette');
 
         backdrop.innerHTML = `
             <div class="cmd-modal">
                 <div class="cmd-input-wrap">
                     <span class="cmd-prompt">&gt;</span>
-                    <label for="cmd-palette-input" class="sr-only">Search buffers and projects</label>
-                    <input type="text" id="cmd-palette-input" class="cmd-input" placeholder="Jump to buffer or project (e.g. lego, lilly, d3, pwa)..." autocomplete="off" spellcheck="false">
-                    <button type="button" class="ide-tool-btn" id="cmd-close-btn" style="min-height:28px;padding:0 8px;">ESC</button>
+                    <label for="cmd-palette-input" class="sr-only">Jump to page or project</label>
+                    <input type="text" id="cmd-palette-input" class="cmd-input" placeholder="Jump to page or project..." autocomplete="off" spellcheck="false">
+                    <button type="button" class="ide-tool-btn" id="cmd-close-btn" style="min-height:26px;padding:0 8px;">ESC</button>
                 </div>
                 <ul class="cmd-list" id="cmd-palette-list" role="listbox"></ul>
             </div>
@@ -659,154 +554,94 @@ metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recove
 
         const input = document.getElementById('cmd-palette-input');
         const listEl = document.getElementById('cmd-palette-list');
-        const closeBtn = document.getElementById('cmd-close-btn');
         let lastFocus = null;
         let activeIdx = 0;
-        let currentItems = [];
+        let items = [];
 
-        function buildCatalog() {
-            const items = [
-                { title: 'index.ts — Engineer Overview', sub: 'Root summary, featured builds & stack matrix', kind: 'BUFFER', url: 'index.html' },
-                { title: 'projects.json — Build Registry (11)', sub: 'Filterable architecture table & code inspector', kind: 'BUFFER', url: 'portfolio.html' },
-                { title: 'profile.md — Background & Engineering Specs', sub: 'TU Dresden M.Sc. CS, MSU B.S. CS, stack & quality gates', kind: 'BUFFER', url: 'about.html' },
-                { title: 'contact.sh — Direct Endpoints', sub: 'GitHub & inquiry dispatch', kind: 'BUFFER', url: 'contact.html' },
-                { title: 'Toggle Dark / Light IDE Theme', sub: 'Switch high-contrast dark slate and paper light tokens', kind: 'ACTION', action: () => document.querySelector('[data-theme-toggle]')?.click() },
-                { title: 'Open GitHub @MarcusHu529', sub: 'github.com/MarcusHu529', kind: 'EXT', url: 'https://github.com/MarcusHu529', external: true }
+        function catalog() {
+            const base = [
+                { title: 'index.ts — Overview', sub: 'Home & selected projects', kind: 'PAGE', url: 'index.html' },
+                { title: 'projects.json — All Projects (11)', sub: 'Filterable index & code specs', kind: 'PAGE', url: 'portfolio.html' },
+                { title: 'profile.md — About', sub: 'Education & stack', kind: 'PAGE', url: 'about.html' },
+                { title: 'contact.sh — Contact', sub: 'Links & message form', kind: 'PAGE', url: 'contact.html' },
+                { title: 'Toggle Dark / Light Theme', sub: 'Switch editor theme', kind: 'CMD', action: () => document.querySelector('[data-theme-toggle]')?.click() },
+                { title: 'GitHub @MarcusHu529', sub: 'github.com/MarcusHu529', kind: 'EXT', url: 'https://github.com/MarcusHu529', external: true }
             ];
-
             PROJECTS.forEach((p) => {
-                items.push({
-                    title: `${p.code} :: ${p.title}`,
-                    sub: p.domainLabel + ' — ' + p.tags.slice(0, 3).join(', '),
-                    kind: 'PROJECT',
+                base.push({
+                    title: p.title,
+                    sub: p.tags.join(' · '),
+                    kind: p.code,
                     url: `portfolio.html?project=${encodeURIComponent(p.id)}`
                 });
             });
-
-            return items;
+            return base;
         }
 
-        function executeItem(item) {
-            if (!item) return;
-            closePalette();
-            if (typeof item.action === 'function') {
-                item.action();
-                return;
-            }
-            if (item.external) {
-                window.open(item.url, '_blank', 'noopener,noreferrer');
-                return;
-            }
-            if (item.url) {
-                window.location.href = item.url;
-            }
+        function run(it) {
+            if (!it) return;
+            close();
+            if (it.action) it.action();
+            else if (it.external) window.open(it.url, '_blank', 'noopener,noreferrer');
+            else if (it.url) location.href = it.url;
         }
 
         function renderList() {
             const q = input.value.trim().toLowerCase();
-            const all = buildCatalog();
-            currentItems = q
-                ? all.filter((it) => `${it.title} ${it.sub} ${it.kind}`.toLowerCase().includes(q))
-                : all;
-
-            if (activeIdx >= currentItems.length) activeIdx = 0;
+            const all = catalog();
+            items = q ? all.filter((i) => `${i.title} ${i.sub}`.toLowerCase().includes(q)) : all;
+            if (activeIdx >= items.length) activeIdx = 0;
             listEl.innerHTML = '';
 
-            if (!currentItems.length) {
-                const li = document.createElement('li');
-                li.className = 'mono';
-                li.style.padding = '14px';
-                li.style.fontSize = '0.8rem';
-                li.style.color = 'var(--fg-muted)';
-                li.textContent = 'No matching buffer or project.';
-                listEl.appendChild(li);
+            if (!items.length) {
+                listEl.innerHTML = '<li class="mono" style="padding:12px;font-size:0.78rem;color:var(--fg-muted);">No match.</li>';
                 return;
             }
 
-            currentItems.forEach((it, idx) => {
+            items.forEach((it, idx) => {
                 const li = document.createElement('li');
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'cmd-item' + (idx === activeIdx ? ' is-active' : '');
-                btn.innerHTML = `
-                    <div>
-                        <span class="cmd-item__title"></span>
-                        <span class="cmd-item__sub"></span>
-                    </div>
-                    <span class="cmd-item__kind"></span>
-                `;
+                btn.innerHTML = '<div><span class="cmd-item__title"></span><span class="cmd-item__sub"></span></div><span class="cmd-item__kind"></span>';
                 btn.querySelector('.cmd-item__title').textContent = it.title;
                 btn.querySelector('.cmd-item__sub').textContent = it.sub;
                 btn.querySelector('.cmd-item__kind').textContent = it.kind;
-                btn.addEventListener('click', () => executeItem(it));
+                btn.addEventListener('click', () => run(it));
                 li.appendChild(btn);
                 listEl.appendChild(li);
             });
         }
 
-        function openPalette(trigger) {
+        function open(trigger) {
             lastFocus = trigger || document.activeElement;
             backdrop.classList.add('is-open');
             document.body.classList.add('modal-lock');
             input.value = '';
             activeIdx = 0;
             renderList();
-            setTimeout(() => input.focus(), 30);
+            setTimeout(() => input.focus(), 20);
         }
 
-        function closePalette() {
+        function close() {
             backdrop.classList.remove('is-open');
             document.body.classList.remove('modal-lock');
-            if (lastFocus && typeof lastFocus.focus === 'function') {
-                lastFocus.focus();
-            }
+            if (lastFocus?.focus) lastFocus.focus();
         }
 
-        document.querySelectorAll('[data-open-palette]').forEach((btn) => {
-            btn.addEventListener('click', () => openPalette(btn));
-        });
-
-        closeBtn.addEventListener('click', closePalette);
-        backdrop.addEventListener('click', (e) => {
-            if (e.target === backdrop) closePalette();
-        });
-
-        input.addEventListener('input', () => {
-            activeIdx = 0;
-            renderList();
-        });
-
+        document.querySelectorAll('[data-open-palette]').forEach((b) => b.addEventListener('click', () => open(b)));
+        document.getElementById('cmd-close-btn')?.addEventListener('click', close);
+        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+        input.addEventListener('input', () => { activeIdx = 0; renderList(); });
         input.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                if (currentItems.length) {
-                    activeIdx = (activeIdx + 1) % currentItems.length;
-                    renderList();
-                }
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                if (currentItems.length) {
-                    activeIdx = (activeIdx - 1 + currentItems.length) % currentItems.length;
-                    renderList();
-                }
-            } else if (e.key === 'Enter') {
-                e.preventDefault();
-                executeItem(currentItems[activeIdx]);
-            }
+            if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); activeIdx = (activeIdx + 1) % items.length; renderList(); }
+            else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); activeIdx = (activeIdx - 1 + items.length) % items.length; renderList(); }
+            else if (e.key === 'Enter') { e.preventDefault(); run(items[activeIdx]); }
         });
-
         document.addEventListener('keydown', (e) => {
             const isOpen = backdrop.classList.contains('is-open');
-            if (e.key === 'Escape' && isOpen) {
-                e.preventDefault();
-                closePalette();
-                return;
-            }
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                if (isOpen) closePalette();
-                else openPalette();
-            }
+            if (e.key === 'Escape' && isOpen) { e.preventDefault(); close(); }
+            else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); isOpen ? close() : open(); }
         });
     }
 
