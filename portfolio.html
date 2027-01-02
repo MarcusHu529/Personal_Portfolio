@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>projects.json — Build Registry | Weihang (Marcus) Hu</title>
-    <meta name="description" content="Filterable build registry and technical architecture inspector covering 12 software, ML, optimization, computer vision, data visualization, and 3D projects.">
+    <meta name="description" content="Filterable build registry and technical architecture inspector covering 11 software, ML, optimization, data visualization, mobile, and 3D engineering projects.">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +29,6 @@
             <a href="portfolio.html" class="ide-tab is-active" aria-current="page">
                 <svg class="ide-tab__ext--json" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
                 <span>projects.json</span>
-            </a>
-            <a href="vault.html" class="ide-tab">
-                <svg class="ide-tab__ext--graph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.7" y1="7.5" x2="10.8" y2="15.3"/><line x1="15.3" y1="7.5" x2="13.2" y2="15.3"/><line x1="9" y1="6" x2="15" y2="6"/></svg>
-                <span>vault.graph</span>
             </a>
             <a href="about.html" class="ide-tab">
                 <svg class="ide-tab__ext--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -64,8 +60,7 @@
 
     <nav class="ide-mobile-nav" id="ide-mobile-nav" aria-label="Mobile navigation">
         <a href="index.html" class="ide-mobile-link"><span>index.ts</span><span>Overview</span></a>
-        <a href="portfolio.html" class="ide-mobile-link is-active" aria-current="page"><span>projects.json</span><span>12 Builds</span></a>
-        <a href="vault.html" class="ide-mobile-link"><span>vault.graph</span><span>Knowledge DAG</span></a>
+        <a href="portfolio.html" class="ide-mobile-link is-active" aria-current="page"><span>projects.json</span><span>11 Builds</span></a>
         <a href="about.html" class="ide-mobile-link"><span>profile.md</span><span>Specs &amp; CV</span></a>
         <a href="contact.html" class="ide-mobile-link"><span>contact.sh</span><span>Endpoints</span></a>
     </nav>
@@ -80,21 +75,21 @@
                     </div>
                     <h1 class="page-title">Build Registry &amp; Architecture Inspector</h1>
                     <p class="page-lead">
-                        Select any row in the build index to inspect its problem formulation, architectural invariants, code/math kernel, and source repository.
+                        Select any project row to inspect its system architecture, implementation details, code snippet, and repository or live deployment.
                     </p>
                 </div>
                 <div class="mono" id="projects-count" aria-live="polite" style="font-size:0.8rem;color:var(--accent);font-weight:600;">
-                    12 / 12 BUILDS
+                    11 / 11 BUILDS
                 </div>
             </div>
 
             <!-- FILTER & VIEW TOOLBAR -->
             <div class="toolbar-bar">
                 <div class="filter-group" role="group" aria-label="Filter projects by domain">
-                    <button type="button" class="filter-pill" data-proj-filter="all" aria-pressed="true">ALL (12)</button>
-                    <button type="button" class="filter-pill" data-proj-filter="ai" aria-pressed="false">ML &amp; OPTIMIZATION</button>
-                    <button type="button" class="filter-pill" data-proj-filter="vision" aria-pressed="false">VISION &amp; VIS</button>
-                    <button type="button" class="filter-pill" data-proj-filter="systems" aria-pressed="false">SYSTEMS &amp; TOOLING</button>
+                    <button type="button" class="filter-pill" data-proj-filter="all" aria-pressed="true">ALL (11)</button>
+                    <button type="button" class="filter-pill" data-proj-filter="ai" aria-pressed="false">AI &amp; ML</button>
+                    <button type="button" class="filter-pill" data-proj-filter="systems" aria-pressed="false">SYSTEMS &amp; APPS</button>
+                    <button type="button" class="filter-pill" data-proj-filter="vision" aria-pressed="false">DATA VIS</button>
                     <button type="button" class="filter-pill" data-proj-filter="games" aria-pressed="false">3D &amp; UNITY</button>
                 </div>
 
@@ -161,7 +156,7 @@
         <div class="status-group">
             <a href="https://github.com/MarcusHu529?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub Repositories &#8599;</a>
             <span>&middot;</span>
-            <a href="vault.html">vault.graph</a>
+            <a href="about.html">profile.md</a>
             <a href="contact.html">contact.sh</a>
         </div>
     </footer>

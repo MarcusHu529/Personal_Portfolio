@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>profile.md — Education, Stack &amp; Workflow | Weihang (Marcus) Hu</title>
-    <meta name="description" content="Academic background, systems &amp; ML capability matrix, and engineering workflow of Weihang (Marcus) Hu (M.Sc. CS @ TU Dresden, B.S. CS @ Michigan State University).">
+    <title>profile.md — Background, Stack &amp; Workflow | Weihang (Marcus) Hu</title>
+    <meta name="description" content="Academic background, technical stack matrix, and verification-first software workflow of Weihang (Marcus) Hu (M.Sc. CS @ TU Dresden, B.S. CS @ Michigan State University).">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +29,6 @@
             <a href="portfolio.html" class="ide-tab">
                 <svg class="ide-tab__ext--json" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
                 <span>projects.json</span>
-            </a>
-            <a href="vault.html" class="ide-tab">
-                <svg class="ide-tab__ext--graph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.7" y1="7.5" x2="10.8" y2="15.3"/><line x1="15.3" y1="7.5" x2="13.2" y2="15.3"/><line x1="9" y1="6" x2="15" y2="6"/></svg>
-                <span>vault.graph</span>
             </a>
             <a href="about.html" class="ide-tab is-active" aria-current="page">
                 <svg class="ide-tab__ext--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -64,8 +60,7 @@
 
     <nav class="ide-mobile-nav" id="ide-mobile-nav" aria-label="Mobile navigation">
         <a href="index.html" class="ide-mobile-link"><span>index.ts</span><span>Overview</span></a>
-        <a href="portfolio.html" class="ide-mobile-link"><span>projects.json</span><span>12 Builds</span></a>
-        <a href="vault.html" class="ide-mobile-link"><span>vault.graph</span><span>Knowledge DAG</span></a>
+        <a href="portfolio.html" class="ide-mobile-link"><span>projects.json</span><span>11 Builds</span></a>
         <a href="about.html" class="ide-mobile-link is-active" aria-current="page"><span>profile.md</span><span>Specs &amp; CV</span></a>
         <a href="contact.html" class="ide-mobile-link"><span>contact.sh</span><span>Endpoints</span></a>
     </nav>
@@ -80,46 +75,72 @@
                     </div>
                     <h1 class="page-title">Engineer Profile &amp; Methodology</h1>
                     <p class="page-lead">
-                        Academic trajectory, technical capability matrix, and verification-driven development workflow.
+                        Academic background, technical stack matrix, and verification-driven engineering workflow.
                     </p>
                 </div>
                 <div class="btn-row">
-                    <a href="vault.html" class="btn btn--ghost btn--sm">Study Vault DAG &rarr;</a>
+                    <a href="portfolio.html" class="btn btn--ghost btn--sm">Build Registry (11) &rarr;</a>
                     <a href="contact.html" class="btn btn--primary btn--sm">Contact / Collaborate</a>
                 </div>
             </div>
 
-            <!-- 1. PROFILE + EDUCATION TIMELINE -->
-            <section class="profile-grid" aria-label="Biography and academic history">
-                <div class="profile-avatar-card">
-                    <img src="profile_pic.png" alt="Portrait of Weihang (Marcus) Hu" width="220" height="230">
-                    <div class="profile-avatar-meta">
-                        <span><strong style="color:var(--fg-primary);">Weihang (Marcus) Hu</strong></span>
-                        <span>Dresden, Germany</span>
-                        <span>M.Sc. CS @ TU Dresden</span>
-                        <span>B.S. CS @ Michigan State</span>
+            <!-- 1. TEXT-ONLY METADATA SPEC + GIT LOG TIMELINE (NO PHOTO) -->
+            <section class="about-spec-grid" aria-label="Engineer metadata and timeline">
+                <div class="ide-pane">
+                    <div class="ide-pane__bar">
+                        <span class="ide-pane__title">whoami.toml</span>
+                        <span class="ide-pane__meta">spec</span>
+                    </div>
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <tbody>
+                                <tr>
+                                    <td class="mono" style="color:var(--fg-muted);">Name</td>
+                                    <td class="mono" style="font-weight:600;">Weihang (Marcus) Hu</td>
+                                </tr>
+                                <tr>
+                                    <td class="mono" style="color:var(--fg-muted);">Handle</td>
+                                    <td class="mono"><a href="https://github.com/MarcusHu529" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">@MarcusHu529 &#8599;</a></td>
+                                </tr>
+                                <tr>
+                                    <td class="mono" style="color:var(--fg-muted);">Base</td>
+                                    <td class="mono">Dresden, Germany</td>
+                                </tr>
+                                <tr>
+                                    <td class="mono" style="color:var(--fg-muted);">Graduate</td>
+                                    <td>M.Sc. CS, TU Dresden</td>
+                                </tr>
+                                <tr>
+                                    <td class="mono" style="color:var(--fg-muted);">Undergrad</td>
+                                    <td>B.S. CS, Michigan State</td>
+                                </tr>
+                                <tr>
+                                    <td class="mono" style="color:var(--fg-muted);">Status</td>
+                                    <td><span class="tag tag--opt">OPEN :: Werkstudent / Intern</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
                 <div class="ide-pane">
                     <div class="ide-pane__bar">
-                        <span class="ide-pane__title">git log --graph --academic-and-industry</span>
+                        <span class="ide-pane__title">git log --graph --history</span>
                         <span class="ide-pane__meta">HEAD &rarr; main</span>
                     </div>
                     <div class="ide-pane__body">
                         <div class="git-log">
                             <div class="git-commit">
-                                <div class="git-commit__hash">commit 2026.10..HEAD (TU Dresden · WiSe 2026/2027)</div>
+                                <div class="git-commit__hash">commit 2026.10..HEAD (Dresden, Germany)</div>
                                 <h2 class="git-commit__title">M.Sc. Computer Science — Technische Universit&auml;t Dresden</h2>
-                                <div class="git-commit__org">Faculty of Computer Science · Dresden, Germany (120 ECTS Program, 35 ECTS active in WiSe 26/27)</div>
+                                <div class="git-commit__org">Faculty of Computer Science</div>
                                 <p style="font-size:0.9rem;color:var(--fg-secondary);margin-bottom:8px;">
-                                    Pursuing three formal specialization tracks: <strong>Visual Computing &amp; Machine Learning</strong> (Prof. Bjoern Andres — CV1, ML1; Prof. Dachselt &amp; Prof. Gumhold — Data Visualization), <strong>Systems Architecture</strong> (Dr. Thomas Springer — Distributed Systems), and <strong>Theoretical CS &amp; Symbolic AI</strong> (Dr. Sarah Gaggl — Advanced Problem Solving &amp; Search).
+                                    Specializing in Machine Learning, Computer Vision, Distributed Systems Architecture, and Combinatorial Optimization, with applied engineering focus on constrained autoregressive models and verifiable solvers.
                                 </p>
                                 <div class="tag-list">
-                                    <span class="tag tag--opt">LP / ILP &amp; Multicuts</span>
-                                    <span class="tag tag--nrl">Transformers &amp; Vision</span>
-                                    <span class="tag tag--src">Metaheuristics &amp; ASP/CSP</span>
-                                    <span class="tag tag--sys">2PC / 2PL / CAP</span>
+                                    <span class="tag tag--opt">Machine Learning &amp; Optimization</span>
+                                    <span class="tag tag--nrl">Computer Vision</span>
+                                    <span class="tag tag--sys">Distributed Systems</span>
                                 </div>
                             </div>
 
@@ -128,7 +149,7 @@
                                 <h2 class="git-commit__title">Enterprise Design Optimization Capstone — Eli Lilly Partner</h2>
                                 <div class="git-commit__org">Michigan State University &times; Eli Lilly</div>
                                 <p style="font-size:0.9rem;color:var(--fg-secondary);">
-                                    Co-engineered a budgeting and multi-parameter design optimization system across Eli Lilly product lines, translating domain constraints into automated trade-off evaluation workflows.
+                                    Co-engineered a budgeting and multi-parameter design optimization platform across Eli Lilly product lines, translating domain constraints into automated trade-off evaluation workflows.
                                 </p>
                             </div>
 
@@ -137,7 +158,7 @@
                                 <h2 class="git-commit__title">B.S. Computer Science — Michigan State University</h2>
                                 <div class="git-commit__org">College of Engineering · East Lansing, MI, USA</div>
                                 <p style="font-size:0.9rem;color:var(--fg-secondary);">
-                                    Built a strong foundation in algorithms, C++ &amp; Python software engineering, relational databases, IDE tooling extensions, Android client-server applications, TensorFlow neural networks, and Unity 3D engine programming.
+                                    Built full-stack, mobile, AI, and 3D software systems across Python, C++, TypeScript, Java/Android, SQL, TensorFlow, and Unity C#.
                                 </p>
                             </div>
                         </div>
@@ -158,29 +179,29 @@
                                 <tr>
                                     <th>Layer</th>
                                     <th>Core Technologies</th>
-                                    <th>Concrete Applied Work</th>
+                                    <th>Shipped Engineering Artifacts</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td class="mono" style="font-weight:600;white-space:nowrap;">Languages</td>
-                                    <td class="mono" style="font-size:0.8rem;">Python &middot; C++17 &middot; TypeScript / JS &middot; C# &middot; SQL</td>
-                                    <td style="color:var(--fg-secondary);">PyTorch/SciPy ML pipelines, CMake + OpenCV C++17 operators, VS Code API, Unity 3D runtime, relational schemas</td>
+                                    <td class="mono" style="font-size:0.8rem;">Python &middot; C++17 &middot; TypeScript / JS &middot; C# &middot; Java &middot; SQL</td>
+                                    <td style="color:var(--fg-secondary);">PyTorch/SciPy ML pipelines, VS Code extensions, Android mobile clients, Unity 3D gameplay systems, relational schemas</td>
                                 </tr>
                                 <tr>
                                     <td class="mono" style="font-weight:600;white-space:nowrap;">ML &amp; Optimization</td>
                                     <td class="mono" style="font-size:0.8rem;">PyTorch &middot; LoRA / DPO &middot; SciPy HiGHS LP &middot; TensorFlow / Keras</td>
-                                    <td style="color:var(--fg-secondary);">Pre-LN GPT-2 from scratch, Qwen3-0.6B stateful constrained decoding, LP static equilibrium &amp; multicut ILPs</td>
+                                    <td style="color:var(--fg-secondary);"><code>lego-moc-model</code> constrained brick decoding &amp; LP static equilibrium, <code>tiny-shakespeare</code> GPT-2, Eli Lilly optimizer, Keras predictors</td>
                                 </tr>
                                 <tr>
-                                    <td class="mono" style="font-weight:600;white-space:nowrap;">Vision &amp; Data Vis</td>
-                                    <td class="mono" style="font-size:0.8rem;">OpenCV &middot; D3.js &middot; SVG &middot; LDraw / Three.js</td>
-                                    <td style="color:var(--fg-secondary);">Separable convolution, bilateral &amp; Harris detectors, graph segmentation, perceptual multivariate scatterplots/SPLOMs</td>
+                                    <td class="mono" style="font-weight:600;white-space:nowrap;">Web, Mobile &amp; Vis</td>
+                                    <td class="mono" style="font-size:0.8rem;">D3.js &middot; PWA / Service Workers &middot; Android SDK &middot; Firebase</td>
+                                    <td style="color:var(--fg-secondary);"><code>Multivariate Vehicle Explorer</code> (D3/SVG), <code>DeutschFlow</code> offline PWA, <code>MSU Dine-In &amp; Seatshare</code> (Firebase/SQLite/GPS)</td>
                                 </tr>
                                 <tr>
-                                    <td class="mono" style="font-weight:600;white-space:nowrap;">Systems &amp; Quality</td>
-                                    <td class="mono" style="font-size:0.8rem;">Git / GitHub Actions &middot; pytest &middot; ruff &middot; Node Test &middot; PWA</td>
-                                    <td style="color:var(--fg-secondary);">RFC-driven atomic PRs, context-isolated code reviews, Quartz static compilation CI, zero-backend offline apps</td>
+                                    <td class="mono" style="font-weight:600;white-space:nowrap;">Tooling &amp; Quality</td>
+                                    <td class="mono" style="font-size:0.8rem;">Git / GitHub Actions &middot; pytest &middot; ruff &middot; Node Test &middot; CMake</td>
+                                    <td style="color:var(--fg-secondary);">RFC-driven atomic PRs, deterministic linting &amp; unit suites, context-isolated code review gates</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -192,7 +213,7 @@
             <section class="section-block" aria-labelledby="workflow-heading">
                 <div class="section-heading-row">
                     <h2 id="workflow-heading" class="section-heading">Verification-First Engineering Workflow</h2>
-                    <span class="mono" style="font-size:0.76rem;color:var(--fg-muted);">Applied across lego-moc-model &amp; production builds</span>
+                    <span class="mono" style="font-size:0.76rem;color:var(--fg-muted);">Applied across active repositories</span>
                 </div>
 
                 <div class="featured-grid">
@@ -201,7 +222,7 @@
                             <div class="proj-card__top"><span class="proj-card__id">GATE 01</span><span class="tag tag--sys">Specification</span></div>
                             <h3 class="proj-card__title">RFC &amp; Invariants Before Code</h3>
                             <p class="proj-card__desc">
-                                Every non-trivial module starts with a written technical spec defining data representations, mathematical invariants, coordinate conventions, and negative edge cases before branching.
+                                Non-trivial modules start with a written technical spec defining data representations, coordinate/schema invariants, and failure edge cases before branching.
                             </p>
                         </div>
                     </article>
@@ -209,9 +230,9 @@
                     <article class="proj-card">
                         <div>
                             <div class="proj-card__top"><span class="proj-card__id">GATE 02</span><span class="tag tag--opt">CI &amp; Testing</span></div>
-                            <h3 class="proj-card__title">Atomic PRs &amp; Deterministic Checks</h3>
+                            <h3 class="proj-card__title">Atomic PRs &amp; Automated Suites</h3>
                             <p class="proj-card__desc">
-                                Changes stay scoped to 200–400 LoC feature branches gated by <code>ruff format</code>, <code>ruff check</code>, smoke checks, and <code>pytest</code> / <code>node --test</code> unit suites covering boundary failures.
+                                Changes stay scoped to focused 200–400 LoC feature branches gated by <code>ruff format</code>, <code>ruff check</code>, smoke checks, and <code>pytest</code> / <code>node --test</code> unit suites.
                             </p>
                         </div>
                     </article>
@@ -219,9 +240,9 @@
                     <article class="proj-card">
                         <div>
                             <div class="proj-card__top"><span class="proj-card__id">GATE 03</span><span class="tag tag--nrl">Evaluation</span></div>
-                            <h3 class="proj-card__title">Isolated Review &amp; Eval Benchmarks</h3>
+                            <h3 class="proj-card__title">Isolated Review &amp; Benchmarks</h3>
                             <p class="proj-card__desc">
-                                Diffs undergo context-isolated review against the RFC (<code>P0 Blocker / P1 Major / P2 Nit</code>), and ML/decoding changes must report quantitative ablations on fixed benchmark sets.
+                                Diffs undergo context-isolated review against the approved spec (<code>P0 / P1 / P2</code>), and model or solver updates report quantitative ablations on fixed benchmarks.
                             </p>
                         </div>
                     </article>
@@ -238,8 +259,8 @@
             <span>buf:profile.md</span>
         </div>
         <div class="status-group">
+            <a href="index.html">index.ts</a>
             <a href="portfolio.html">projects.json</a>
-            <a href="vault.html">vault.graph</a>
             <a href="contact.html">contact.sh</a>
         </div>
     </footer>

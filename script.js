@@ -6,7 +6,7 @@
     'use strict';
 
     /* ----------------------------------------------------------------------
-       1. AUTHENTIC PROJECT REGISTRY (TU Dresden M.Sc. + MSU B.S.)
+       1. CONCRETE ENGINEERING PROJECT REGISTRY (11 Builds)
        ---------------------------------------------------------------------- */
     const PROJECTS = [
         {
@@ -36,33 +36,8 @@ s2x2      dark_red  r180 9  2  3   # LP equilibrium + O(1) stud-bond verified`,
             tags: ['Python', 'PyTorch', 'Qwen3-0.6B LoRA', 'SciPy HiGHS LP', 'Constrained Decoding', 'LDraw']
         },
         {
-            id: 'tiny-shakespeare',
-            code: 'PRJ-02',
-            title: 'tiny-shakespeare',
-            domain: 'ai',
-            domainLabel: 'Deep Learning · Transformers',
-            tagClass: 'tag--nrl',
-            year: '2026',
-            status: 'VERIFIED',
-            repo: 'https://github.com/MarcusHu529/tiny-shakespeare',
-            summary:
-                'Pre-LayerNorm GPT-2 autoregressive language model implemented and trained on Tiny Shakespeare, pairing exact parameter/FLOP accounting with causal multi-head self-attention.',
-            architecture: [
-                'Pre-LayerNorm residual block: x + MHA(LN(x)) followed by x + FFN(LN(x)) with 4d expansion.',
-                'Exact parameter verification: L(12d^2 + 13d) + (V + P)d with weight tying across vocabulary logits.',
-                'Scaled dot-product causal self-attention (1/sqrt(d_k)) preventing softmax variance saturation.'
-            ],
-            snippet:
-`# Pre-LN Transformer Block Parameter Kernel
-# MHA: 4d^2 + 4d (independent of head count h since h * (d/h) = d)
-# FFN: 8d^2 + 5d (d -> 4d -> d)  |  2x LayerNorm: 4d
-params_per_block = 12 * (d ** 2) + 13 * d
-total_params     = L * params_per_block + (V + P) * d`,
-            tags: ['Python', 'PyTorch', 'GPT-2', 'Causal Self-Attention', 'Autoregressive LM']
-        },
-        {
             id: 'design-optimization',
-            code: 'PRJ-03',
+            code: 'PRJ-02',
             title: 'Design Optimization (Eli Lilly)',
             domain: 'systems',
             domainLabel: 'Enterprise Software · Optimization',
@@ -71,121 +46,95 @@ total_params     = L * params_per_block + (V + P) * d`,
             status: 'SHIPPED',
             image: 'DesignOptimization.png',
             summary:
-                'Industry capstone software built in partnership with Eli Lilly for product-line budgeting, constraint evaluation, and multi-parameter design optimization.',
+                'Enterprise software built in partnership with Eli Lilly for product-line budgeting, constraint evaluation, and multi-parameter design optimization.',
             architecture: [
                 'Modeled cross-product budget allocations and engineering trade-offs under hard resource constraints.',
-                'Delivered interactive scenario comparison workflows for Eli Lilly stakeholders.',
-                'Built modular validation and optimization pipelines reducing manual spreadsheet iteration.'
+                'Delivered interactive scenario comparison workflows for Eli Lilly engineering stakeholders.',
+                'Built modular validation and optimization pipelines replacing manual spreadsheet iteration.'
             ],
             snippet:
 `// Constrained Product-Line Budget Allocation
 minimize   cost(x) = sum_i c_i * x_i
 subject to sum_i A_{k,i} * x_i <= budget_k,  forall k in Constraints
            x_i in FeasibleDesignSpace(i)`,
-            tags: ['Optimization', 'Software Architecture', 'Eli Lilly Capstone', 'Python', 'SQL']
+            tags: ['Optimization', 'Software Architecture', 'Eli Lilly Partner', 'Python', 'SQL']
         },
         {
-            id: 'comvis-26ws',
-            code: 'PRJ-04',
-            title: 'ComVis_26WS',
-            domain: 'vision',
-            domainLabel: 'Computer Vision · C++17',
-            tagClass: 'tag--nrl',
-            year: '2026',
-            status: 'VERIFIED',
-            repo: 'https://github.com/MarcusHu529/ComVis_26WS',
-            summary:
-                'From-scratch C++17 and OpenCV implementations of digital image operators: CDF histogram equilibration, separable 2D Gaussian convolution, bilateral edge-preserving filters, and Harris corner detection.',
-            architecture: [
-                'Implemented point operators (gamma, empirical CDF H-equilibration) and verified against OpenCV baselines.',
-                'Exploited 2D Gaussian separability (g_0 * g_1) reducing per-pixel complexity from O(k^2) to O(2k).',
-                'Implemented spatial + range kernel bilateral filtering and structure-tensor Harris response with NMS.'
-            ],
-            snippet:
-`// Separable 1D -> 2D Normalized Gaussian Convolution (C++17 / CMake)
-// N = sum_{j=-m}^{m} exp(-j*j / (2*sigma*sigma));  g[j] = w[j] / N;
-cv::Mat tmp = convolve1D_horizontal(src, g_kernel);
-cv::Mat out = convolve1D_vertical(tmp, g_kernel); // O(2k) vs O(k^2)`,
-            tags: ['C++17', 'OpenCV', 'CMake', 'Image Operators', 'Signal Processing']
-        },
-        {
-            id: 'datavis-a2',
-            code: 'PRJ-05',
-            title: 'datavis-a2 (Multivariate D3)',
-            domain: 'vision',
-            domainLabel: 'Data Visualization · D3.js',
-            tagClass: 'tag--vis',
-            year: '2026',
-            status: 'VERIFIED',
-            repo: 'https://github.com/MarcusHu529/datavis-a2',
-            live: 'https://menocsk27.github.io/datavis-a2/',
-            summary:
-                'Interactive D3.js multivariate visualization encoding 4 simultaneous attributes via Bertin/Mackinlay perceptual channels with point-level 6-attribute drill-down and SPLOM analysis.',
-            architecture: [
-                'Mapped quantitative attributes to planar X/Y position (Mackinlay Rank 1) and retinal size/value channels.',
-                'Cleaned anomalous CSV records and built interactive brushing/selection inspection panels.',
-                'Evaluated n(n-1)/2 unique pairwise projections in Scatterplot Matrix (SPLOM) design.'
-            ],
-            snippet:
-`// Perceptual Channel Encoding (D3.js)
-svg.selectAll('circle.datum')
-   .attr('cx', d => xScale(d.horsepower))   // Quantitative -> Position X
-   .attr('cy', d => yScale(d.mpg))          // Quantitative -> Position Y
-   .attr('r',  d => rScale(d.weight))       // Quantitative -> Area/Size
-   .attr('fill', d => colorScale(d.origin)); // Nominal -> Equal-lightness Hue`,
-            tags: ['D3.js', 'JavaScript', 'SVG', 'Multivariate Vis', 'Perceptual Encoding']
-        },
-        {
-            id: 'study-vault-compiler',
-            code: 'PRJ-06',
-            title: '26WS_Study_Materials',
+            id: 'deutschflow',
+            code: 'PRJ-03',
+            title: 'DeutschFlow PWA',
             domain: 'systems',
-            domainLabel: 'Docs Pipeline · Quartz CI',
-            tagClass: 'tag--sys',
-            year: '2026',
-            status: 'LIVE',
-            repo: 'https://github.com/MarcusHu529/26WS_Study_Materials',
-            live: 'https://marcushu529.github.io/26WS_Study_Materials/',
-            summary:
-                'Automated Obsidian-to-Web static compilation pipeline using Quartz v5, custom Python AST/attachment preprocessors, and GitHub Actions for zero-distraction mobile math & CS study.',
-            architecture: [
-                'prepare_content.py dynamically generates attachment stub nodes and index hierarchies purely in CI.',
-                'postprocess.py injects native Safari PDF viewer bindings and strips visual chrome (popovers/backlinks disabled).',
-                'Renders 35 ECTS of KaTeX derivations, algorithms, and distributed systems specs on GitHub Pages.'
-            ],
-            snippet:
-`# .github/workflows/deploy.yml pipeline
-python3 .site/prepare_content.py .
-npx quartz build --directory . --config .site/quartz.config.yaml
-python3 .site/postprocess.py "$OUTPUT_DIR" "Study Vault"`,
-            tags: ['Python', 'Quartz v5', 'GitHub Actions', 'Static Analysis', 'KaTeX']
-        },
-        {
-            id: 'deutschflow-a1',
-            code: 'PRJ-07',
-            title: 'DeutschFlow-A1',
-            domain: 'systems',
-            domainLabel: 'Offline PWA · SRS Engine',
+            domainLabel: 'Offline PWA · SRS & Audio Engine',
             tagClass: 'tag--sys',
             year: '2026',
             status: 'LIVE',
             repo: 'https://github.com/MarcusHu529/DeutschFlow-A1',
             summary:
-                'Zero-backend offline PWA with a 3-pass SRS flashcard engine, timed der/die/das speed drills, local MediaRecorder speech shadowing, Obsidian JSON compiler, and 51 unit tests.',
+                'Zero-backend offline Progressive Web App featuring a 3-pass spaced-repetition engine, timed article speed drills, Web Audio synthesis, local MediaRecorder speech shadowing, and 51 automated unit tests.',
             architecture: [
-                'Service Worker offline cache + strict Schema 1.0 JSON import/backup validation.',
-                'Isolated state machines for 10-min micro-sessions, Cross-Chapter Mix, and Audio-First blind listening.',
-                '43 Node.js engine unit tests + 8 Python converter tests guarding zero-regression releases.'
+                'Service Worker offline asset cache paired with strict Schema 1.0 JSON import and backup validation.',
+                'Isolated state machines for 10-minute sessions, cross-deck mixing, and audio-first blind listening.',
+                '43 Node.js engine unit tests and 8 Python Markdown-to-JSON compiler tests guarding zero-regression releases.'
             ],
             snippet:
-`// Verification Suite (43 JS + 8 Python automated tests)
+`// Automated Engine & Compiler Verification Suite (51 unit tests)
 $ node --test tests/engine.test.mjs
-$ python3 tests/obsidian_to_json.test.py -v`,
-            tags: ['JavaScript', 'PWA / Service Worker', 'Python', 'Web Audio API', 'Unit Testing']
+$ python3 tests/markdown_to_json.test.py -v`,
+            tags: ['JavaScript', 'PWA / Service Worker', 'Web Audio API', 'Python', 'Unit Testing']
+        },
+        {
+            id: 'tiny-shakespeare',
+            code: 'PRJ-04',
+            title: 'tiny-shakespeare',
+            domain: 'ai',
+            domainLabel: 'Deep Learning · Transformers',
+            tagClass: 'tag--nrl',
+            year: '2026',
+            status: 'VERIFIED',
+            repo: 'https://github.com/MarcusHu529/tiny-shakespeare',
+            summary:
+                'Pre-LayerNorm GPT-2 autoregressive language model implemented and trained in PyTorch to generate Shakespearean prose via causal multi-head self-attention.',
+            architecture: [
+                'Implemented Pre-LayerNorm residual blocks: x + MHA(LN(x)) and x + FFN(LN(x)) with 4x hidden expansion.',
+                'Applied weight tying between input token embeddings and output vocabulary projection logits.',
+                'Scaled causal dot-product attention (1/sqrt(d_k)) stabilizing gradient flow across deep stacks.'
+            ],
+            snippet:
+`scores = (Q @ K.transpose(-2, -1)) / math.sqrt(d_k)
+scores = scores.masked_fill(causal_mask == 0, float("-inf"))
+attn   = torch.softmax(scores, dim=-1) @ V`,
+            tags: ['Python', 'PyTorch', 'GPT-2', 'Causal Self-Attention', 'Autoregressive LM']
+        },
+        {
+            id: 'multivariate-d3',
+            code: 'PRJ-05',
+            title: 'Multivariate Vehicle Explorer',
+            domain: 'vision',
+            domainLabel: 'Visual Analytics · D3.js',
+            tagClass: 'tag--vis',
+            year: '2026',
+            status: 'LIVE',
+            repo: 'https://github.com/MarcusHu529/datavis-a2',
+            live: 'https://menocsk27.github.io/datavis-a2/',
+            summary:
+                'Interactive D3.js multivariate data visualization web app encoding 4 simultaneous vehicle attributes across planar and retinal channels with 6-attribute point drill-down and SPLOM projection views.',
+            architecture: [
+                'Mapped quantitative performance metrics to planar X/Y scales and area channels alongside equal-lightness categorical hues.',
+                'Sanitized anomalous raw CSV records and implemented interactive point selection with detailed 6-attribute inspection.',
+                'Designed pairwise Scatterplot Matrix (SPLOM) comparisons across n(n-1)/2 attribute combinations.'
+            ],
+            snippet:
+`// Multi-Channel SVG Attribute Binding (D3.js)
+svg.selectAll('circle.datum')
+   .attr('cx', d => xScale(d.horsepower))
+   .attr('cy', d => yScale(d.mpg))
+   .attr('r',  d => rScale(d.weight))
+   .attr('fill', d => colorScale(d.origin));`,
+            tags: ['D3.js', 'JavaScript', 'SVG', 'Multivariate Analytics', 'Interactive UI']
         },
         {
             id: 'vscode-ai-assistant',
-            code: 'PRJ-08',
+            code: 'PRJ-06',
             title: 'VS Code AI Assistant',
             domain: 'systems',
             domainLabel: 'Developer Tooling · IDE Extension',
@@ -197,7 +146,7 @@ $ python3 tests/obsidian_to_json.test.py -v`,
                 'Modular Object-Oriented VS Code extension delivering contextual in-editor code feedback and interactive diagnostics.',
             architecture: [
                 'Decoupled editor buffer context extraction, LLM transport providers, and Webview UI panels via OOP interfaces.',
-                'Minimized extension host blocking through asynchronous streaming response handlers.'
+                'Minimized extension host blocking through asynchronous response streaming.'
             ],
             snippet:
 `interface CodeFeedbackProvider {
@@ -207,30 +156,31 @@ $ python3 tests/obsidian_to_json.test.py -v`,
         },
         {
             id: 'spartan-dine-in',
-            code: 'PRJ-09',
-            title: 'MSU Spartan Dine-In',
+            code: 'PRJ-07',
+            title: 'MSU Dine-In & Seatshare',
             domain: 'systems',
-            domainLabel: 'Mobile Systems · Android',
+            domainLabel: 'Mobile Systems · Android & Firebase',
             tagClass: 'tag--sys',
             year: '2025',
             status: 'VERIFIED',
             image: 'SpartanDineIn.png',
+            repo: 'https://github.com/MarcusHu529/MarcusHu529-Seatshare',
             summary:
-                'Android client-server application for MSU Dining Halls featuring live crowdsourced occupancy telemetry, user favorites, and remote database synchronization.',
+                'Android client-server application for 7 campus dining halls featuring live JSoup menu scraping, GPS proximity ranking, SQLite caching, crowdsourced occupancy, and Firebase backend services.',
             architecture: [
-                'Synchronized live crowd-density reports across mobile clients via REST/remote DB persistence.',
-                'Implemented low-latency favorites state and hall status filtering.'
+                'Built background menu scraping (JSoup + OkHttp) with local SQLite caching via MenuDatabaseHelper.',
+                'Ranked closest dining halls dynamically using Android LocationManager GPS coordinates and Google Maps intents.',
+                'Centralized Firebase Analytics, Auth, and Firestore synchronization through FirebaseManager.'
             ],
             snippet:
-`// Remote Occupancy Aggregation
-SELECT hall_id, AVG(crowd_level) AS live_load
-FROM occupancy_reports WHERE reported_at > NOW() - INTERVAL '30 minutes'
-GROUP BY hall_id;`,
-            tags: ['Android', 'Java / Kotlin', 'Remote Database', 'Client-Server']
+`// Proximity-Sorted Hall Discovery + SQLite Cache Fallback
+List<DiningHall> halls = hallRepo.rankByDistance(userLocation);
+MenuUpdateService.enqueueLiveSync(context, selectedDate, mealWindow);`,
+            tags: ['Android', 'Java', 'Firebase', 'SQLite', 'JSoup / OkHttp']
         },
         {
             id: 'fetal-state-predictor',
-            code: 'PRJ-10',
+            code: 'PRJ-08',
             title: 'Fetal State Predictor',
             domain: 'ai',
             domainLabel: 'Applied ML · TensorFlow',
@@ -242,8 +192,8 @@ GROUP BY hall_id;`,
             summary:
                 'Supervised neural classification web application predicting fetal health states from cardiotocography features using TensorFlow and Keras.',
             architecture: [
-                'Preprocessed multi-feature clinical cardiotocogram signals with standardized scaling.',
-                'Trained multi-class Keras dense network exposed through a lightweight web inference endpoint.'
+                'Preprocessed multi-feature clinical cardiotocogram signals with standardized feature scaling.',
+                'Trained a multi-class Keras dense neural network exposed via a web inference interface.'
             ],
             snippet:
 `model = keras.Sequential([
@@ -251,11 +201,11 @@ GROUP BY hall_id;`,
     layers.Dense(32, activation="relu"),
     layers.Dense(3, activation="softmax")
 ])`,
-            tags: ['Python', 'TensorFlow', 'Keras', 'Supervised Classification']
+            tags: ['Python', 'TensorFlow', 'Keras', 'Neural Networks', 'Web App']
         },
         {
             id: 'fps-game-3d',
-            code: 'PRJ-11',
+            code: 'PRJ-09',
             title: '3D FPS Engine Module',
             domain: 'games',
             domainLabel: '3D Simulation · Unity C#',
@@ -277,7 +227,7 @@ GROUP BY hall_id;`,
         },
         {
             id: 'game-prototype-design',
-            code: 'PRJ-12',
+            code: 'PRJ-10',
             title: 'Destructible State Prototype',
             domain: 'games',
             domainLabel: 'Game Systems · Unity C#',
@@ -289,7 +239,7 @@ GROUP BY hall_id;`,
                 'Team-engineered Unity gameplay prototype focusing on modular core mechanics and deterministic intact-to-fractured object state transitions.',
             architecture: [
                 'Encapsulated intact/damaged/destroyed mesh, collider, and rigidbody swap lifecycles.',
-                'Coordinated multi-developer prefab & scene integration workflows in Git.'
+                'Coordinated multi-developer prefab and scene integration workflows in Git.'
             ],
             snippet:
 `public void TransitionToFractured(Vector3 impactForce) {
@@ -298,6 +248,27 @@ GROUP BY hall_id;`,
     foreach (var rb in shardBodies) rb.AddForce(impactForce, ForceMode.Impulse);
 }`,
             tags: ['Unity', 'C#', 'State Transitions', 'Git Team Workflow']
+        },
+        {
+            id: 'ai-tool-research',
+            code: 'PRJ-11',
+            title: 'AI Developer UX Research',
+            domain: 'ai',
+            domainLabel: 'AI Systems · UX Evaluation',
+            tagClass: 'tag--nrl',
+            year: '2025',
+            status: 'PUBLISHED',
+            image: 'AiToolResearch.png',
+            summary:
+                'Systematic investigation of modern AI developer tools evaluating human-in-the-loop interaction patterns, feedback latency, and structured visual documentation.',
+            architecture: [
+                'Benchmarked prompt-to-patch workflows and error-recovery affordances across AI coding interfaces.',
+                'Synthesized actionable UI/UX architecture guidelines and technical comparison reports.'
+            ],
+            snippet:
+`// Evaluation Dimensions
+metrics = ["context_visibility", "diff_granularity", "latency_feedback", "recovery_cost"]`,
+            tags: ['AI Systems', 'Developer UX', 'Benchmarking', 'Technical Documentation']
         }
     ];
 
@@ -369,7 +340,6 @@ GROUP BY hall_id;`,
 
         let activeFilter = 'all';
         let searchQuery = '';
-        let viewMode = 'split';
         let selectedId = PROJECTS[0].id;
 
         const params = new URLSearchParams(window.location.search);
@@ -407,14 +377,14 @@ GROUP BY hall_id;`,
                 links.push(`<a href="${escapeHtml(proj.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">GitHub Repo &#8599;</a>`);
             }
             if (proj.live) {
-                links.push(`<a href="${escapeHtml(proj.live)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Build &#8599;</a>`);
+                links.push(`<a href="${escapeHtml(proj.live)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Demo &#8599;</a>`);
             }
             links.push(`<a href="contact.html?subject=${encodeURIComponent(proj.title)}" class="btn btn--ghost btn--sm">Discuss Build</a>`);
 
             const archItems = proj.architecture.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
             const tagsHtml = proj.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
             const imgHtml = proj.image
-                ? `<img src="${escapeHtml(proj.image)}" alt="${escapeHtml(proj.title)} screenshot" class="inspector-thumb" loading="lazy">`
+                ? `<img src="${escapeHtml(proj.image)}" alt="${escapeHtml(proj.title)} preview" class="inspector-thumb" loading="lazy">`
                 : '';
 
             inspector.innerHTML = `
@@ -428,17 +398,17 @@ GROUP BY hall_id;`,
                 <div class="btn-row" style="margin-top:14px;">${links.join('')}</div>
 
                 <div class="inspector-section">
-                    <div class="inspector-label">Architecture &amp; Engineering Notes</div>
+                    <div class="inspector-label">Architecture &amp; Implementation</div>
                     <ul class="inspector-list">${archItems}</ul>
                 </div>
 
                 <div class="inspector-section">
-                    <div class="inspector-label">Kernel / Interface Snippet</div>
+                    <div class="inspector-label">Code / Kernel Snippet</div>
                     <pre class="inspector-code"><code>${escapeHtml(proj.snippet)}</code></pre>
                 </div>
 
                 <div class="inspector-section">
-                    <div class="inspector-label">Stack &amp; Modules</div>
+                    <div class="inspector-label">Tech Stack</div>
                     <div class="tag-list">${tagsHtml}</div>
                 </div>
             `;
@@ -529,7 +499,6 @@ GROUP BY hall_id;`,
         }
 
         function setViewMode(mode) {
-            viewMode = mode;
             const tablePane = document.getElementById('projects-table-pane');
             const inspectorPane = document.getElementById('project-inspector-pane');
             document.querySelectorAll('[data-view-mode]').forEach((b) => {
@@ -679,8 +648,8 @@ GROUP BY hall_id;`,
             <div class="cmd-modal">
                 <div class="cmd-input-wrap">
                     <span class="cmd-prompt">&gt;</span>
-                    <label for="cmd-palette-input" class="sr-only">Search buffers, projects, and vault concepts</label>
-                    <input type="text" id="cmd-palette-input" class="cmd-input" placeholder="Jump to file, project, or vault concept (e.g. multicut, lego, 2pc)..." autocomplete="off" spellcheck="false">
+                    <label for="cmd-palette-input" class="sr-only">Search buffers and projects</label>
+                    <input type="text" id="cmd-palette-input" class="cmd-input" placeholder="Jump to buffer or project (e.g. lego, lilly, d3, pwa)..." autocomplete="off" spellcheck="false">
                     <button type="button" class="ide-tool-btn" id="cmd-close-btn" style="min-height:28px;padding:0 8px;">ESC</button>
                 </div>
                 <ul class="cmd-list" id="cmd-palette-list" role="listbox"></ul>
@@ -697,13 +666,11 @@ GROUP BY hall_id;`,
 
         function buildCatalog() {
             const items = [
-                { title: 'index.ts — Engineer Overview', sub: 'Root summary, featured builds & active focus', kind: 'BUFFER', url: 'index.html' },
-                { title: 'projects.json — Build Registry (12)', sub: 'Filterable architecture table & code inspector', kind: 'BUFFER', url: 'portfolio.html' },
-                { title: 'vault.graph — Study Vault Knowledge Graph', sub: 'Interactive cross-course CS math & systems DAG + matrix', kind: 'BUFFER', url: 'vault.html' },
-                { title: 'profile.md — Education & Engineering Specs', sub: 'TU Dresden M.Sc. CS, MSU B.S. CS, stack & quality gates', kind: 'BUFFER', url: 'about.html' },
-                { title: 'contact.sh — Direct Endpoints', sub: 'GitHub, Study Vault & inquiry dispatch', kind: 'BUFFER', url: 'contact.html' },
+                { title: 'index.ts — Engineer Overview', sub: 'Root summary, featured builds & stack matrix', kind: 'BUFFER', url: 'index.html' },
+                { title: 'projects.json — Build Registry (11)', sub: 'Filterable architecture table & code inspector', kind: 'BUFFER', url: 'portfolio.html' },
+                { title: 'profile.md — Background & Engineering Specs', sub: 'TU Dresden M.Sc. CS, MSU B.S. CS, stack & quality gates', kind: 'BUFFER', url: 'about.html' },
+                { title: 'contact.sh — Direct Endpoints', sub: 'GitHub & inquiry dispatch', kind: 'BUFFER', url: 'contact.html' },
                 { title: 'Toggle Dark / Light IDE Theme', sub: 'Switch high-contrast dark slate and paper light tokens', kind: 'ACTION', action: () => document.querySelector('[data-theme-toggle]')?.click() },
-                { title: 'Open Live Quartz Study Vault', sub: 'marcushu529.github.io/26WS_Study_Materials', kind: 'EXT', url: 'https://marcushu529.github.io/26WS_Study_Materials/', external: true },
                 { title: 'Open GitHub @MarcusHu529', sub: 'github.com/MarcusHu529', kind: 'EXT', url: 'https://github.com/MarcusHu529', external: true }
             ];
 
@@ -716,16 +683,6 @@ GROUP BY hall_id;`,
                 });
             });
 
-            if (Array.isArray(window.VAULT_NODES)) {
-                window.VAULT_NODES.forEach((n) => {
-                    items.push({
-                        title: `${n.short} :: ${n.title}`,
-                        sub: `${n.courses.join(' + ')} — ${n.kernelPlain}`,
-                        kind: 'VAULT',
-                        url: `vault.html?node=${encodeURIComponent(n.id)}`
-                    });
-                });
-            }
             return items;
         }
 
@@ -750,7 +707,7 @@ GROUP BY hall_id;`,
             const all = buildCatalog();
             currentItems = q
                 ? all.filter((it) => `${it.title} ${it.sub} ${it.kind}`.toLowerCase().includes(q))
-                : all.slice(0, 14);
+                : all;
 
             if (activeIdx >= currentItems.length) activeIdx = 0;
             listEl.innerHTML = '';
@@ -761,7 +718,7 @@ GROUP BY hall_id;`,
                 li.style.padding = '14px';
                 li.style.fontSize = '0.8rem';
                 li.style.color = 'var(--fg-muted)';
-                li.textContent = 'No matching buffer, project, or vault node.';
+                li.textContent = 'No matching buffer or project.';
                 listEl.appendChild(li);
                 return;
             }
