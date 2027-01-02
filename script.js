@@ -5,7 +5,9 @@
 (function () {
     'use strict';
 
-    /* 11 Concrete Projects — concise copy, zero images, short wrapping snippets */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* 11 Concrete Computer Science & Software Engineering Projects */
     const PROJECTS = [
         {
             id: 'lego-moc-model',
@@ -31,24 +33,26 @@ door1x4x6 brown  r0   0 6 2`,
             tags: ['Python', 'PyTorch', 'Qwen3 LoRA', 'SciPy LP', 'LDraw']
         },
         {
-            id: 'design-optimization',
+            id: 'akzonobel-monitoring',
             code: '02',
-            title: 'Design Optimization (Eli Lilly)',
+            title: 'Smart Equipment Monitoring (AkzoNobel)',
             domain: 'systems',
-            domainLabel: 'Optimization',
+            domainLabel: 'ML Platform',
             tagClass: 'tag--opt',
             year: '2026',
             summary:
-                'Product-line budgeting and multi-parameter design optimization software developed with Eli Lilly.',
+                'Predictive-maintenance platform built for AkzoNobel forecasting industrial equipment breakdowns from live sensor streams and SAP maintenance records.',
             highlights: [
-                'Constrained budget allocation across product portfolios.',
-                'Automated trade-off evaluation replacing manual spreadsheets.'
+                'Ingested Sensorfact API telemetry into VictoriaMetrics joined with SAP records in PostgreSQL.',
+                'Python ML failure-prediction pipeline dispatching automated email and push alerts.',
+                'React/Next.js dashboard prioritizing alerts by severity & confidence; containerized with Docker.'
             ],
             snippet:
-`minimize   sum_i c_i * x_i
-subject to A * x <= budget
-           x in FeasibleSet`,
-            tags: ['Python', 'Optimization', 'SQL', 'Eli Lilly']
+`# Sensorfact (VictoriaMetrics) + SAP (PostgreSQL)
+features = join_telemetry_and_sap(window="24h")
+risk     = breakdown_model.predict_proba(features)
+dispatch_alerts(risk, threshold=0.80)`,
+            tags: ['Python', 'React / Next.js', 'PostgreSQL', 'VictoriaMetrics', 'Docker']
         },
         {
             id: 'deutschflow',
@@ -116,22 +120,22 @@ attn   = softmax(causal_mask(scores)) @ V`,
         {
             id: 'vscode-ai-assistant',
             code: '06',
-            title: 'VS Code AI Assistant',
+            title: 'VS Code AI Extension',
             domain: 'systems',
             domainLabel: 'IDE Tooling',
             tagClass: 'tag--sys',
             year: '2025',
             summary:
-                'Modular VS Code extension delivering contextual in-editor code feedback and diagnostics.',
+                'VS Code extension with an AI-powered chatbot delivering real-time code feedback via modular OOP front-end and back-end components.',
             highlights: [
-                'Decoupled buffer context, LLM transport, and Webview UI.',
-                'Non-blocking async streaming response pipeline.'
+                'Reusable OOP components across extension host and Webview UI.',
+                'Custom API layer for seamless front-end / back-end data exchange.'
             ],
             snippet:
-`interface FeedbackProvider {
-  analyze(ctx: SelectionCtx): Promise<Patch[]>;
+`interface FeedbackService {
+  exchange(payload: CodeContext): Promise<FeedbackResponse>;
 }`,
-            tags: ['TypeScript', 'VS Code API', 'OOP']
+            tags: ['TypeScript', 'VS Code API', 'OOP', 'REST API']
         },
         {
             id: 'spartan-dine-in',
@@ -154,30 +158,8 @@ MenuUpdateService.enqueueSync(ctx, date);`,
             tags: ['Android', 'Java', 'Firebase', 'SQLite']
         },
         {
-            id: 'fetal-state-predictor',
-            code: '08',
-            title: 'Fetal State Predictor',
-            domain: 'ai',
-            domainLabel: 'TensorFlow',
-            tagClass: 'tag--nrl',
-            year: '2024',
-            repo: 'https://github.com/MarcusHu529/Fetal-State-Predictor',
-            summary:
-                'Neural classification web app predicting fetal health states from cardiotocogram signals with TensorFlow/Keras.',
-            highlights: [
-                'Standardized clinical signal preprocessing pipeline.',
-                'Multi-class Keras inference served via web UI.'
-            ],
-            snippet:
-`model = keras.Sequential([
-  Dense(64, activation="relu"),
-  Dense(3,  activation="softmax")
-])`,
-            tags: ['Python', 'TensorFlow', 'Keras']
-        },
-        {
             id: 'fps-game-3d',
-            code: '09',
+            code: '08',
             title: '3D FPS Engine Module',
             domain: 'games',
             domainLabel: 'Unity 3D',
@@ -195,27 +177,8 @@ MenuUpdateService.enqueueSync(ctx, date);`,
             tags: ['Unity 3D', 'C#', 'Physics', 'FSM AI']
         },
         {
-            id: 'game-prototype-design',
-            code: '10',
-            title: 'Destructible State Prototype',
-            domain: 'games',
-            domainLabel: 'Unity C#',
-            tagClass: 'tag--src',
-            year: '2025',
-            summary:
-                'Team-built Unity prototype implementing deterministic intact-to-fractured object state transitions.',
-            highlights: [
-                'Modular mesh, collider, and rigidbody fracture swaps.',
-                'Multi-developer prefab workflow in Git.'
-            ],
-            snippet:
-`intactMesh.SetActive(false);
-fracturedRoot.SetActive(true);`,
-            tags: ['Unity', 'C#', 'State Machines']
-        },
-        {
             id: 'ai-tool-research',
-            code: '11',
+            code: '09',
             title: 'AI Developer UX Research',
             domain: 'ai',
             domainLabel: 'AI UX',
@@ -230,6 +193,45 @@ fracturedRoot.SetActive(true);`,
             snippet:
 `axes = ["context", "diff_scope", "latency", "recovery"]`,
             tags: ['AI Tooling', 'UX Research', 'Benchmarks']
+        },
+        {
+            id: 'game-prototype-design',
+            code: '10',
+            title: 'Destructible State Prototype',
+            domain: 'games',
+            domainLabel: 'Unity C#',
+            tagClass: 'tag--src',
+            year: '2024',
+            summary:
+                'Team-built Unity prototype implementing deterministic intact-to-fractured object state transitions.',
+            highlights: [
+                'Modular mesh, collider, and rigidbody fracture swaps.',
+                'Collaborative game prototype iteration and playtesting.'
+            ],
+            snippet:
+`intactMesh.SetActive(false);
+fracturedRoot.SetActive(true);`,
+            tags: ['Unity', 'C#', 'State Machines']
+        },
+        {
+            id: 'fetal-state-predictor',
+            code: '11',
+            title: 'Fetal State Predictor',
+            domain: 'ai',
+            domainLabel: 'ML Data',
+            tagClass: 'tag--nrl',
+            year: '2022',
+            repo: 'https://github.com/MarcusHu529/Fetal-State-Predictor',
+            summary:
+                'Cardiotocography data decomposition, preprocessing, and neural classification workflow predicting fetal health states.',
+            highlights: [
+                'Decomposed and cleaned multi-feature clinical datasets for predictive modeling.',
+                'Prepared standardized feature pipelines feeding TensorFlow/Keras classifiers.'
+            ],
+            snippet:
+`X_clean = decompose_and_normalize(raw_ctg_signals)
+preds   = classifier.predict(X_clean)`,
+            tags: ['Python', 'Data Preprocessing', 'TensorFlow', 'Keras']
         }
     ];
 
@@ -283,6 +285,7 @@ fracturedRoot.SetActive(true);`,
         const tbody = document.getElementById('projects-tbody');
         const gridContainer = document.getElementById('projects-grid-view');
         const splitWrap = document.getElementById('registry-split');
+        const inspectorPane = document.getElementById('project-inspector-pane');
         const inspector = document.getElementById('project-inspector-body');
         const countEl = document.getElementById('projects-count');
         if (!tbody || !inspector) return;
@@ -311,6 +314,17 @@ fracturedRoot.SetActive(true);`,
                 if (!searchQuery) return true;
                 return `${p.title} ${p.domainLabel} ${p.summary} ${p.tags.join(' ')}`.toLowerCase().includes(searchQuery);
             });
+        }
+
+        function selectFromUser(id) {
+            selectedId = id;
+            render();
+            if (window.innerWidth <= 1024 && inspectorPane && !inspectorPane.hidden) {
+                inspectorPane.scrollIntoView({
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                    block: 'nearest'
+                });
+            }
         }
 
         function renderInspector(proj) {
@@ -369,17 +383,16 @@ fracturedRoot.SetActive(true);`,
                 tr.setAttribute('role', 'button');
                 tr.setAttribute('aria-pressed', String(p.id === selectedId));
                 tr.innerHTML = `
-                    <td class="mono" style="color:var(--accent);font-weight:600;">${esc(p.code)}</td>
+                    <td class="mono col-num" style="color:var(--accent);font-weight:600;">${esc(p.code)}</td>
                     <td class="mono" style="font-weight:600;color:var(--fg-primary);">${esc(p.title)}</td>
                     <td><span class="tag ${esc(p.tagClass)}">${esc(p.domainLabel)}</span></td>
-                    <td class="mono" style="font-size:0.75rem;color:var(--fg-muted);">${esc(p.year)}</td>
+                    <td class="mono col-year" style="font-size:0.75rem;color:var(--fg-muted);">${esc(p.year)}</td>
                 `;
-                tr.addEventListener('click', () => { selectedId = p.id; render(); });
+                tr.addEventListener('click', () => selectFromUser(p.id));
                 tr.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        selectedId = p.id;
-                        render();
+                        selectFromUser(p.id);
                     }
                 });
                 tbody.appendChild(tr);
@@ -427,7 +440,6 @@ fracturedRoot.SetActive(true);`,
 
         function setViewMode(mode) {
             const tablePane = document.getElementById('projects-table-pane');
-            const inspectorPane = document.getElementById('project-inspector-pane');
             document.querySelectorAll('[data-view-mode]').forEach((b) => {
                 b.setAttribute('aria-pressed', String(b.dataset.viewMode === mode));
             });
@@ -563,7 +575,7 @@ fracturedRoot.SetActive(true);`,
                 { title: 'index.ts — Overview', sub: 'Home & selected projects', kind: 'PAGE', url: 'index.html' },
                 { title: 'projects.json — All Projects (11)', sub: 'Filterable index & code specs', kind: 'PAGE', url: 'portfolio.html' },
                 { title: 'profile.md — About', sub: 'Education & stack', kind: 'PAGE', url: 'about.html' },
-                { title: 'contact.sh — Contact', sub: 'Links & message form', kind: 'PAGE', url: 'contact.html' },
+                { title: 'contact.sh — Contact', sub: 'Email, GitHub & message form', kind: 'PAGE', url: 'contact.html' },
                 { title: 'Toggle Dark / Light Theme', sub: 'Switch editor theme', kind: 'CMD', action: () => document.querySelector('[data-theme-toggle]')?.click() },
                 { title: 'GitHub @MarcusHu529', sub: 'github.com/MarcusHu529', kind: 'EXT', url: 'https://github.com/MarcusHu529', external: true }
             ];

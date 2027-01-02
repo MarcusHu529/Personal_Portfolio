@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+    color-scheme: dark;
     --bg-canvas: #0b0f17;
     --bg-surface: #111827;
     --bg-elevated: #182234;
@@ -47,6 +48,7 @@
 }
 
 [data-theme="light"] {
+    color-scheme: light;
     --bg-canvas: #f8fafc;
     --bg-surface: #ffffff;
     --bg-elevated: #f1f5f9;
@@ -813,6 +815,10 @@ svg {
     overflow-wrap: break-word;
 }
 
+.data-table .tag {
+    white-space: nowrap;
+}
+
 .data-table tr:last-child td {
     border-bottom: none;
 }
@@ -1226,6 +1232,13 @@ textarea.form-input {
     .search-box,
     .search-input {
         width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .col-num,
+    .col-year {
+        display: none;
     }
 }
 

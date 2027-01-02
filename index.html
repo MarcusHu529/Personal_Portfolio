@@ -74,7 +74,7 @@
                     <p class="overview-kicker">M.Sc. CS @ TU Dresden · B.S. CS @ Michigan State</p>
                     <h1 id="hero-heading" class="overview-name">Weihang Hu</h1>
                     <p class="overview-bio">
-                        Building constrained generative ML models, optimization software, developer tools, and full-stack applications.
+                        Building machine learning pipelines, constrained generative models, full-stack data platforms, and developer tools.
                     </p>
 
                     <div class="btn-row">
@@ -94,15 +94,15 @@
                         <div class="code-line"><span class="ln">3</span><span class="lc">  base: <span class="tok-str">"Dresden, DE"</span>,</span></div>
                         <div class="code-line"><span class="ln">4</span><span class="lc">  grad: <span class="tok-str">"M.Sc. CS, TU Dresden"</span>,</span></div>
                         <div class="code-line"><span class="ln">5</span><span class="lc">  bachelor: <span class="tok-str">"B.S. CS, MSU"</span>,</span></div>
-                        <div class="code-line"><span class="ln">6</span><span class="lc">  stack: [<span class="tok-str">"Python"</span>, <span class="tok-str">"C++17"</span>, <span class="tok-str">"TS"</span>, <span class="tok-str">"C#"</span>],</span></div>
-                        <div class="code-line"><span class="ln">7</span><span class="lc">  focus: [<span class="tok-str">"ML"</span>, <span class="tok-str">"Optimization"</span>, <span class="tok-str">"Systems"</span>],</span></div>
-                        <div class="code-line"><span class="ln">8</span><span class="lc">  openTo: <span class="tok-str">"Werkstudent / Internship"</span></span></div>
+                        <div class="code-line"><span class="ln">6</span><span class="lc">  langs: [<span class="tok-str">"Python"</span>, <span class="tok-str">"SQL"</span>, <span class="tok-str">"TS/JS"</span>, <span class="tok-str">"C++"</span>],</span></div>
+                        <div class="code-line"><span class="ln">7</span><span class="lc">  stack: [<span class="tok-str">"Next.js"</span>, <span class="tok-str">"FastAPI"</span>, <span class="tok-str">"PyTorch"</span>],</span></div>
+                        <div class="code-line"><span class="ln">8</span><span class="lc">  infra: [<span class="tok-str">"PostgreSQL"</span>, <span class="tok-str">"VictoriaMetrics"</span>, <span class="tok-str">"Docker"</span>]</span></div>
                         <div class="code-line"><span class="ln">9</span><span class="lc">};</span></div>
                     </div>
                 </div>
             </section>
 
-            <!-- 2. SELECTED PROJECTS (CLEAN, LOW TEXT DENSITY) -->
+            <!-- 2. SELECTED PROJECTS -->
             <section class="section-block" aria-labelledby="selected-heading">
                 <div class="section-heading-row">
                     <h2 id="selected-heading" class="section-heading">Selected Projects</h2>
@@ -133,17 +133,38 @@
                     <article class="proj-card">
                         <div>
                             <div class="proj-card__top">
-                                <span class="tag tag--opt">Optimization</span>
+                                <span class="tag tag--opt">ML Platform</span>
                                 <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">2026</span>
                             </div>
-                            <h3 class="proj-card__title">Design Optimization</h3>
+                            <h3 class="proj-card__title">AkzoNobel Monitoring</h3>
                             <p class="proj-card__desc">
-                                Product-line budgeting and multi-parameter design optimization software built with Eli Lilly.
+                                Predictive-maintenance platform forecasting equipment breakdowns from Sensorfact telemetry and SAP records.
                             </p>
                         </div>
                         <div class="proj-card__footer">
-                            <span class="proj-card__stack">Python · SQL</span>
-                            <a href="portfolio.html?project=design-optimization" class="btn btn--primary btn--sm">Spec</a>
+                            <span class="proj-card__stack">Next.js · Postgres · Docker</span>
+                            <div class="btn-row">
+                                <a href="portfolio.html?project=akzonobel-monitoring" class="btn btn--primary btn--sm">Spec</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proj-card">
+                        <div>
+                            <div class="proj-card__top">
+                                <span class="tag tag--sys">IDE Tooling</span>
+                                <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">2025</span>
+                            </div>
+                            <h3 class="proj-card__title">VS Code AI Extension</h3>
+                            <p class="proj-card__desc">
+                                AI chatbot extension delivering real-time code feedback via modular OOP front-end and back-end components.
+                            </p>
+                        </div>
+                        <div class="proj-card__footer">
+                            <span class="proj-card__stack">TypeScript · VS Code API</span>
+                            <div class="btn-row">
+                                <a href="portfolio.html?project=vscode-ai-assistant" class="btn btn--primary btn--sm">Spec</a>
+                            </div>
                         </div>
                     </article>
 
@@ -203,26 +224,6 @@
                             <div class="btn-row">
                                 <a href="https://menocsk27.github.io/datavis-a2/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live &#8599;</a>
                                 <a href="portfolio.html?project=multivariate-d3" class="btn btn--primary btn--sm">Spec</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="proj-card">
-                        <div>
-                            <div class="proj-card__top">
-                                <span class="tag tag--sys">Android</span>
-                                <span class="mono" style="font-size:0.73rem;color:var(--fg-muted);">2025</span>
-                            </div>
-                            <h3 class="proj-card__title">MSU Dine-In App</h3>
-                            <p class="proj-card__desc">
-                                Android dining app with live JSoup menu scraping, GPS proximity ranking, SQLite, and Firebase.
-                            </p>
-                        </div>
-                        <div class="proj-card__footer">
-                            <span class="proj-card__stack">Java · Firebase</span>
-                            <div class="btn-row">
-                                <a href="https://github.com/MarcusHu529/MarcusHu529-Seatshare" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Repo &#8599;</a>
-                                <a href="portfolio.html?project=spartan-dine-in" class="btn btn--primary btn--sm">Spec</a>
                             </div>
                         </div>
                     </article>
