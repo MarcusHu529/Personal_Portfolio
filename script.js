@@ -384,8 +384,8 @@ preds   = classifier.predict(X_clean)`,
                 tr.setAttribute('aria-pressed', String(p.id === selectedId));
                 tr.innerHTML = `
                     <td class="mono col-num" style="color:var(--accent);font-weight:600;">${esc(p.code)}</td>
-                    <td class="mono" style="font-weight:600;color:var(--fg-primary);">${esc(p.title)}</td>
-                    <td><span class="tag ${esc(p.tagClass)}">${esc(p.domainLabel)}</span></td>
+                    <td class="mono col-project" style="font-weight:600;color:var(--fg-primary);">${esc(p.title)}</td>
+                    <td class="col-domain"><span class="tag ${esc(p.tagClass)}">${esc(p.domainLabel)}</span></td>
                     <td class="mono col-year" style="font-size:0.75rem;color:var(--fg-muted);">${esc(p.year)}</td>
                 `;
                 tr.addEventListener('click', () => selectFromUser(p.id));
@@ -416,7 +416,7 @@ preds   = classifier.predict(X_clean)`,
                             <p class="proj-card__desc">${esc(p.summary)}</p>
                         </div>
                         <div class="proj-card__footer">
-                            <span class="proj-card__stack">${esc(p.tags.slice(0, 3).join(' · '))}</span>
+                            <span class="proj-card__stack" title="${esc(p.tags.join(' · '))}">${esc(p.tags.slice(0, 2).join(' · '))}</span>
                             <div class="btn-row">
                                 ${repoBtn}
                                 <button type="button" class="btn btn--primary btn--sm" data-inspect-switch="${esc(p.id)}">Spec</button>

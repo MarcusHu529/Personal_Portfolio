@@ -681,16 +681,27 @@ svg {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
+    min-height: 44px;
     padding-top: 12px;
     border-top: 1px solid var(--border);
 }
 
 .proj-card__stack {
+    flex: 1 1 auto;
+    min-width: 0;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--fg-muted);
-    overflow-wrap: break-word;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.proj-card__footer .btn-row {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 8px;
 }
 
 /* Filter Toolbar */
@@ -792,7 +803,19 @@ svg {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.84rem;
-    table-layout: fixed;
+    table-layout: auto;
+}
+
+.data-table th,
+.data-table .col-num,
+.data-table .col-domain,
+.data-table .col-year {
+    white-space: nowrap;
+    width: 1%;
+}
+
+.data-table .col-project {
+    width: auto;
 }
 
 .data-table th {
