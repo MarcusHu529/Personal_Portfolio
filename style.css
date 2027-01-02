@@ -867,14 +867,16 @@ svg {
 .kv-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85rem;
+    font-size: 0.83rem;
+    table-layout: fixed;
 }
 
 .kv-table td {
-    padding: 10px 14px;
+    padding: 10px 12px;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .kv-table tr:last-child td {
@@ -882,7 +884,7 @@ svg {
 }
 
 .kv-table td:first-child {
-    width: 96px;
+    width: 104px;
     font-family: var(--font-mono);
     font-size: 0.76rem;
     color: var(--fg-muted);
@@ -952,7 +954,7 @@ svg {
 
 .about-spec-grid {
     display: grid;
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
     gap: 20px;
     align-items: start;
 }
